@@ -39,12 +39,12 @@ input:focus-visible,button:focus-visible{outline:2px solid var(--ac);outline-off
 .sw{width:56px;height:32px;border-radius:16px;background:var(--card);border:1px solid var(--bd);position:relative}
 .sw::after{content:'🌙';position:absolute;top:3px;inset-inline-start:3px;width:24px;height:24px;border-radius:50%;background:var(--ac);display:grid;place-items:center;font-size:13px;transition:transform .35s cubic-bezier(.3,1.4,.5,1);transform:translateX(0)}
 body.light .sw::after{content:'☀️';transform:translateX(calc(24px * var(--d)))}
-.rt{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.rc{padding:9px 8px;border-radius:14px;border:2px solid var(--bd);background:var(--bg2);color:var(--tx);display:flex;align-items:center;justify-content:center;gap:6px;transition:all .3s}
-.rc.sel{border-color:var(--ac);box-shadow:0 0 20px color-mix(in srgb,var(--ac) 50%,transparent)}
-.rc b{font-size:14px;font-weight:700}.rc i{font-size:17px;font-style:normal}
-.cps{display:flex;gap:8px;flex-wrap:wrap}
-.cp{flex:1;min-width:60px;padding:10px;border-radius:12px;border:1px solid var(--bd);background:var(--bg2);color:var(--tx);transition:all .2s}
+.rt{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.rc{padding:4px 6px;border-radius:10px;border:1.5px solid var(--bd);background:var(--bg2);color:var(--tx);display:flex;align-items:center;justify-content:center;gap:4px;transition:all .3s}
+.rc.sel{border-color:var(--ac);box-shadow:0 0 14px color-mix(in srgb,var(--ac) 50%,transparent)}
+.rc b{font-size:11px;font-weight:600}.rc i{font-size:12px;font-style:normal}
+.cps{display:flex;gap:6px;flex-wrap:wrap}
+.cp{flex:1;min-width:48px;padding:4px 6px;font-size:11px;border-radius:9px;border:1px solid var(--bd);background:var(--bg2);color:var(--tx);transition:all .2s}
 .cp.sel{background:var(--ac);color:#fff;border-color:var(--ac)}.cp:disabled{opacity:.35;cursor:not-allowed}
 .note{font-size:12px;color:var(--ac);margin-top:8px;display:none}
 body.red .note{display:block}
@@ -52,7 +52,8 @@ body.red .note{display:block}
 #hd{padding:8px 10px;background:var(--card);border-bottom:1px solid var(--bd);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);display:flex;flex-direction:column;gap:6px;flex:none}
 .r1,.r2{display:flex;align-items:center;gap:8px}
 .r2{overflow-x:auto;scrollbar-width:none}.r2 .ic{flex:none;width:34px;height:34px}
-.ttl{flex:1;line-height:1.15;min-width:0}.ttl b{font-size:18px;font-weight:800;direction:ltr;display:block}.ttl small{font-size:10px;color:var(--mu);direction:ltr;display:block}
+.ttl{flex:1;line-height:1.15;min-width:0;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:pointer}
+.ttl b{font-size:18px;font-weight:800;direction:ltr;display:block}.ttl small{font-size:10px;color:var(--mu);direction:ltr;display:block}
 .ttl .tp{display:none;font-size:12px;font-weight:700;color:var(--ac);direction:inherit}
 .ttl.ty .tp{display:block}.ttl.ty .cred{display:none}
 .bdg{font-size:12px;padding:4px 10px;border-radius:20px;background:var(--bg2);border:1px solid var(--bd);white-space:nowrap}
@@ -67,7 +68,9 @@ body.red #mbar.show{display:flex}
 .me .bub{background:var(--me);color:#fff;border-end-end-radius:4px}.them .bub{border-end-start-radius:4px}
 .nm{font-size:11px;font-weight:700;color:var(--ac);margin-bottom:2px}
 .tx{white-space:pre-wrap;font-size:15px;line-height:1.5}
-.ft{font-size:10px;opacity:.7;text-align:end;margin-top:2px}
+.ft{font-size:10px;opacity:.85;text-align:end;margin-top:2px;display:flex;justify-content:flex-end;align-items:center;gap:4px}
+.tk{font-size:12px;font-weight:700;letter-spacing:-3px;opacity:.8}
+.tk.sn{color:#7fe3ff;opacity:1}
 .qt{border-inline-start:3px solid var(--ac);background:rgba(0,0,0,.18);padding:4px 8px;border-radius:8px;margin-bottom:5px;font-size:12px;cursor:pointer;display:block}
 .qt b{display:block;color:var(--ac)}.me .qt b{color:#fff}
 .mb{position:absolute;top:2px;inset-inline-end:4px;font-size:14px;opacity:0;color:inherit;line-height:1}
@@ -87,6 +90,7 @@ body.red #mbar.show{display:flex}
 .ov{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px;padding:16px}
 .ov.on{display:flex}.ov img{max-width:100%;max-height:78%;border-radius:12px}
 #inc{background:rgba(10,10,20,.92)}
+#lo{z-index:70;background:rgba(0,0,0,.6)}
 .cb{display:flex;gap:14px}.cb .ic{width:56px;height:56px;border-radius:50%;font-size:22px}.hang{background:#e5173f!important}.acc{background:#19b25a!important}
 /* call screen (WhatsApp style) */
 #call{background:#0b0b10;padding:0;display:none}
@@ -98,7 +102,7 @@ body.red #mbar.show{display:flex}
 #cav{display:none;position:absolute;top:28%;left:50%;transform:translateX(-50%);width:120px;height:120px;border-radius:50%;background:var(--ac);color:#fff;font-size:52px;font-weight:800;place-items:center;z-index:2}
 #call.aud #cav{display:grid}
 .ctop{position:absolute;top:calc(14px + env(safe-area-inset-top));left:0;right:0;text-align:center;color:#fff;z-index:4;text-shadow:0 1px 8px #000;pointer-events:none}
-.ctop #cn{font-size:20px;font-weight:700}.ctop #ct{font-size:14px;opacity:.9}
+.ctop #cn{font-size:22px;font-weight:700}.ctop #ct{font-size:14px;opacity:.9}
 .cbar{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(22px + env(safe-area-inset-bottom));display:flex;gap:12px;padding:10px 14px;background:rgba(28,28,32,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:36px;z-index:5}
 .cbtn{width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;font-size:21px;display:grid;place-items:center;transition:transform .15s,background .2s}
 .cbtn:active{transform:scale(.9)}.cbtn.act{background:#fff;color:#111}
@@ -154,7 +158,6 @@ body.red #mbar.show{display:flex}
    <button class="ic" id="vc" aria-label="voice call">📞</button><button class="ic" id="vd" aria-label="video call">🎥</button>
    <button class="ic" id="snd" aria-label="sound">🔔</button><button class="ic" id="mus" style="display:none" aria-label="music">🎵</button>
    <button class="ic lg" data-lang>EN</button><button class="ic sw" data-theme></button>
-   <button class="ic" id="out" data-t="out" aria-label="logout">🚪</button>
   </div>
   <div id="mbar"><button class="ic" id="mp">⏸</button><input type="range" id="mv" min="0" max="1" step=".05" value=".5"><button class="ic" id="mt" data-t="trk">🎼1</button><button class="ic" id="mu" data-t="loc">📁</button><input type="file" id="mf" accept="audio/*" hidden></div>
  </header>
@@ -171,6 +174,7 @@ body.red #mbar.show{display:flex}
 
 <div id="menu"></div>
 <div class="ov" id="zoom"><img id="zi" alt=""><a class="btn" id="zd" download="farhoud-chat.jpg" style="width:auto;padding:10px 26px;text-decoration:none" data-i="dlb"></a></div>
+<div class="ov" id="lo"><div class="glass" style="text-align:center;max-width:320px"><h3 style="margin:0 0 6px" data-i="lq"></h3><div style="display:flex;gap:10px"><button class="btn" id="ly" data-i="yes"></button><button class="btn ghost" id="ln" data-i="no"></button></div></div></div>
 <div class="ov" id="inc"><div style="font-size:60px">📞</div><h2 id="incn" style="margin:0;color:#fff"></h2><div id="inck" style="color:#bbb"></div><div class="cb"><button class="ic hang" id="dc">✕</button><button class="ic acc" id="ac">✓</button></div></div>
 <div class="ov" id="call">
  <video id="rv" autoplay playsinline></video>
@@ -212,8 +216,8 @@ let db=null;
 try{if(window.firebase&&!!firebaseConfig.apiKey){firebase.initializeApp(firebaseConfig);db=firebase.database()}}catch(e){console.warn(e)}
 
 const T={
-ar:{sub:'دردشة فورية وخاصة',nm:'الاسم الكامل (ثلاثي)',nmp:'مثال: عمر علي حسن',rm:'رقم الغرفة',rmp:'مثال: 105',go:'متابعة',e3:'يرجى إدخال اسمك الثلاثي (3 كلمات على الأقل).',er:'أدخل رقم الغرفة.',ch:'اختر نوع الغرفة',nr:'الغرفة العادية',rr:'الغرفة الحمراء',cp:'عدد الأشخاص',cu:'مخصص',cup:'العدد الأقصى',rn:'الغرفة الحمراء لشخصين فقط',en:'دخول الغرفة',bk:'رجوع',lock:'الغرفة مقفلة / ممتلئة (2/2)',full:'الغرفة ممتلئة',on:'متصل',reply:'رد',edit:'تعديل الرسالة',del:'مسح من عند الجميع',edited:'معدّلة',mp2:'اكتب رسالة...',rpl:'الرد على',edi:'تعديل الرسالة',inc:'مكالمة واردة',vcl:'مكالمة صوتية',vdl:'مكالمة فيديو',calling:'جاري الاتصال...',cerr:'تعذر بدء المكالمة. تحقق من أذونات الميكروفون والكاميرا.',cdec:'تم رفض المكالمة',big:'الحجم كبير جدًا',nodb:'تعذر تهيئة Firebase. تحقق من firebaseConfig.',rec:'جاري التسجيل',micerr:'الميكروفون غير متاح',dlb:'تحميل',loc:'ملف صوتي من جهازك (يشتغل عندك أنت فقط)',trk:'تغيير الموسيقى',conn:'تعذر الاتصال بالغرفة',room:'غرفة',typing:'يكتب الآن...',recing:'يسجل رسالة صوتية...',deleted:'مسح رسالة',out:'تسجيل خروج'},
-en:{sub:'Private, real-time chat',nm:'Full name (3 words)',nmp:'e.g. Omar Ali Hassan',rm:'Room ID',rmp:'e.g. 105',go:'Continue',e3:'Please enter your full triple name (at least 3 words).',er:'Enter a room ID.',ch:'Choose room type',nr:'Normal Room',rr:'Red Room',cp:'Capacity',cu:'Custom',cup:'Max users',rn:'Red Room is strictly for 2 people',en:'Enter room',bk:'Back',lock:'Room is locked / Full (2/2)',full:'Room is full',on:'online',reply:'Reply',edit:'Edit message',del:'Delete for everyone',edited:'edited',mp2:'Type a message...',rpl:'Replying to',edi:'Editing message',inc:'Incoming call',vcl:'Voice call',vdl:'Video call',calling:'Calling...',cerr:'Couldn\'t start the call. Check mic and camera permissions.',cdec:'Call declined',big:'File is too large',nodb:'Firebase failed to initialize. Check firebaseConfig.',rec:'Recording',micerr:'Microphone unavailable',dlb:'Download',loc:'Local audio file (plays only on your device)',trk:'Change track',conn:'Could not connect to the room',room:'Room',typing:'is typing...',recing:'is recording a voice note...',deleted:'deleted a message',out:'Log out'}};
+ar:{sub:'دردشة فورية وخاصة',nm:'الاسم الكامل (ثلاثي)',nmp:'مثال: عمر علي حسن',rm:'رقم الغرفة',rmp:'مثال: 105',go:'متابعة',e3:'يرجى إدخال اسمك الثلاثي (3 كلمات على الأقل).',er:'أدخل رقم الغرفة.',ch:'اختر نوع الغرفة',nr:'الغرفة العادية',rr:'الغرفة الحمراء',cp:'عدد الأشخاص',cu:'مخصص',cup:'العدد الأقصى',rn:'الغرفة الحمراء لشخصين فقط',en:'دخول الغرفة',bk:'رجوع',lock:'الغرفة مقفلة / ممتلئة (2/2)',full:'الغرفة ممتلئة',on:'متصل',reply:'رد',edit:'تعديل الرسالة',del:'مسح من عند الجميع',edited:'معدّلة',mp2:'اكتب رسالة...',rpl:'الرد على',edi:'تعديل الرسالة',inc:'مكالمة واردة',vcl:'مكالمة صوتية',vdl:'مكالمة فيديو',calling:'جاري الاتصال...',cerr:'تعذر بدء المكالمة. تحقق من أذونات الميكروفون والكاميرا.',cdec:'تم رفض المكالمة',big:'الحجم كبير جدًا',nodb:'تعذر تهيئة Firebase. تحقق من firebaseConfig.',rec:'جاري التسجيل',micerr:'الميكروفون غير متاح',dlb:'تحميل',loc:'ملف صوتي من جهازك (يشتغل عندك أنت فقط)',trk:'تغيير الموسيقى',conn:'تعذر الاتصال بالغرفة',room:'غرفة',typing:'يكتب الآن...',recing:'يسجل رسالة صوتية...',deleted:'مسح رسالة',lq:'هل تريد الخروج؟',yes:'نعم',no:'لا'},
+en:{sub:'Private, real-time chat',nm:'Full name (3 words)',nmp:'e.g. Omar Ali Hassan',rm:'Room ID',rmp:'e.g. 105',go:'Continue',e3:'Please enter your full triple name (at least 3 words).',er:'Enter a room ID.',ch:'Choose room type',nr:'Normal Room',rr:'Red Room',cp:'Capacity',cu:'Custom',cup:'Max users',rn:'Red Room is strictly for 2 people',en:'Enter room',bk:'Back',lock:'Room is locked / Full (2/2)',full:'Room is full',on:'online',reply:'Reply',edit:'Edit message',del:'Delete for everyone',edited:'edited',mp2:'Type a message...',rpl:'Replying to',edi:'Editing message',inc:'Incoming call',vcl:'Voice call',vdl:'Video call',calling:'Calling...',cerr:'Couldn\'t start the call. Check mic and camera permissions.',cdec:'Call declined',big:'File is too large',nodb:'Firebase failed to initialize. Check firebaseConfig.',rec:'Recording',micerr:'Microphone unavailable',dlb:'Download',loc:'Local audio file (plays only on your device)',trk:'Change track',conn:'Could not connect to the room',room:'Room',typing:'is typing...',recing:'is recording a voice note...',deleted:'deleted a message',lq:'Do you want to log out?',yes:'Yes',no:'No'}};
 let L=store.get('fc_lang')||'ar';
 const t=k=>(T[L]&&T[L][k])||T.en[k]||k;
 const S={uid:store.get('fc_uid')||('u'+Math.random().toString(36).slice(2,10)+Date.now().toString(36)),name:'',room:'',type:'normal',max:2,reply:null,edit:null,img:null,sound:true,pc:0};
@@ -307,21 +311,22 @@ $('en').onclick=async()=>{
  btn.disabled=false};
 
 /* ---------- chat ---------- */
-const M2={};let ready=false,online=0,roomRef=null,mrq=null;
+const M2={},P={},SEEN={};let ready=false,online=0,roomRef=null,mrq=null,PR={};
 function updCount(){const c=$('oc');if(c)c.textContent=online+'/'+(S.max||2)+' '+t('on')}
+function otherName(){const k=Object.keys(PR).filter(x=>x!==S.uid)[0];return k?(PR[k]&&PR[k].name)||'':''}
 function enterChat(){
  roomRef=db.ref('rooms/'+S.room);ready=false;$('rbd').textContent=t('room')+' '+S.room;show('chat');
  try{
   const pr=roomRef.child('presence/'+S.uid);
   db.ref('.info/connected').on('value',s=>{if(s.val()){pr.onDisconnect().remove();pr.set({name:S.name,ts:Date.now()})}});
-  roomRef.child('presence').on('value',s=>{online=Object.keys(s.val()||{}).length;updCount()});
+  roomRef.child('presence').on('value',s=>{PR=s.val()||{};online=Object.keys(PR).length;updCount()});
   roomRef.child('typing').on('value',s=>{const v=s.val()||{};const o=Object.keys(v).filter(k=>k!==S.uid).map(k=>v[k])[0];
    $('tp').textContent=o?first(o.name)+' '+t(o.s==='r'?'recing':'typing'):'';$('ttl').classList.toggle('ty',!!o)});
   mrq=roomRef.child('messages').orderByChild('ts').limitToLast(200);
-  mrq.on('child_added',s=>{const m=s.val();if(!m)return;draw(s.key,m);scrollEnd();if(ready&&m.uid!==S.uid)chime(false)});
+  mrq.on('child_added',s=>{const m=s.val();if(!m)return;draw(s.key,m);scrollEnd();if(ready&&m.uid!==S.uid)chime(false);markSeen()});
   mrq.on('child_changed',s=>{const m=s.val();if(m)draw(s.key,m)});
   mrq.on('child_removed',s=>{const old=M2[s.key];const e=$('m_'+s.key);if(e)e.remove();delete M2[s.key];if(ready&&old&&old.uid!==S.uid)toast(first(old.name)+' '+t('deleted'))});
-  roomRef.child('messages').once('value').then(()=>{ready=true;scrollEnd()});
+  roomRef.child('messages').once('value').then(()=>{ready=true;scrollEnd();markSeen()});
   if(S.type==='red'){
    roomRef.child('music').once('value').then(s=>{if(!s.exists())roomRef.child('music').set({on:true,track:0,ts:Date.now()})});
    roomRef.child('music').on('value',s=>{const v=s.val();if(!v)return;
@@ -330,18 +335,30 @@ function enterChat(){
   listenCalls();
  }catch(e){console.warn(e);toast(t('conn'))}
 }
+/* seen receipts */
+function markSeen(){
+ if(!roomRef||document.hidden||!$('chat').classList.contains('on'))return;
+ for(const k in M2){const m=M2[k];if(m.uid!==S.uid&&!SEEN[k]&&!(m.seen&&m.seen[S.uid])){SEEN[k]=1;try{roomRef.child('messages/'+k+'/seen/'+S.uid).set(true)}catch(e){}}}}
+document.addEventListener('visibilitychange',markSeen);window.addEventListener('focus',markSeen);
+/* logout: long-press on app title */
 function logout(){
  stopTyping();
  try{endCall(true)}catch(e){}
  try{if(roomRef){roomRef.child('presence/'+S.uid).remove();['presence','typing','music','calls'].forEach(n=>roomRef.child(n).off());roomRef.child('calls/ice').off()}if(mrq)mrq.off();db.ref('.info/connected').off()}catch(e){}
- mrq=null;roomRef=null;ready=false;online=0;S.room='';S.name='';
- $('msgs').textContent='';for(const k in M2)delete M2[k];
+ mrq=null;roomRef=null;ready=false;online=0;PR={};S.room='';S.name='';
+ $('msgs').textContent='';for(const k in M2)delete M2[k];for(const k in P)delete P[k];for(const k in SEEN)delete SEEN[k];
  clearBar();applyMode('normal');store.set('fc_name','');store.set('fc_room','');$('nm').value='';$('rid').value='';$('rbd').textContent='';$('tp').textContent='';$('ttl').classList.remove('ty');
  show('s1')}
-$('out').onclick=logout;
+let lpT=0;const ttl=$('ttl');
+ttl.addEventListener('pointerdown',()=>{clearTimeout(lpT);lpT=setTimeout(()=>{lpT=0;vib(30);$('lo').classList.add('on')},700)});
+['pointerup','pointerleave','pointercancel'].forEach(ev=>ttl.addEventListener(ev,()=>clearTimeout(lpT)));
+ttl.addEventListener('contextmenu',e=>e.preventDefault());
+$('ly').onclick=()=>{$('lo').classList.remove('on');logout()};
+$('ln').onclick=()=>$('lo').classList.remove('on');
 function scrollEnd(){try{const m=$('msgs');m.scrollTop=m.scrollHeight}catch(e){}}
 const tm=ts=>{try{return new Date(ts||Date.now()).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}catch(e){return''}};
 const prev=m=>m.type==='img'?'📷':m.type==='audio'?'🎤':(m.text||'').slice(0,80);
+const seenByOther=m=>!!(m.seen&&Object.keys(m.seen).some(u=>u!==S.uid));
 function player(src,dur){const w=E('div','ply'),p=E('button','pp','▶'),bar=E('div','pb'),fl=E('i'),tt=E('span','pt',fmt(dur||0)),a=new Audio(src);bar.appendChild(fl);
  p.onclick=()=>{try{a.paused?a.play():a.pause()}catch(e){}};a.onplay=()=>p.textContent='⏸';a.onpause=()=>p.textContent='▶';a.ontimeupdate=()=>{if(a.duration&&isFinite(a.duration))fl.style.width=a.currentTime/a.duration*100+'%'};a.onended=()=>{p.textContent='▶';fl.style.width='0'};
  w.append(p,bar,tt);return w}
@@ -355,7 +372,9 @@ function draw(k,m){
  if(m.type==='img'){const i=new Image();i.src=m.data;i.className='im';i.onclick=()=>zoom(m.data);b.appendChild(i);if(m.text)b.appendChild(E('div','tx',m.text))}
  else if(m.type==='audio')b.appendChild(player(m.data,m.dur));
  else b.appendChild(E('div','tx',m.text||''));
- b.appendChild(E('div','ft',(m.edited?'('+t('edited')+') ':'')+tm(m.ts)));
+ const f=E('div','ft');f.appendChild(E('span','',(m.edited?'('+t('edited')+') ':'')+tm(m.ts)));
+ if(mine){const sn=!P[k]&&seenByOther(m);const tk=E('span','tk'+(sn?' sn':''),P[k]?'🕓':(sn?'✓✓':'✓'));f.appendChild(tk)}
+ b.appendChild(f);
  const mb=E('button','mb','⋯');mb.onclick=e=>{e.stopPropagation();const r=mb.getBoundingClientRect();menu(k,r.left,r.bottom)};b.appendChild(mb);
 }
 function jump(id){const e=$('m_'+id);if(!e)return;e.scrollIntoView({behavior:'smooth',block:'center'});e.classList.add('flash');setTimeout(()=>e.classList.remove('flash'),1300)}
@@ -395,7 +414,11 @@ $('ti').oninput=()=>{grow();typingPing()};
 $('ti').onfocus=()=>setTimeout(scrollEnd,320);
 $('ti').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!/Mobi|Android/i.test(navigator.userAgent)){e.preventDefault();sendText()}};
 $('send').onclick=sendText;
-function push(o){try{const m=Object.assign({uid:S.uid,name:S.name,ts:firebase.database.ServerValue.TIMESTAMP},o);if(S.reply&&!o.noReply)m.reply=S.reply;delete m.noReply;roomRef.child('messages').push(m);chime(true)}catch(e){console.warn(e);toast(t('conn'))}}
+function push(o){
+ try{const m=Object.assign({uid:S.uid,name:S.name,ts:firebase.database.ServerValue.TIMESTAMP},o);if(S.reply&&!o.noReply)m.reply=S.reply;delete m.noReply;
+  const r=roomRef.child('messages').push();P[r.key]=1;
+  r.set(m).then(()=>{delete P[r.key];if(M2[r.key])draw(r.key,M2[r.key])}).catch(e=>{console.warn(e);delete P[r.key];toast(t('conn'))});
+  chime(true)}catch(e){console.warn(e);toast(t('conn'))}}
 function sendText(){
  const v=$('ti').value.trim();stopTyping();
  if(S.edit){if(!v)return;try{roomRef.child('messages/'+S.edit).update({text:v,edited:true})}catch(e){}clearBar();return}
@@ -450,13 +473,14 @@ function showCall(video,name){
  $('cn').textContent=name;$('cav').textContent=String(name||'?').trim().charAt(0).toUpperCase();$('ct').textContent=t('calling');
  $('cc').style.display=$('cf').style.display=video?'':'none';
  $('csp').classList.add('act');$('cm').classList.remove('act');$('cc').classList.remove('act');$('cm').textContent='🎙️';$('rv').volume=1}
+function setCallName(n){if(!n)return;$('cn').textContent=n;$('cav').textContent=String(n).trim().charAt(0).toUpperCase()}
 function startTimer(){clearInterval(ctI);ctS=Date.now();ctI=setInterval(()=>{$('ct').textContent=fmt((Date.now()-ctS)/1000)},500)}
 async function startCall(video){
  if(!db||pc||!roomRef)return;
  try{lstream=await navigator.mediaDevices.getUserMedia({audio:true,video:!!video});mkPC();
   const o=await pc.createOffer();await pc.setLocalDescription(o);
   await cref().set({callerId:S.uid,name:S.name,video:!!video,offer:{type:o.type,sdp:o.sdp},ts:Date.now()});
-  showCall(video,t(video?'vdl':'vcl'));
+  showCall(video,otherName()||t(video?'vdl':'vcl'));
  }catch(e){console.warn(e);toast(t('cerr'));endCall(true)}}
 $('vc').onclick=()=>startCall(false);$('vd').onclick=()=>startCall(true);
 function listenCalls(){
@@ -465,7 +489,7 @@ function listenCalls(){
    if(!v){if(pc||$('inc').classList.contains('on')||$('call').classList.contains('on'))endCall(false);return}
    curCall=v;
    if(v.callerId!==S.uid&&!pc&&!v.answer&&!v.declined&&!$('inc').classList.contains('on')&&!S.pc){$('incn').textContent=v.name||'';$('inck').textContent=t('inc')+' · '+t(v.video?'vdl':'vcl');$('inc').classList.add('on');ringStart()}
-   if(v.callerId===S.uid&&v.answer&&pc&&!pc.remoteDescription){try{await pc.setRemoteDescription({type:v.answer.type,sdp:v.answer.sdp});if(v.answer.name)$('cn').textContent=v.answer.name;flushIce();startTimer()}catch(e){console.warn(e)}}
+   if(v.callerId===S.uid&&v.answer&&pc&&!pc.remoteDescription){try{await pc.setRemoteDescription({type:v.answer.type,sdp:v.answer.sdp});setCallName(v.answer.name);flushIce();startTimer()}catch(e){console.warn(e)}}
    if(v.declined&&v.callerId===S.uid){toast(t('cdec'));endCall(true)}});
   cref().child('ice').on('child_added',s=>{const v=s.val();if(!v||v.from===S.uid)return;pend.push(v.c);flushIce()});
  }catch(e){console.warn(e)}}
