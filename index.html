@@ -14,11 +14,11 @@
 <link rel="icon" href="icon-192.png">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0e1322;--bg2:#161d33;--card:rgba(255,255,255,.07);--bd:rgba(255,255,255,.14);--tx:#eef1fb;--mu:#98a2c3;--ac:#8b7cff;--me:#5a4fd6;--them:#222b47;--d:1}
+:root{--bg:#0e1322;--bg2:#161d33;--card:rgba(255,255,255,.07);--bd:rgba(255,255,255,.14);--tx:#eef1fb;--mu:#98a2c3;--ac:#8b7cff;--ac2:#5fd0ff;--me:#5a4fd6;--them:#222b47;--d:1}
 html[dir=rtl]{--d:-1}
-body.light{--bg:#eef1f9;--bg2:#fff;--card:rgba(255,255,255,.75);--bd:rgba(20,30,70,.14);--tx:#151a2e;--mu:#59627f;--ac:#5b4be0;--me:#5b4be0;--them:#fff}
-body.red{--bg:#2b0918;--bg2:#3d0e24;--card:rgba(255,42,109,.12);--bd:rgba(255,42,109,.4);--tx:#ffe9f0;--mu:#eaa6bd;--ac:#ff2a6d;--me:#d6104f;--them:#4a1230}
-body.red.light{--bg:#ffe6ee;--bg2:#fff;--card:rgba(255,255,255,.7);--bd:rgba(214,16,79,.28);--tx:#4a0a22;--mu:#9c4a68;--ac:#e0145a;--me:#e0145a;--them:#fff}
+body.light{--bg:#eef1f9;--bg2:#fff;--card:rgba(255,255,255,.75);--bd:rgba(20,30,70,.14);--tx:#151a2e;--mu:#59627f;--ac:#5b4be0;--ac2:#0aa6d6;--me:#5b4be0;--them:#fff}
+body.red{--bg:#2b0918;--bg2:#3d0e24;--card:rgba(255,42,109,.12);--bd:rgba(255,42,109,.4);--tx:#ffe9f0;--mu:#eaa6bd;--ac:#ff2a6d;--ac2:#ffb36b;--me:#d6104f;--them:#4a1230}
+body.red.light{--bg:#ffe6ee;--bg2:#fff;--card:rgba(255,255,255,.7);--bd:rgba(214,16,79,.28);--tx:#4a0a22;--mu:#9c4a68;--ac:#e0145a;--ac2:#ff8a3d;--me:#e0145a;--them:#fff}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;font-family:Cairo,system-ui,sans-serif;color:var(--tx);background:var(--bg);transition:background .6s,color .4s}
 body{background:radial-gradient(900px 500px at 15% -10%,color-mix(in srgb,var(--ac) 28%,transparent),transparent),radial-gradient(700px 500px at 100% 110%,color-mix(in srgb,var(--ac) 18%,transparent),transparent),var(--bg)}
@@ -176,6 +176,52 @@ body:not(.red) #msgs{background-image:var(--doodle)}
 #s1 .svm small{font-size:11px}
 #s1 .svx{width:26px;height:26px}
 #ins{z-index:80}
+/* ===== v5: pro UI + animated brand ===== */
+#app{z-index:1}
+body::before,body::after{content:'';position:fixed;z-index:0;pointer-events:none;border-radius:50%;width:90vmax;height:90vmax;opacity:.22;will-change:transform}
+body::before{top:-45vmax;left:-35vmax;background:radial-gradient(circle,var(--ac) 0,transparent 62%);animation:drift1 22s ease-in-out infinite alternate}
+body::after{bottom:-50vmax;right:-40vmax;background:radial-gradient(circle,var(--ac2) 0,transparent 62%);animation:drift2 26s ease-in-out infinite alternate}
+@keyframes drift1{to{transform:translate(18vmax,14vmax) scale(1.15)}}
+@keyframes drift2{to{transform:translate(-16vmax,-12vmax) scale(1.2)}}
+.gt{background:linear-gradient(90deg,var(--ac),var(--ac2),var(--ac));background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:flow 5s linear infinite}
+.ttl .gt{color:transparent}
+@keyframes flow{to{background-position:200% center}}
+.brand{animation:flow 5s linear infinite,drop .9s cubic-bezier(.2,.9,.3,1.1) both}
+@keyframes drop{from{opacity:0;transform:translateY(-10px) scale(.96);letter-spacing:3px}}
+@keyframes fadeup{from{opacity:0;transform:translateY(8px)}}
+.cr{display:flex;align-items:center;justify-content:center;gap:8px;letter-spacing:.4px;animation:fadeup 1s .3s both}
+.cr::before,.cr::after{content:'';width:26px;height:1px;background:linear-gradient(90deg,transparent,var(--ac))}
+.cr::after{transform:scaleX(-1)}
+.cr b{font-weight:800;font-size:13px}
+.sp{display:inline-block;font-style:normal;color:var(--ac2);animation:twk 2s ease-in-out infinite}
+@keyframes twk{50%{opacity:.3;transform:scale(.7) rotate(90deg)}}
+.logo{width:52px;height:52px;margin:0 auto 6px;filter:drop-shadow(0 6px 16px color-mix(in srgb,var(--ac) 55%,transparent))}
+.logo svg{width:100%;height:100%;display:block;animation:bob 4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-4px)}}
+.dt{transform-box:fill-box;transform-origin:center;animation:dot 1.4s ease-in-out infinite}
+.dt.d2{animation-delay:.2s}.dt.d3{animation-delay:.4s}
+@keyframes dot{0%,60%,100%{transform:translateY(0);opacity:.6}30%{transform:translateY(-4px);opacity:1}}
+.glass{position:relative;box-shadow:0 24px 70px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.08)}
+.glass::before{content:'';position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(135deg,color-mix(in srgb,var(--ac) 70%,transparent),transparent 40%,color-mix(in srgb,var(--ac2) 55%,transparent));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+input[type=text]:focus,input[type=number]:focus{border-color:var(--ac);box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 25%,transparent)}
+#ti:focus{border-color:var(--ac)}
+.btn:not(.ghost){background:linear-gradient(135deg,var(--ac),color-mix(in srgb,var(--ac) 55%,var(--ac2)));box-shadow:0 8px 22px color-mix(in srgb,var(--ac) 38%,transparent);position:relative;overflow:hidden}
+.btn:not(.ghost)::after{content:'';position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);animation:shine 4.5s ease-in-out infinite;pointer-events:none}
+@keyframes shine{0%,60%{left:-60%}100%{left:130%}}
+.sva,.av{background:linear-gradient(135deg,var(--ac),var(--ac2))}
+.svr:hover{border-color:var(--ac)}
+.me .bub{background:linear-gradient(135deg,var(--me),color-mix(in srgb,var(--me) 68%,var(--ac2)))}
+#send{background:linear-gradient(135deg,var(--ac),color-mix(in srgb,var(--ac) 55%,var(--ac2)));border:0}
+#hd{box-shadow:0 6px 24px rgba(0,0,0,.18)}
+#s1 .glass>*:not(.brand){animation:fadeup .6s both}
+#s1 .glass>:nth-child(3){animation-delay:.05s}
+#s1 .glass>:nth-child(4){animation-delay:.1s}
+#s1 .glass>:nth-child(5){animation-delay:.15s}
+#s1 .glass>:nth-child(6){animation-delay:.2s}
+#s1 .glass>:nth-child(7){animation-delay:.25s}
+#s1 .glass>:nth-child(8){animation-delay:.3s}
+#s1 .glass>:nth-child(9){animation-delay:.35s}
+#s1 .glass>:nth-child(10){animation-delay:.4s}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -185,7 +231,8 @@ body:not(.red) #msgs{background-image:var(--doodle)}
 <section class="scr on" id="s1">
  <div class="tools"><button class="ic lg" data-lang aria-label="language">EN</button><button class="ic sw" data-theme aria-label="theme"></button></div>
  <div class="glass">
-  <h1 class="brand">Farhoud Chat</h1>
+  <div class="logo"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lgx" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--ac)"/><stop offset="1" style="stop-color:var(--ac2)"/></linearGradient></defs><rect width="64" height="64" rx="18" fill="url(#lgx)"/><path d="M32 14c-10.5 0-19 7.2-19 16.2 0 4.6 2.3 8.8 6 11.7-.3 2.6-1.4 5-3.2 7.1 3.6-.2 6.9-1.5 9.4-3.4 2.1.6 4.4.9 6.8.9 10.5 0 19-7.2 19-16.2S42.5 14 32 14z" fill="#fff" fill-opacity=".95"/><circle class="dt" cx="23" cy="30" r="2.6" style="fill:var(--ac)"/><circle class="dt d2" cx="32" cy="30" r="2.6" style="fill:var(--ac)"/><circle class="dt d3" cx="41" cy="30" r="2.6" style="fill:var(--ac)"/></svg></div>
+  <h1 class="brand gt">Farhoud Chat</h1>
   <p class="sub" data-i="sub"></p>
   <label for="nm" data-i="nm"></label><input type="text" id="nm" autocomplete="name" data-p="nmp">
   <label for="rid" data-i="rm"></label><input type="text" id="rid" autocomplete="off" maxlength="40" data-p="rmp">
@@ -193,13 +240,13 @@ body:not(.red) #msgs{background-image:var(--doodle)}
   <button class="btn" id="go" data-i="go"></button>
   <div id="saved"></div>
  </div>
- <div class="cr">Made by Ahmed Emad Farhoud</div>
+ <div class="cr"><span>Made by</span><i class="sp">✦</i><b class="gt">Ahmed Emad Farhoud</b></div>
 </section>
 
 <section class="scr" id="s2">
  <div class="tools"><button class="ic lg" data-lang>EN</button><button class="ic sw" data-theme></button></div>
  <div class="glass">
-  <h1 class="brand" style="font-size:26px">Farhoud Chat</h1>
+  <h1 class="brand gt" style="font-size:26px">Farhoud Chat</h1>
   <p class="sub" data-i="ch2"></p>
   <label data-i="cp"></label>
   <div class="cps" id="cps">
@@ -216,12 +263,12 @@ body:not(.red) #msgs{background-image:var(--doodle)}
   <button class="btn" id="en" data-i="en"></button>
   <button class="btn ghost" id="bk" data-i="bk"></button>
  </div>
- <div class="cr">Made by Ahmed Emad Farhoud</div>
+ <div class="cr"><span>Made by</span><i class="sp">✦</i><b class="gt">Ahmed Emad Farhoud</b></div>
 </section>
 
 <section class="scr" id="chat">
  <header id="hd">
-  <div class="r1"><div class="ttl" id="ttl"><b id="rn">Farhoud Chat</b><small class="cred">Made by Ahmed Emad Farhoud</small><small class="tp" id="tp"></small></div><span class="bdg" id="rbd"></span><span class="bdg" id="oc"></span></div>
+  <div class="r1"><div class="ttl" id="ttl"><b id="rn" class="gt">Farhoud Chat</b><small class="cred gt">Made by Ahmed Emad Farhoud</small><small class="tp" id="tp"></small></div><span class="bdg" id="rbd"></span><span class="bdg" id="oc"></span></div>
   <div class="r2">
    <button class="ic" id="vc" aria-label="voice call"></button><button class="ic" id="vd" aria-label="video call"></button>
    <button class="ic" id="snd" aria-label="sound">🔔</button><button class="ic" id="mus" style="display:none" aria-label="music">🎵</button>
@@ -747,8 +794,11 @@ window.addEventListener('appinstalled',closeInstall);
 $('iny').onclick=async()=>{closeInstall();if(dip){try{dip.prompt();await dip.userChoice}catch(e){}dip=null}};
 $('inn').onclick=closeInstall;
 if(/iphone|ipad|ipod/i.test(navigator.userAgent))setTimeout(()=>showInstall(true),1200);
-/* PWA + auto-resume last session */
-if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+/* PWA (auto-updates to the newest version) + auto-resume last session */
+if('serviceWorker' in navigator){
+ const hadCtl=!!navigator.serviceWorker.controller;let rl=false;
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!hadCtl||rl||S.room)return;rl=true;location.reload()});
+ addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{try{r.update()}catch(e){}}).catch(()=>{}))}
 try{const ss=JSON.parse(store.get('fc_sess')||'null');if(ss&&ss.room&&ss.name&&okRoom(ss.room))setTimeout(()=>quickJoin(ss),250)}catch(e){}
 </script>
 </body>
