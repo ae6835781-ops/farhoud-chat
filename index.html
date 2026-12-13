@@ -1,2018 +1,418 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" data-theme="dark">
+<html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <meta name="theme-color" content="#0f172a" id="theme-color-meta">
-    <title>Farhoud Chat</title>
-    
-    <!-- ============================================
-         PWA Meta Tags
-         ============================================ -->
-    <meta name="description" content="Farhoud Chat - تطبيق محادثة فوري احترافي وآمن">
-    <meta name="author" content="Ahmed Emad Farhoud">
-    
-    <!-- PWA Manifest -->
-    <link rel="manifest" href="manifest.json">
-    
-    <!-- Apple Touch Icons -->
-    <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-192.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="icons/icon-192.png">
-    <link rel="shortcut icon" href="icons/icon-192.png">
-    
-    <!-- Apple PWA Meta Tags -->
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="Farhoud Chat">
-    
-    <!-- Microsoft Tiles -->
-    <meta name="msapplication-TileImage" content="icons/icon-512.png">
-    <meta name="msapplication-TileColor" content="#0f172a">
-    <meta name="msapplication-tap-highlight" content="no">
-    
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
-
-    <style>
-        :root {
-            --bg-app: #f8fafc;
-            --bg-header: rgba(255, 255, 255, 0.85);
-            --bg-input: #ffffff;
-            --bg-msg-own: #3b82f6;
-            --bg-msg-other: #ffffff;
-            --text-primary: #0f172a;
-            --text-secondary: #64748b;
-            --text-msg-own: #ffffff;
-            --text-msg-other: #0f172a;
-            --accent-gradient: linear-gradient(135deg, #3b82f6 0%, #06b6d4 100%);
-            --border-color: #e2e8f0;
-            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
-            --glass-border: 1px solid rgba(255, 255, 255, 0.5);
-            --reply-bg: rgba(59, 130, 246, 0.1);
-            --reply-border: #3b82f6;
-        }
-
-        [data-theme="dark"] {
-            --bg-app: #0f172a;
-            --bg-header: rgba(30, 41, 59, 0.85);
-            --bg-input: #1e293b;
-            --bg-msg-own: #2563eb;
-            --bg-msg-other: #334155;
-            --text-primary: #f1f5f9;
-            --text-secondary: #94a3b8;
-            --text-msg-own: #ffffff;
-            --text-msg-other: #f1f5f9;
-            --accent-gradient: linear-gradient(135deg, #3b82f6 0%, #06b6d4 100%);
-            --border-color: #334155;
-            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
-            --glass-border: 1px solid rgba(255, 255, 255, 0.05);
-            --reply-bg: rgba(59, 130, 246, 0.15);
-            --reply-border: #3b82f6;
-        }
-
-        [data-romantic="true"] {
-            --bg-app: #1a0000;
-            --bg-header: rgba(40, 0, 20, 0.9);
-            --bg-input: #2d0015;
-            --bg-msg-own: #dc143c;
-            --bg-msg-other: #4a0020;
-            --text-primary: #ffe4e1;
-            --text-secondary: #ffb6c1;
-            --text-msg-own: #ffffff;
-            --text-msg-other: #ffe4e1;
-            --accent-gradient: linear-gradient(135deg, #ff1744 0%, #e91e63 50%, #9c27b0 100%);
-            --border-color: #4a0020;
-            --glass-border: 1px solid rgba(255, 105, 180, 0.2);
-            --reply-bg: rgba(220, 20, 60, 0.2);
-            --reply-border: #ff1744;
-        }
-
-        [data-romantic="true"][data-theme="light"] {
-            --bg-app: #fff0f5;
-            --bg-header: rgba(255, 240, 245, 0.9);
-            --bg-input: #ffffff;
-            --bg-msg-own: #ff1744;
-            --bg-msg-other: #ffe4e1;
-            --text-primary: #4a0020;
-            --text-secondary: #c71585;
-            --text-msg-own: #ffffff;
-            --text-msg-other: #4a0020;
-            --border-color: #ffb6c1;
-            --glass-border: 1px solid rgba(255, 105, 180, 0.3);
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            -webkit-tap-highlight-color: transparent;
-        }
-
-        html, body {
-            height: 100%;
-            overflow: hidden;
-        }
-
-        body {
-            font-family: 'Cairo', 'Poppins', sans-serif;
-            background-color: var(--bg-app);
-            color: var(--text-primary);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            transition: background-color 0.6s ease, color 0.4s ease;
-            overscroll-behavior: none;
-            -webkit-overflow-scrolling: touch;
-            position: relative;
-        }
-
-        body::before {
-            content: "";
-            position: fixed;
-            top: 0; left: 0; right: 0; bottom: 0;
-            background-image: 
-                radial-gradient(circle at 10% 20%, rgba(59, 130, 246, 0.08) 0%, transparent 20%),
-                radial-gradient(circle at 90% 80%, rgba(6, 182, 212, 0.08) 0%, transparent 20%);
-            pointer-events: none;
-            z-index: 0;
-            transition: all 0.6s ease;
-        }
-
-        [data-romantic="true"] body::before {
-            background-image: 
-                radial-gradient(circle at 15% 25%, rgba(255, 23, 68, 0.15) 0%, transparent 30%),
-                radial-gradient(circle at 85% 75%, rgba(233, 30, 99, 0.15) 0%, transparent 30%),
-                radial-gradient(circle at 50% 50%, rgba(156, 39, 176, 0.1) 0%, transparent 40%);
-        }
-
-        .hearts-container {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 1;
-            overflow: hidden;
-            display: none;
-        }
-
-        [data-romantic="true"] .hearts-container {
-            display: block;
-        }
-
-        .floating-heart {
-            position: absolute;
-            bottom: -50px;
-            font-size: 24px;
-            opacity: 0;
-            animation: floatUp 8s linear infinite;
-            pointer-events: none;
-        }
-
-        @keyframes floatUp {
-            0% {
-                transform: translateY(0) translateX(0) rotate(0deg);
-                opacity: 0;
-            }
-            10% { opacity: 0.8; }
-            90% { opacity: 0.6; }
-            100% {
-                transform: translateY(-110vh) translateX(var(--drift, 50px)) rotate(360deg);
-                opacity: 0;
-            }
-        }
-
-        #login-screen, #room-setup-screen {
-            background: var(--bg-header);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            padding: 2rem 1.5rem 1.5rem 1.5rem;
-            border-radius: 24px;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
-            width: 92%;
-            max-width: 400px;
-            text-align: center;
-            display: flex;
-            flex-direction: column;
-            gap: 1.2rem;
-            position: relative;
-            z-index: 10;
-            border: var(--glass-border);
-            animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-            max-height: 92vh;
-            overflow-y: auto;
-        }
-
-        #room-setup-screen {
-            display: none;
-        }
-
-        .top-controls {
-            position: absolute;
-            top: 12px;
-            left: 12px;
-            right: 12px;
-            display: flex;
-            justify-content: space-between;
-            z-index: 20;
-        }
-
-        .controls-group {
-            display: flex;
-            gap: 6px;
-        }
-
-        .icon-btn {
-            background: rgba(0,0,0,0.05);
-            border: none;
-            color: var(--text-secondary);
-            cursor: pointer;
-            padding: 8px;
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: all 0.3s;
-            min-width: 40px;
-            min-height: 40px;
-            font-family: inherit;
-            font-weight: 800;
-            font-size: 0.75rem;
-        }
-        [data-theme="dark"] .icon-btn { background: rgba(255,255,255,0.1); }
-        .icon-btn:hover, .icon-btn:active { 
-            background: var(--accent-gradient); 
-            color: white; 
-            transform: translateY(-2px);
-        }
-        .icon-btn.active {
-            background: var(--accent-gradient);
-            color: white;
-        }
-        .icon-btn svg { width: 20px; height: 20px; }
-
-        .animated-logo {
-            font-family: 'Poppins', sans-serif;
-            font-size: 2rem;
-            font-weight: 900;
-            background: var(--accent-gradient);
-            background-size: 200% auto;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            animation: shine 4s linear infinite;
-            margin-top: 2.5rem;
-            letter-spacing: -1px;
-        }
-
-        @keyframes shine {
-            to { background-position: 200% center; }
-        }
-
-        .welcome-text {
-            color: var(--text-secondary);
-            font-size: 0.9rem;
-            margin-bottom: 0.5rem;
-        }
-
-        .input-group { text-align: start; }
-        .input-group label {
-            display: block;
-            margin-bottom: 0.5rem;
-            font-weight: 700;
-            color: var(--text-primary);
-            font-size: 0.85rem;
-        }
-        .input-group input {
-            width: 100%;
-            padding: 14px 16px;
-            background: var(--bg-input);
-            border: 2px solid var(--border-color);
-            border-radius: 14px;
-            font-family: inherit;
-            font-size: 1rem;
-            color: var(--text-primary);
-            transition: all 0.3s;
-            outline: none;
-            -webkit-appearance: none;
-        }
-        .input-group input:focus { 
-            border-color: #3b82f6; 
-            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
-        }
-        [data-romantic="true"] .input-group input:focus {
-            border-color: #ff1744;
-            box-shadow: 0 0 0 4px rgba(255, 23, 68, 0.15);
-        }
-
-        .btn-primary {
-            background: var(--accent-gradient);
-            color: #ffffff;
-            border: none;
-            padding: 15px;
-            border-radius: 14px;
-            font-size: 1.05rem;
-            font-weight: 800;
-            cursor: pointer;
-            transition: all 0.3s;
-            font-family: inherit;
-            width: 100%;
-            margin-top: 0.5rem;
-            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
-            touch-action: manipulation;
-        }
-        .btn-primary:hover, .btn-primary:active { 
-            transform: translateY(-2px); 
-            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.4);
-        }
-
-        .setup-section {
-            text-align: start;
-            margin-top: 1rem;
-        }
-
-        .setup-section h3 {
-            font-size: 0.95rem;
-            font-weight: 700;
-            color: var(--text-primary);
-            margin-bottom: 0.8rem;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .setup-section h3 svg {
-            width: 20px;
-            height: 20px;
-        }
-
-        .option-buttons {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 10px;
-        }
-
-        .option-btn {
-            background: var(--bg-input);
-            border: 2px solid var(--border-color);
-            border-radius: 12px;
-            padding: 12px;
-            font-family: inherit;
-            font-size: 0.95rem;
-            font-weight: 600;
-            color: var(--text-primary);
-            cursor: pointer;
-            transition: all 0.3s;
-            text-align: center;
-        }
-
-        .option-btn:hover {
-            border-color: #3b82f6;
-            transform: translateY(-2px);
-        }
-
-        .option-btn.selected {
-            background: var(--accent-gradient);
-            color: white;
-            border-color: transparent;
-            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
-        }
-
-        .custom-input-wrapper {
-            margin-top: 10px;
-            display: none;
-        }
-
-        .custom-input-wrapper.show {
-            display: block;
-        }
-
-        .custom-input-wrapper input {
-            width: 100%;
-            padding: 12px 16px;
-            background: var(--bg-input);
-            border: 2px solid var(--border-color);
-            border-radius: 12px;
-            font-family: inherit;
-            font-size: 1rem;
-            color: var(--text-primary);
-            outline: none;
-            text-align: center;
-        }
-
-        .custom-input-wrapper input:focus {
-            border-color: #3b82f6;
-        }
-
-        /* تذييل المطور */
-        .developer-footer {
-            margin-top: 1.2rem;
-            padding-top: 1rem;
-            border-top: 1px solid var(--border-color);
-            text-align: center;
-            position: relative;
-            animation: fadeInFooter 1s ease-out 0.5s both;
-        }
-
-        .footer-line {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-            font-size: 0.78rem;
-            color: var(--text-secondary);
-            font-weight: 500;
-            flex-wrap: wrap;
-        }
-
-        .footer-line .label {
-            opacity: 0.85;
-        }
-
-        .developer-name {
-            font-family: 'Poppins', sans-serif;
-            font-weight: 800;
-            font-size: 0.85rem;
-            background: var(--accent-gradient);
-            background-size: 200% auto;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            animation: shine 4s linear infinite;
-            letter-spacing: 0.3px;
-            display: inline-block;
-            padding: 0 2px;
-        }
-
-        .footer-sparkle {
-            display: inline-block;
-            animation: sparkleRotate 3s ease-in-out infinite;
-            font-size: 0.9rem;
-            filter: drop-shadow(0 0 4px rgba(59, 130, 246, 0.5));
-        }
-
-        [data-romantic="true"] .footer-sparkle {
-            filter: drop-shadow(0 0 6px rgba(255, 23, 68, 0.6));
-        }
-
-        .footer-heart {
-            display: inline-block;
-            color: #ef4444;
-            animation: heartbeat 1.5s ease-in-out infinite;
-            font-size: 0.85rem;
-        }
-
-        [data-romantic="true"] .footer-heart {
-            color: #ff1744;
-            filter: drop-shadow(0 0 6px rgba(255, 23, 68, 0.8));
-        }
-
-        .footer-version {
-            margin-top: 6px;
-            font-size: 0.65rem;
-            color: var(--text-secondary);
-            opacity: 0.6;
-            letter-spacing: 1px;
-            font-family: 'Poppins', sans-serif;
-        }
-
-        @keyframes fadeInFooter {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        @keyframes sparkleRotate {
-            0%, 100% { transform: scale(1) rotate(0deg); opacity: 1; }
-            25% { transform: scale(1.2) rotate(15deg); opacity: 0.8; }
-            50% { transform: scale(1) rotate(0deg); opacity: 1; }
-            75% { transform: scale(1.2) rotate(-15deg); opacity: 0.8; }
-        }
-
-        @keyframes heartbeat {
-            0%, 100% { transform: scale(1); }
-            15% { transform: scale(1.3); }
-            30% { transform: scale(1); }
-            45% { transform: scale(1.2); }
-            60% { transform: scale(1); }
-        }
-
-        /* شاشة المحادثة */
-        #chat-screen {
-            display: none;
-            flex-direction: column;
-            width: 100%;
-            height: 100dvh;
-            max-width: 100%;
-            position: relative;
-            z-index: 10;
-            background: var(--bg-app);
-        }
-
-        @media (min-width: 768px) {
-            #chat-screen {
-                height: 95dvh;
-                max-width: 900px;
-                border-radius: 24px;
-                overflow: hidden;
-                box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
-                border: var(--glass-border);
-            }
-        }
-
-        .chat-header {
-            background: var(--bg-header);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            padding: 10px 16px;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            border-bottom: 1px solid var(--border-color);
-            z-index: 20;
-            min-height: 64px;
-            padding-top: max(10px, env(safe-area-inset-top));
-        }
-
-        .header-info { flex: 1; min-width: 0; }
-        .header-logo {
-            font-family: 'Poppins', sans-serif;
-            font-size: 1.15rem;
-            font-weight: 800;
-            background: var(--accent-gradient);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            animation: shine 4s linear infinite;
-            background-size: 200% auto;
-        }
-        .header-status {
-            font-size: 0.75rem;
-            color: #10b981;
-            font-weight: 600;
-            display: flex;
-            align-items: center;
-            gap: 4px;
-            margin-top: 2px;
-        }
-        .header-status::before {
-            content: "";
-            width: 6px;
-            height: 6px;
-            background: #10b981;
-            border-radius: 50%;
-            display: inline-block;
-            animation: pulse 2s infinite;
-        }
-        [data-romantic="true"] .header-status { color: #ff1744; }
-        [data-romantic="true"] .header-status::before { background: #ff1744; }
-
-        @keyframes pulse {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.5; }
-        }
-
-        .header-actions { display: flex; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
-
-        #messages-container {
-            flex: 1;
-            overflow-y: auto;
-            padding: 16px;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            scroll-behavior: smooth;
-            overscroll-behavior: contain;
-            position: relative;
-            z-index: 5;
-        }
-
-        .message {
-            max-width: 82%;
-            padding: 8px 12px 10px 12px;
-            border-radius: 18px;
-            position: relative;
-            word-wrap: break-word;
-            box-shadow: var(--shadow);
-            animation: popIn 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-            font-size: 0.95rem;
-            line-height: 1.5;
-            cursor: pointer;
-            transition: transform 0.2s;
-        }
-        .message:active { transform: scale(0.98); }
-
-        .message.own {
-            align-self: flex-start;
-            background: var(--bg-msg-own);
-            color: var(--text-msg-own);
-            border-bottom-right-radius: 4px;
-        }
-        
-        .message.other {
-            align-self: flex-end;
-            background: var(--bg-msg-other);
-            color: var(--text-msg-other);
-            border-bottom-left-radius: 4px;
-            border: 1px solid var(--border-color);
-        }
-
-        .message-sender {
-            font-size: 0.75rem;
-            font-weight: 800;
-            color: #06b6d4;
-            margin-bottom: 4px;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-        [data-romantic="true"] .message-sender { color: #ff69b4; }
-
-        .message-reply {
-            background: var(--reply-bg);
-            border-inline-start: 3px solid var(--reply-border);
-            padding: 6px 10px;
-            border-radius: 8px;
-            margin-bottom: 6px;
-            font-size: 0.8rem;
-            line-height: 1.3;
-        }
-        .message-reply .reply-sender {
-            font-weight: 800;
-            font-size: 0.7rem;
-            color: var(--reply-border);
-            margin-bottom: 2px;
-        }
-        .message-reply .reply-text {
-            opacity: 0.85;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            max-width: 250px;
-        }
-
-        .message-text {
-            white-space: pre-wrap;
-            word-break: break-word;
-        }
-
-        .message-meta {
-            display: flex;
-            justify-content: flex-end;
-            align-items: center;
-            gap: 5px;
-            margin-top: 4px;
-        }
-
-        .message-time {
-            font-size: 0.65rem;
-            color: var(--text-secondary);
-            opacity: 0.8;
-        }
-        .message.own .message-time { color: rgba(255,255,255,0.7); }
-
-        .message-status {
-            color: #38bdf8;
-            display: flex;
-        }
-        .message-status svg { width: 16px; height: 16px; }
-
-        .message-actions {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            background: var(--bg-header);
-            backdrop-filter: blur(12px);
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            padding: 6px;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
-            display: none;
-            z-index: 100;
-            animation: popIn 0.2s ease-out;
-        }
-        .message-actions.show { display: flex; gap: 4px; }
-        .message.own .message-actions { left: -50px; }
-        .message.other .message-actions { right: -50px; }
-        
-        @media (max-width: 500px) {
-            .message.own .message-actions { left: 5px; top: -40px; transform: none; }
-            .message.other .message-actions { right: 5px; top: -40px; transform: none; }
-        }
-
-        .action-btn {
-            background: transparent;
-            border: none;
-            color: var(--text-primary);
-            cursor: pointer;
-            padding: 8px;
-            border-radius: 8px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: all 0.2s;
-        }
-        .action-btn:hover { background: var(--accent-gradient); color: white; }
-        .action-btn svg { width: 18px; height: 18px; }
-
-        .reply-bar {
-            background: var(--bg-header);
-            backdrop-filter: blur(12px);
-            padding: 10px 16px;
-            border-top: 1px solid var(--border-color);
-            display: none;
-            align-items: center;
-            gap: 10px;
-            animation: slideUp 0.3s ease-out;
-        }
-        .reply-bar.show { display: flex; }
-
-        .reply-bar-content {
-            flex: 1;
-            background: var(--reply-bg);
-            border-inline-start: 3px solid var(--reply-border);
-            padding: 8px 12px;
-            border-radius: 8px;
-            min-width: 0;
-        }
-        .reply-bar-sender {
-            font-size: 0.75rem;
-            font-weight: 800;
-            color: var(--reply-border);
-            margin-bottom: 2px;
-        }
-        .reply-bar-text {
-            font-size: 0.85rem;
-            color: var(--text-secondary);
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-        .reply-bar-close {
-            background: transparent;
-            border: none;
-            color: var(--text-secondary);
-            cursor: pointer;
-            padding: 6px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        .reply-bar-close:hover { background: rgba(0,0,0,0.05); }
-        [data-theme="dark"] .reply-bar-close:hover { background: rgba(255,255,255,0.1); }
-
-        @keyframes slideUp {
-            from { transform: translateY(20px); opacity: 0; }
-            to { transform: translateY(0); opacity: 1; }
-        }
-
-        .input-area {
-            background: var(--bg-header);
-            backdrop-filter: blur(12px);
-            padding: 10px 12px;
-            display: flex;
-            align-items: flex-end;
-            gap: 10px;
-            border-top: 1px solid var(--border-color);
-            padding-bottom: max(10px, env(safe-area-inset-bottom));
-        }
-
-        html[dir="rtl"] .input-area { flex-direction: row-reverse; }
-        html[dir="ltr"] .input-area { flex-direction: row; }
-
-        #message-input {
-            flex: 1;
-            padding: 12px 16px;
-            background: var(--bg-input);
-            border: 1px solid var(--border-color);
-            border-radius: 24px;
-            font-family: inherit;
-            font-size: 1rem;
-            color: var(--text-primary);
-            outline: none;
-            transition: all 0.3s;
-            max-height: 120px;
-            resize: none;
-            -webkit-appearance: none;
-        }
-        #message-input:focus { 
-            border-color: #3b82f6; 
-            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
-        }
-        [data-romantic="true"] #message-input:focus {
-            border-color: #ff1744;
-            box-shadow: 0 0 0 3px rgba(255, 23, 68, 0.15);
-        }
-        #message-input::placeholder { color: var(--text-secondary); }
-
-        .btn-send {
-            background: var(--accent-gradient);
-            color: white;
-            border: none;
-            width: 48px;
-            height: 48px;
-            border-radius: 50%;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: all 0.2s;
-            flex-shrink: 0;
-            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
-            touch-action: manipulation;
-        }
-        .btn-send:active { transform: scale(0.92); }
-        .btn-send svg { width: 22px; height: 22px; }
-
-        @keyframes fadeInUp {
-            from { opacity: 0; transform: translateY(40px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        @keyframes popIn {
-            from { opacity: 0; transform: scale(0.9) translateY(15px); }
-            to { opacity: 1; transform: scale(1) translateY(0); }
-        }
-
-        #messages-container::-webkit-scrollbar { width: 6px; }
-        #messages-container::-webkit-scrollbar-track { background: transparent; }
-        #messages-container::-webkit-scrollbar-thumb { background-color: rgba(100, 116, 139, 0.3); border-radius: 10px; }
-
-        @media (max-width: 480px) {
-            .animated-logo { font-size: 1.8rem; }
-            .header-logo { font-size: 1rem; }
-            .message { font-size: 0.9rem; }
-            #message-input { font-size: 0.95rem; }
-            .icon-btn { min-width: 36px; min-height: 36px; padding: 6px; }
-            .icon-btn svg { width: 18px; height: 18px; }
-            .developer-name { font-size: 0.78rem; }
-            .footer-line { font-size: 0.72rem; }
-        }
-    </style>
+<meta charset="utf-8">
+<title>Farhoud Chat</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0e1322;--bg2:#161d33;--card:rgba(255,255,255,.07);--bd:rgba(255,255,255,.14);--tx:#eef1fb;--mu:#98a2c3;--ac:#8b7cff;--me:#5a4fd6;--them:#222b47;--d:1}
+html[dir=rtl]{--d:-1}
+body.light{--bg:#eef1f9;--bg2:#fff;--card:rgba(255,255,255,.75);--bd:rgba(20,30,70,.14);--tx:#151a2e;--mu:#59627f;--ac:#5b4be0;--me:#5b4be0;--them:#fff}
+body.red{--bg:#2b0918;--bg2:#3d0e24;--card:rgba(255,42,109,.12);--bd:rgba(255,42,109,.4);--tx:#ffe9f0;--mu:#eaa6bd;--ac:#ff2a6d;--me:#d6104f;--them:#4a1230}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;font-family:Cairo,system-ui,sans-serif;color:var(--tx);background:var(--bg);transition:background .6s,color .4s}
+body{background:radial-gradient(900px 500px at 15% -10%,color-mix(in srgb,var(--ac) 28%,transparent),transparent),radial-gradient(700px 500px at 100% 110%,color-mix(in srgb,var(--ac) 18%,transparent),transparent),var(--bg)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+#app{position:fixed;top:0;left:0;right:0;height:100vh;height:100dvh;height:var(--h,100dvh)}
+.scr{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;padding:16px;overflow:auto;gap:14px}
+.scr.on{display:flex}
+.glass{width:100%;max-width:420px;background:var(--card);border:1px solid var(--bd);border-radius:22px;padding:22px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 20px 60px rgba(0,0,0,.25);animation:rise .6s cubic-bezier(.2,.9,.3,1.1)}
+@keyframes rise{from{opacity:0;transform:translateY(24px) scale(.97)}}
+.brand{font-size:34px;font-weight:800;letter-spacing:-.5px;direction:ltr;text-align:center;margin:0}
+.cr{direction:ltr;font-size:12px;color:var(--mu);text-align:center}
+.sub{text-align:center;color:var(--mu);margin:2px 0 16px;font-size:14px}
+label{display:block;font-size:13px;color:var(--mu);margin:12px 0 5px}
+input[type=text],input[type=number]{width:100%;padding:12px 14px;border-radius:13px;border:1px solid var(--bd);background:var(--bg2);outline:0;transition:border .2s,box-shadow .2s}
+input:focus-visible,button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.btn{width:100%;padding:13px;border-radius:14px;background:var(--ac);color:#fff;font-weight:700;margin-top:16px;transition:transform .15s,filter .2s}
+.btn:active{transform:scale(.96)}.btn:hover{filter:brightness(1.1)}
+.ghost{background:transparent;border:1px solid var(--bd);color:var(--tx)}
+.err{color:#ff6b8b;font-size:13px;min-height:18px;margin-top:8px}
+.tools{position:absolute;top:12px;inset-inline-end:12px;display:flex;gap:8px;align-items:center;z-index:3}
+.ic{width:36px;height:36px;border-radius:12px;background:var(--card);border:1px solid var(--bd);display:grid;place-items:center;font-size:16px;transition:transform .15s,background .2s}
+.ic:active{transform:scale(.88)}.ic.off{opacity:.45}
+.lg{font-weight:700;font-size:13px;width:auto;padding:0 12px}
+.sw{width:56px;height:32px;border-radius:16px;background:var(--card);border:1px solid var(--bd);position:relative}
+.sw::after{content:'🌙';position:absolute;top:3px;inset-inline-start:3px;width:24px;height:24px;border-radius:50%;background:var(--ac);display:grid;place-items:center;font-size:13px;transition:transform .35s cubic-bezier(.3,1.4,.5,1);transform:translateX(0)}
+body.light .sw::after{content:'☀️';transform:translateX(calc(24px * var(--d)))}
+.rt{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rc{padding:14px 10px;border-radius:16px;border:2px solid var(--bd);background:var(--bg2);text-align:center;transition:all .3s}
+.rc.sel{border-color:var(--ac);box-shadow:0 0 24px color-mix(in srgb,var(--ac) 50%,transparent);transform:translateY(-2px)}
+.rc b{display:block;font-size:15px}.rc span{font-size:12px;color:var(--mu)}.rc i{font-size:26px;font-style:normal}
+.cps{display:flex;gap:8px;flex-wrap:wrap}
+.cp{flex:1;min-width:60px;padding:10px;border-radius:12px;border:1px solid var(--bd);background:var(--bg2);transition:all .2s}
+.cp.sel{background:var(--ac);color:#fff;border-color:var(--ac)}.cp:disabled{opacity:.35;cursor:not-allowed}
+.note{font-size:12px;color:var(--ac);margin-top:8px;display:none}
+body.red .note{display:block}
+#chat{padding:0;justify-content:flex-start;gap:0;align-items:stretch}
+#hd{padding:8px 10px;background:var(--card);border-bottom:1px solid var(--bd);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);display:flex;flex-direction:column;gap:6px;flex:none}
+.r1,.r2{display:flex;align-items:center;gap:8px}
+.r2{overflow-x:auto;scrollbar-width:none}.r2 .ic{flex:none;width:34px;height:34px}
+.ttl{flex:1;line-height:1.1;min-width:0}.ttl b{font-size:18px;font-weight:800;direction:ltr;display:block}.ttl small{font-size:10px;color:var(--mu);direction:ltr;display:block}
+.bdg{font-size:12px;padding:4px 10px;border-radius:20px;background:var(--bg2);border:1px solid var(--bd);white-space:nowrap}
+#mbar{display:none;align-items:center;gap:8px;font-size:12px;color:var(--mu)}
+body.red #mbar.show{display:flex}
+#mbar input{flex:1;accent-color:var(--ac)}
+#msgs{flex:1;overflow-y:auto;padding:12px 10px;display:flex;flex-direction:column;gap:6px;overscroll-behavior:contain}
+.msg{display:flex;max-width:84%;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;animation:pop .3s cubic-bezier(.2,1.2,.4,1)}
+@keyframes pop{from{opacity:0;transform:scale(.85) translateY(10px)}}
+.msg.me{align-self:flex-end}.msg.them{align-self:flex-start}
+.bub{position:relative;padding:8px 12px 6px;border-radius:16px;background:var(--them);color:var(--tx);box-shadow:0 2px 8px rgba(0,0,0,.15);min-width:70px;word-break:break-word}
+.me .bub{background:var(--me);color:#fff;border-end-end-radius:4px}.them .bub{border-end-start-radius:4px}
+.nm{font-size:11px;font-weight:700;color:var(--ac);margin-bottom:2px}
+.tx{white-space:pre-wrap;font-size:15px;line-height:1.5}
+.ft{font-size:10px;opacity:.7;text-align:end;margin-top:2px}
+.qt{border-inline-start:3px solid var(--ac);background:rgba(0,0,0,.18);padding:4px 8px;border-radius:8px;margin-bottom:5px;font-size:12px;cursor:pointer;display:block}
+.qt b{display:block;color:var(--ac)}.me .qt b{color:#fff}
+.mb{position:absolute;top:2px;inset-inline-end:4px;font-size:14px;opacity:0;color:inherit;line-height:1}
+.bub:hover .mb{opacity:.7}
+.im{max-width:100%;max-height:260px;border-radius:12px;display:block;cursor:zoom-in;margin-bottom:4px}
+.flash .bub{animation:fl 1.2s}@keyframes fl{30%{box-shadow:0 0 0 4px var(--ac)}}
+.ply{display:flex;align-items:center;gap:8px;min-width:190px}.pp{width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.2);color:inherit}
+.pb{flex:1;height:5px;border-radius:3px;background:rgba(255,255,255,.25);overflow:hidden}.pb i{display:block;height:100%;width:0;background:#fff}.pt{font-size:11px}
+#menu{position:fixed;z-index:50;background:var(--bg2);border:1px solid var(--bd);border-radius:14px;padding:6px;box-shadow:0 12px 40px rgba(0,0,0,.4);display:none;min-width:170px;transform-origin:top;animation:pop .2s}
+#menu.on{display:block}#menu button{display:flex;gap:10px;width:100%;padding:10px 12px;border-radius:10px;text-align:start}#menu button:hover{background:var(--card)}#menu .dg{color:#ff5c7c}
+#sub{display:none;align-items:center;gap:10px;padding:6px 12px;background:var(--bg2);border-top:1px solid var(--bd);font-size:13px;flex:none}
+#sub.on{display:flex}#sub div{flex:1;min-width:0;border-inline-start:3px solid var(--ac);padding-inline-start:8px}#sub b{display:block;color:var(--ac);font-size:12px}#sub span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--mu)}#sub img{height:44px;border-radius:8px}
+#ib{display:flex;align-items:flex-end;gap:6px;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--bd);flex:none}
+#ti{flex:1;resize:none;max-height:110px;padding:10px 14px;border-radius:20px;border:1px solid var(--bd);background:var(--bg2);outline:0;line-height:1.4;min-height:42px}
+#send{background:var(--ac);color:#fff;transition:transform .2s}#send:active{transform:scale(.8) rotate(-15deg)}
+#recbar{display:none;flex:1;align-items:center;gap:10px;padding:0 6px}#recbar.on{display:flex}#recbar i{width:10px;height:10px;border-radius:50%;background:#ff3b5c;animation:bl 1s infinite}@keyframes bl{50%{opacity:.2}}
+.ov{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px;padding:16px}
+.ov.on{display:flex}.ov img{max-width:100%;max-height:78%;border-radius:12px}
+#call video{background:#000}#rv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#lv{position:absolute;top:16px;inset-inline-end:16px;width:100px;height:140px;object-fit:cover;border-radius:14px;border:2px solid var(--ac);z-index:2}
+#call .in{position:relative;z-index:2;text-align:center;color:#fff;margin-top:auto;display:flex;flex-direction:column;gap:14px;align-items:center}
+.cb{display:flex;gap:14px}.cb .ic{width:56px;height:56px;border-radius:50%;font-size:22px}.hang{background:#e5173f!important}.acc{background:#19b25a!important}
+#inc{background:rgba(10,10,20,.9)}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--bg2);color:var(--tx);border:1px solid var(--bd);padding:10px 16px;border-radius:14px;z-index:99;font-size:13px;max-width:90%;text-align:center;animation:pop .3s}
+.ht{position:fixed;bottom:-30px;pointer-events:none;z-index:1;color:var(--ac);opacity:.5;animation:up linear forwards}
+@keyframes up{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
-
-    <div class="hearts-container" id="hearts-container"></div>
-
-    <!-- شاشة الدخول -->
-    <div id="login-screen">
-        <div class="top-controls">
-            <div class="controls-group">
-                <button class="icon-btn" id="lang-toggle" title="Change Language">
-                    <span id="lang-text">EN</span>
-                </button>
-            </div>
-            <div class="controls-group">
-                <button class="icon-btn" id="theme-toggle-login" title="تغيير المظهر">
-                    <svg id="icon-theme" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" /></svg>
-                </button>
-            </div>
-        </div>
-
-        <div class="animated-logo">Farhoud Chat</div>
-        <p class="welcome-text" data-i18n="welcome">تجربة محادثة فورية احترافية وآمنة</p>
-        
-        <form id="login-form">
-            <div class="input-group">
-                <label for="username" data-i18n="name">الاسم</label>
-                <input type="text" id="username" data-i18n-placeholder="namePlaceholder" placeholder="أدخل اسمك هنا" required autocomplete="off">
-            </div>
-            
-            <div class="input-group" style="margin-top: 1rem;">
-                <label for="room-id" data-i18n="roomId">كود الغرفة</label>
-                <input type="text" id="room-id" data-i18n-placeholder="roomIdPlaceholder" placeholder="مثال: room123" required autocomplete="off">
-            </div>
-            
-            <button type="submit" class="btn-primary" data-i18n="next">التالي</button>
-        </form>
-
-        <div class="developer-footer">
-            <div class="footer-line">
-                <span class="label" data-i18n="developedBy">تم التطوير بواسطة</span>
-                <span class="footer-heart"></span>
-                <span class="developer-name">Ahmed Emad Farhoud</span>
-                <span class="footer-sparkle"></span>
-            </div>
-            <div class="footer-version">FARHOUD CHAT • v2.0</div>
-        </div>
-    </div>
-
-    <!-- شاشة إعدادات الغرفة -->
-    <div id="room-setup-screen">
-        <div class="top-controls">
-            <div class="controls-group">
-                <button class="icon-btn" id="back-to-login" title="رجوع">
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
-                    </svg>
-                </button>
-            </div>
-            <div class="controls-group">
-                <button class="icon-btn" id="theme-toggle-setup" title="تغيير المظهر">
-                    <svg class="icon-theme-svg" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" /></svg>
-                </button>
-            </div>
-        </div>
-
-        <div class="animated-logo">Farhoud Chat</div>
-        <p class="welcome-text" data-i18n="roomSetup">إعدادات الغرفة</p>
-
-        <div class="setup-section">
-            <h3>
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
-                </svg>
-                <span data-i18n="maxUsers">الحد الأقصى للأشخاص</span>
-            </h3>
-            <div class="option-buttons" id="user-limit-options">
-                <button class="option-btn" data-value="2">2</button>
-                <button class="option-btn" data-value="3">3</button>
-                <button class="option-btn" data-value="4">4</button>
-                <button class="option-btn" data-value="custom" data-i18n="custom">مخصص</button>
-            </div>
-            <div class="custom-input-wrapper" id="custom-user-limit-wrapper">
-                <input type="number" id="custom-user-limit" min="2" max="100" placeholder="أدخل العدد" data-i18n-placeholder="enterNumber">
-            </div>
-        </div>
-
-        <div class="setup-section">
-            <h3>
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
-                </svg>
-                <span data-i18n="roomTheme">نوع الغرفة</span>
-            </h3>
-            <div class="option-buttons" id="room-theme-options">
-                <button class="option-btn" data-value="normal" data-i18n="normalRoom">عادية</button>
-                <button class="option-btn" data-value="romantic" data-i18n="romanticRoom">رومانسية ❤️</button>
-            </div>
-        </div>
-
-        <button class="btn-primary" id="enter-room-btn" data-i18n="enterRoom">دخول الغرفة</button>
-
-        <div class="developer-footer">
-            <div class="footer-line">
-                <span class="label" data-i18n="developedBy">تم التطوير بواسطة</span>
-                <span class="footer-heart">❤️</span>
-                <span class="developer-name">Ahmed Emad Farhoud</span>
-                <span class="footer-sparkle">✨</span>
-            </div>
-            <div class="footer-version">FARHOUD CHAT • v2.0</div>
-        </div>
-    </div>
-
-    <!-- شاشة المحادثة -->
-    <div id="chat-screen">
-        <header class="chat-header">
-            <div class="header-info">
-                <div class="header-logo">Farhoud Chat</div>
-                <div class="header-status">
-                    <span id="online-count" data-i18n-template="onlineCount">1 متصل</span>
-                </div>
-            </div>
-            <div class="header-actions">
-                <button class="icon-btn" id="music-toggle" title="الموسيقى">
-                    <svg id="music-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
-                    </svg>
-                </button>
-                <button class="icon-btn" id="sound-toggle" title="الصوت">
-                    <svg id="sound-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
-                    </svg>
-                </button>
-                <button class="icon-btn" id="theme-toggle-chat" title="تغيير المظهر">
-                    <svg class="icon-theme-svg" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" /></svg>
-                </button>
-                <button class="icon-btn" id="logout-btn" title="خروج" style="color: #ef4444;">
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" /></svg>
-                </button>
-            </div>
-        </header>
-
-        <div id="messages-container"></div>
-
-        <div class="reply-bar" id="reply-bar">
-            <div class="reply-bar-content">
-                <div class="reply-bar-sender" id="reply-bar-sender"></div>
-                <div class="reply-bar-text" id="reply-bar-text"></div>
-            </div>
-            <button class="reply-bar-close" id="reply-bar-close">
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-                </svg>
-            </button>
-        </div>
-
-        <div class="input-area">
-            <input type="text" id="message-input" data-i18n-placeholder="typeMessage" placeholder="اكتب رسالة..." autocomplete="off">
-            <button id="send-btn" class="btn-send" title="إرسال">
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 5l7 7-7 7M5 12h15" />
-                </svg>
-            </button>
-        </div>
-    </div>
-
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-        import { 
-            getDatabase, ref, push, onChildAdded, query, orderByChild, serverTimestamp, off,
-            set, onDisconnect, onValue, remove, get
-        } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
-
-        const firebaseConfig = {
-            apiKey: "AIzaSyACokfeCCP_MVLSHWWbSiyPldI8EYlxiPM",
-            authDomain: "farhoud-chat.firebaseapp.com",
-            projectId: "farhoud-chat",
-            storageBucket: "farhoud-chat.firebasestorage.app",
-            messagingSenderId: "1026531075382",
-            appId: "1:1026531075382:web:b03b6d901768bf8adc7f97",
-            measurementId: "G-0WFK2T97SB"
-        };
-
-        const app = initializeApp(firebaseConfig);
-        const db = getDatabase(app);
-
-        const translations = {
-            ar: {
-                welcome: "تجربة محادثة فورية احترافية وآمنة",
-                name: "الاسم",
-                namePlaceholder: "أدخل اسمك هنا",
-                roomId: "كود الغرفة",
-                roomIdPlaceholder: "مثال: room123",
-                next: "التالي",
-                roomSetup: "إعدادات الغرفة",
-                maxUsers: "الحد الأقصى للأشخاص",
-                custom: "مخصص",
-                enterNumber: "أدخل العدد",
-                roomTheme: "نوع الغرفة",
-                normalRoom: "عادية",
-                romanticRoom: "رومانسية ❤️",
-                enterRoom: "دخول الغرفة",
-                typeMessage: "اكتب رسالة...",
-                onlineCount: (n, max) => max ? `${n}/${max} متصل` : `${n} متصل`,
-                exitConfirm: "هل أنت متأكد من الخروج من هذه الغرفة؟",
-                langBtn: "EN",
-                replyLabel: "رد على",
-                roomFull: "الغرفة ممتلئة! الحد الأقصى: ",
-                developedBy: "تم التطوير بواسطة",
-                installTitle: "تثبيت التطبيق",
-                installDesc: "أضف Farhoud Chat إلى شاشتك الرئيسية",
-                installBtn: "تثبيت",
-                updateAvailable: "يتوفر تحديث جديد للتطبيق. هل تريد التحديث الآن؟"
-            },
-            en: {
-                welcome: "A professional and secure instant messaging experience",
-                name: "Name",
-                namePlaceholder: "Enter your name",
-                roomId: "Room ID",
-                roomIdPlaceholder: "e.g., room123",
-                next: "Next",
-                roomSetup: "Room Setup",
-                maxUsers: "Maximum Users",
-                custom: "Custom",
-                enterNumber: "Enter number",
-                roomTheme: "Room Theme",
-                normalRoom: "Normal",
-                romanticRoom: "Romantic ❤️",
-                enterRoom: "Enter Room",
-                typeMessage: "Type a message...",
-                onlineCount: (n, max) => max ? `${n}/${max} Online` : `${n} Online`,
-                exitConfirm: "Are you sure you want to leave this room?",
-                langBtn: "عربي",
-                replyLabel: "Reply to",
-                roomFull: "Room is full! Maximum: ",
-                developedBy: "Developed by",
-                installTitle: "Install App",
-                installDesc: "Add Farhoud Chat to your home screen",
-                installBtn: "Install",
-                updateAvailable: "A new update is available. Update now?"
-            }
-        };
-
-        let currentLang = localStorage.getItem('farhoud_lang') || 'ar';
-        let currentUserName = '';
-        let currentRoomId = '';
-        let messagesQuery = null;
-        let isListenerActive = false;
-        let soundEnabled = localStorage.getItem('farhoud_sound') !== 'false';
-        let musicEnabled = localStorage.getItem('farhoud_music') === 'true';
-        let romanticMode = false;
-        let currentReply = null;
-        let presenceRef = null;
-        let presenceListener = null;
-        let roomSettingsRef = null;
-        let roomSettingsListener = null;
-        let selectedUserLimit = null;
-        let selectedRoomTheme = 'normal';
-        let isRoomOwner = false;
-
-        const loginScreen = document.getElementById('login-screen');
-        const roomSetupScreen = document.getElementById('room-setup-screen');
-        const chatScreen = document.getElementById('chat-screen');
-        const loginForm = document.getElementById('login-form');
-        const usernameInput = document.getElementById('username');
-        const roomIdInput = document.getElementById('room-id');
-        const logoutBtn = document.getElementById('logout-btn');
-        const messagesContainer = document.getElementById('messages-container');
-        const messageInput = document.getElementById('message-input');
-        const sendBtn = document.getElementById('send-btn');
-        const langToggle = document.getElementById('lang-toggle');
-        const langText = document.getElementById('lang-text');
-        const soundToggle = document.getElementById('sound-toggle');
-        const soundIcon = document.getElementById('sound-icon');
-        const musicToggle = document.getElementById('music-toggle');
-        const musicIcon = document.getElementById('music-icon');
-        const onlineCountEl = document.getElementById('online-count');
-        const replyBar = document.getElementById('reply-bar');
-        const replyBarSender = document.getElementById('reply-bar-sender');
-        const replyBarText = document.getElementById('reply-bar-text');
-        const replyBarClose = document.getElementById('reply-bar-close');
-        const heartsContainer = document.getElementById('hearts-container');
-        const backToLoginBtn = document.getElementById('back-to-login');
-        const enterRoomBtn = document.getElementById('enter-room-btn');
-        const customUserLimitWrapper = document.getElementById('custom-user-limit-wrapper');
-        const customUserLimitInput = document.getElementById('custom-user-limit');
-
-        let audioContext = null;
-
-        function initAudio() {
-            if (!audioContext) {
-                try {
-                    audioContext = new (window.AudioContext || window.webkitAudioContext)();
-                } catch (e) {
-                    console.error('Audio not supported:', e);
-                }
-            }
-        }
-
-        function playSound(type) {
-            if (!soundEnabled || !audioContext) return;
-            try {
-                const oscillator = audioContext.createOscillator();
-                const gainNode = audioContext.createGain();
-                oscillator.connect(gainNode);
-                gainNode.connect(audioContext.destination);
-                
-                if (type === 'send') {
-                    oscillator.frequency.setValueAtTime(800, audioContext.currentTime);
-                    oscillator.frequency.setValueAtTime(1200, audioContext.currentTime + 0.1);
-                    gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
-                    gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.2);
-                    oscillator.start(audioContext.currentTime);
-                    oscillator.stop(audioContext.currentTime + 0.2);
-                } else if (type === 'receive') {
-                    oscillator.frequency.setValueAtTime(600, audioContext.currentTime);
-                    oscillator.frequency.setValueAtTime(400, audioContext.currentTime + 0.1);
-                    gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
-                    gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.2);
-                    oscillator.start(audioContext.currentTime);
-                    oscillator.stop(audioContext.currentTime + 0.2);
-                } else if (type === 'reply') {
-                    oscillator.frequency.setValueAtTime(500, audioContext.currentTime);
-                    oscillator.frequency.setValueAtTime(700, audioContext.currentTime + 0.08);
-                    gainNode.gain.setValueAtTime(0.2, audioContext.currentTime);
-                    gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.15);
-                    oscillator.start(audioContext.currentTime);
-                    oscillator.stop(audioContext.currentTime + 0.15);
-                }
-            } catch (error) {
-                console.error('Sound error:', error);
-            }
-        }
-
-        function updateSoundIcon() {
-            if (soundEnabled) {
-                soundIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />';
-            } else {
-                soundIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" /><path stroke-linecap="round" stroke-linejoin="round" d="M20 12l-6 6m0-6l6 6" />';
-            }
-        }
-
-        soundToggle.addEventListener('click', () => {
-            soundEnabled = !soundEnabled;
-            localStorage.setItem('farhoud_sound', soundEnabled);
-            updateSoundIcon();
-            if (soundEnabled) {
-                initAudio();
-                playSound('send');
-            }
-        });
-
-        let musicInterval = null;
-        let musicGain = null;
-
-        function startRomanticMusic() {
-            if (!audioContext) initAudio();
-            if (!audioContext || musicInterval) return;
-
-            musicGain = audioContext.createGain();
-            musicGain.gain.value = 0.08;
-            musicGain.connect(audioContext.destination);
-
-            const romanticNotes = [
-                { freq: 523.25, dur: 0.5 },
-                { freq: 659.25, dur: 0.5 },
-                { freq: 783.99, dur: 0.75 },
-                { freq: 659.25, dur: 0.5 },
-                { freq: 587.33, dur: 0.75 },
-                { freq: 523.25, dur: 1.0 },
-                { freq: 493.88, dur: 0.5 },
-                { freq: 523.25, dur: 0.75 },
-                { freq: 440.00, dur: 1.0 },
-                { freq: 523.25, dur: 0.5 },
-                { freq: 587.33, dur: 0.75 },
-                { freq: 523.25, dur: 1.0 },
-            ];
-
-            let noteIndex = 0;
-            let nextTime = audioContext.currentTime;
-
-            function playNextNote() {
-                if (!musicEnabled) return;
-                const note = romanticNotes[noteIndex % romanticNotes.length];
-                
-                const osc = audioContext.createOscillator();
-                const noteGain = audioContext.createGain();
-                
-                osc.type = 'sine';
-                osc.frequency.value = note.freq;
-                
-                osc.connect(noteGain);
-                noteGain.connect(musicGain);
-                
-                noteGain.gain.setValueAtTime(0, nextTime);
-                noteGain.gain.linearRampToValueAtTime(0.5, nextTime + 0.05);
-                noteGain.gain.exponentialRampToValueAtTime(0.01, nextTime + note.dur);
-                
-                osc.start(nextTime);
-                osc.stop(nextTime + note.dur);
-                
-                nextTime += note.dur;
-                noteIndex++;
-            }
-
-            musicInterval = setInterval(() => {
-                if (!musicEnabled) {
-                    stopRomanticMusic();
-                    return;
-                }
-                for (let i = 0; i < 3; i++) {
-                    playNextNote();
-                }
-            }, 1500);
-
-            for (let i = 0; i < 4; i++) {
-                playNextNote();
-            }
-        }
-
-        function stopRomanticMusic() {
-            if (musicInterval) {
-                clearInterval(musicInterval);
-                musicInterval = null;
-            }
-            if (musicGain) {
-                try {
-                    musicGain.gain.exponentialRampToValueAtTime(0.001, audioContext.currentTime + 0.5);
-                } catch(e) {}
-                musicGain = null;
-            }
-        }
-
-        function updateMusicIcon() {
-            if (musicEnabled) {
-                musicIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />';
-                musicToggle.classList.add('active');
-            } else {
-                musicIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" /><path stroke-linecap="round" stroke-linejoin="round" d="M20 12l-6 6m0-6l6 6" />';
-                musicToggle.classList.remove('active');
-            }
-        }
-
-        musicToggle.addEventListener('click', () => {
-            musicEnabled = !musicEnabled;
-            localStorage.setItem('farhoud_music', musicEnabled);
-            updateMusicIcon();
-            if (musicEnabled) {
-                initAudio();
-                if (audioContext.state === 'suspended') audioContext.resume();
-                startRomanticMusic();
-            } else {
-                stopRomanticMusic();
-            }
-        });
-
-        let heartsInterval = null;
-
-        function startHeartsAnimation() {
-            if (heartsInterval) return;
-            for (let i = 0; i < 8; i++) {
-                setTimeout(() => createHeart(), i * 300);
-            }
-            heartsInterval = setInterval(() => {
-                if (document.querySelectorAll('.floating-heart').length < 25) {
-                    createHeart();
-                }
-            }, 600);
-        }
-
-        function stopHeartsAnimation() {
-            if (heartsInterval) {
-                clearInterval(heartsInterval);
-                heartsInterval = null;
-            }
-            heartsContainer.innerHTML = '';
-        }
-
-        function createHeart() {
-            const heart = document.createElement('div');
-            heart.className = 'floating-heart';
-            const hearts = ['❤️', '💖', '💕', '💗', '💘', '💝', '🌹', '✨'];
-            heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
-            heart.style.left = Math.random() * 100 + '%';
-            const size = 16 + Math.random() * 24;
-            heart.style.fontSize = size + 'px';
-            const duration = 6 + Math.random() * 6;
-            heart.style.animationDuration = duration + 's';
-            const drift = (Math.random() - 0.5) * 200;
-            heart.style.setProperty('--drift', drift + 'px');
-            heart.style.animationDelay = Math.random() * 2 + 's';
-            heartsContainer.appendChild(heart);
-            setTimeout(() => {
-                if (heart.parentNode) heart.remove();
-            }, (duration + 2) * 1000);
-        }
-
-        function applyRomanticMode(enabled) {
-            romanticMode = enabled;
-            document.documentElement.setAttribute('data-romantic', enabled);
-            
-            if (enabled) {
-                startHeartsAnimation();
-                if (!musicEnabled) {
-                    musicEnabled = true;
-                    localStorage.setItem('farhoud_music', true);
-                    updateMusicIcon();
-                    initAudio();
-                    if (audioContext && audioContext.state === 'suspended') audioContext.resume();
-                    startRomanticMusic();
-                }
-            } else {
-                stopHeartsAnimation();
-            }
-        }
-
-        function setLanguage(lang) {
-            currentLang = lang;
-            localStorage.setItem('farhoud_lang', lang);
-            
-            document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
-            document.documentElement.lang = lang;
-            document.body.style.fontFamily = lang === 'ar' ? "'Cairo', sans-serif" : "'Poppins', sans-serif";
-
-            document.querySelectorAll('[data-i18n]').forEach(el => {
-                const key = el.getAttribute('data-i18n');
-                if (translations[lang][key]) el.textContent = translations[lang][key];
-            });
-
-            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
-                const key = el.getAttribute('data-i18n-placeholder');
-                if (translations[lang][key]) el.placeholder = translations[lang][key];
-            });
-
-            langText.textContent = translations[lang].langBtn;
-            updateOnlineCountDisplay(currentOnlineCount, currentMaxUsers);
-            
-            // تحديث نصوص شريط التثبيت
-            const installTitle = document.querySelector('.install-title');
-            const installDesc = document.querySelector('.install-desc');
-            const installBtn = document.getElementById('install-btn');
-            if (installTitle) installTitle.textContent = translations[lang].installTitle;
-            if (installDesc) installDesc.textContent = translations[lang].installDesc;
-            if (installBtn) installBtn.textContent = translations[lang].installBtn;
-        }
-
-        langToggle.addEventListener('click', () => {
-            setLanguage(currentLang === 'ar' ? 'en' : 'ar');
-        });
-
-        const themeToggles = [
-            document.getElementById('theme-toggle-login'),
-            document.getElementById('theme-toggle-setup'),
-            document.getElementById('theme-toggle-chat')
-        ];
-        const themeIcons = document.querySelectorAll('#icon-theme, .icon-theme-svg');
-        
-        const moonIcon = '<path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />';
-        const sunIcon = '<path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />';
-
-        function applyTheme(theme) {
-            document.documentElement.setAttribute('data-theme', theme);
-            localStorage.setItem('farhoud_theme', theme);
-            themeIcons.forEach(icon => {
-                icon.innerHTML = theme === 'dark' ? sunIcon : moonIcon;
-            });
-            const color = romanticMode 
-                ? (theme === 'dark' ? '#1a0000' : '#fff0f5')
-                : (theme === 'dark' ? '#0f172a' : '#f8fafc');
-            document.getElementById('theme-color-meta').setAttribute('content', color);
-        }
-
-        const savedTheme = localStorage.getItem('farhoud_theme');
-        const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-        applyTheme(savedTheme || (systemPrefersDark ? 'dark' : 'light'));
-
-        themeToggles.forEach(btn => {
-            btn.addEventListener('click', () => {
-                const currentTheme = document.documentElement.getAttribute('data-theme');
-                applyTheme(currentTheme === 'dark' ? 'light' : 'dark');
-            });
-        });
-
-        document.querySelectorAll('#user-limit-options .option-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-                document.querySelectorAll('#user-limit-options .option-btn').forEach(b => b.classList.remove('selected'));
-                btn.classList.add('selected');
-                const value = btn.dataset.value;
-                
-                if (value === 'custom') {
-                    customUserLimitWrapper.classList.add('show');
-                    customUserLimitInput.focus();
-                    selectedUserLimit = null;
-                } else {
-                    customUserLimitWrapper.classList.remove('show');
-                    selectedUserLimit = parseInt(value);
-                }
-            });
-        });
-
-        customUserLimitInput.addEventListener('input', () => {
-            const value = parseInt(customUserLimitInput.value);
-            if (value >= 2 && value <= 100) {
-                selectedUserLimit = value;
-            } else {
-                selectedUserLimit = null;
-            }
-        });
-
-        document.querySelectorAll('#room-theme-options .option-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-                document.querySelectorAll('#room-theme-options .option-btn').forEach(b => b.classList.remove('selected'));
-                btn.classList.add('selected');
-                selectedRoomTheme = btn.dataset.value;
-            });
-        });
-
-        backToLoginBtn.addEventListener('click', () => {
-            roomSetupScreen.style.display = 'none';
-            loginScreen.style.display = 'flex';
-        });
-
-        function checkSavedSession() {
-            const savedName = localStorage.getItem('farhoud_chat_name');
-            const savedRoom = localStorage.getItem('farhoud_chat_room');
-            if (savedName && savedRoom) {
-                currentUserName = savedName;
-                currentRoomId = savedRoom;
-                checkRoomSettingsAndEnter();
-            }
-        }
-
-        function checkRoomSettingsAndEnter() {
-            roomSettingsRef = ref(db, `room_settings/${currentRoomId}`);
-            
-            get(roomSettingsRef).then((snapshot) => {
-                const settings = snapshot.val();
-                
-                if (settings) {
-                    applyRoomSettings(settings);
-                    showChatScreen();
-                } else {
-                    showRoomSetupScreen();
-                }
-            }).catch((error) => {
-                console.error('Error checking room settings:', error);
-                showRoomSetupScreen();
-            });
-        }
-
-        function showRoomSetupScreen() {
-            loginScreen.style.display = 'none';
-            roomSetupScreen.style.display = 'flex';
-            
-            document.querySelectorAll('#user-limit-options .option-btn').forEach(b => b.classList.remove('selected'));
-            document.querySelectorAll('#room-theme-options .option-btn').forEach(b => b.classList.remove('selected'));
-            customUserLimitWrapper.classList.remove('show');
-            customUserLimitInput.value = '';
-            selectedUserLimit = null;
-            selectedRoomTheme = 'normal';
-        }
-
-        enterRoomBtn.addEventListener('click', () => {
-            if (!selectedUserLimit) {
-                alert(currentLang === 'ar' ? 'الرجاء اختيار عدد الأشخاص' : 'Please select user limit');
-                return;
-            }
-
-            const settings = {
-                maxUsers: selectedUserLimit,
-                theme: selectedRoomTheme,
-                createdBy: currentUserName,
-                createdAt: serverTimestamp()
-            };
-
-            set(roomSettingsRef, settings).then(() => {
-                isRoomOwner = true;
-                applyRoomSettings(settings);
-                showChatScreen();
-            }).catch((error) => {
-                console.error('Error saving room settings:', error);
-                alert(currentLang === 'ar' ? 'خطأ في حفظ الإعدادات' : 'Error saving settings');
-            });
-        });
-
-        function applyRoomSettings(settings) {
-            if (settings.theme === 'romantic') {
-                applyRomanticMode(true);
-            } else {
-                applyRomanticMode(false);
-            }
-        }
-
-        function showChatScreen() {
-            roomSetupScreen.style.display = 'none';
-            chatScreen.style.display = 'flex';
-            messagesContainer.innerHTML = '';
-            startListeningToMessages();
-            setupPresence();
-            listenToRoomSettings();
-            setTimeout(() => messageInput.focus(), 100);
-        }
-
-        function showLoginScreen() {
-            stopListeningToMessages();
-            cleanupPresence();
-            cleanupRoomSettingsListener();
-            localStorage.removeItem('farhoud_chat_name');
-            localStorage.removeItem('farhoud_chat_room');
-            currentUserName = '';
-            currentRoomId = '';
-            chatScreen.style.display = 'none';
-            roomSetupScreen.style.display = 'none';
-            loginScreen.style.display = 'flex';
-            usernameInput.value = '';
-            roomIdInput.value = '';
-            hideReplyBar();
-            applyRomanticMode(false);
-        }
-
-        let currentOnlineCount = 0;
-        let currentMaxUsers = null;
-
-        function setupPresence() {
-            const userKey = currentUserName + '_' + Date.now();
-            presenceRef = ref(db, `presence/${currentRoomId}/${userKey}`);
-            
-            const userData = {
-                name: currentUserName,
-                lastSeen: serverTimestamp()
-            };
-            
-            set(presenceRef, userData);
-            onDisconnect(presenceRef).remove();
-            
-            const presenceRoomRef = ref(db, `presence/${currentRoomId}`);
-            presenceListener = onValue(presenceRoomRef, (snapshot) => {
-                const data = snapshot.val();
-                const count = data ? Object.keys(data).length : 0;
-                currentOnlineCount = count;
-                
-                if (currentMaxUsers && count > currentMaxUsers) {
-                    if (!isRoomOwner) {
-                        alert(translations[currentLang].roomFull + currentMaxUsers);
-                        showLoginScreen();
-                        return;
-                    }
-                }
-                
-                updateOnlineCountDisplay(count, currentMaxUsers);
-            });
-        }
-
-        function cleanupPresence() {
-            if (presenceRef) {
-                remove(presenceRef).catch(() => {});
-                presenceRef = null;
-            }
-            if (presenceListener) {
-                const presenceRoomRef = ref(db, `presence/${currentRoomId}`);
-                off(presenceRoomRef, 'value', presenceListener);
-                presenceListener = null;
-            }
-        }
-
-        function listenToRoomSettings() {
-            roomSettingsListener = onValue(roomSettingsRef, (snapshot) => {
-                const settings = snapshot.val();
-                if (settings) {
-                    currentMaxUsers = settings.maxUsers;
-                    applyRoomSettings(settings);
-                    updateOnlineCountDisplay(currentOnlineCount, currentMaxUsers);
-                }
-            });
-        }
-
-        function cleanupRoomSettingsListener() {
-            if (roomSettingsListener && roomSettingsRef) {
-                off(roomSettingsRef, 'value', roomSettingsListener);
-                roomSettingsListener = null;
-            }
-        }
-
-        function updateOnlineCountDisplay(count, max) {
-            if (translations[currentLang] && translations[currentLang].onlineCount) {
-                onlineCountEl.textContent = translations[currentLang].onlineCount(count, max);
-            }
-        }
-
-        function startListeningToMessages() {
-            if (isListenerActive) return;
-            const messagesRef = ref(db, 'chats/' + currentRoomId);
-            messagesQuery = query(messagesRef, orderByChild('timestamp'));
-            isListenerActive = true;
-            
-            onChildAdded(messagesQuery, (snapshot) => {
-                const messageData = snapshot.val();
-                if (messageData) {
-                    renderMessage(messageData, snapshot.key);
-                    if (messageData.sender !== currentUserName) {
-                        playSound('receive');
-                    }
-                }
-            });
-        }
-
-        function stopListeningToMessages() {
-            if (isListenerActive && messagesQuery) {
-                off(messagesQuery);
-                isListenerActive = false;
-            }
-        }
-
-        function sendMessage() {
-            const text = messageInput.value.trim();
-            if (!text) {
-                messageInput.focus();
-                return;
-            }
-
-            const messageData = {
-                sender: currentUserName,
-                text: text,
-                timestamp: serverTimestamp()
-            };
-
-            if (currentReply) {
-                messageData.replyTo = {
-                    sender: currentReply.sender,
-                    text: currentReply.text
-                };
-            }
-
-            const messagesRef = ref(db, 'chats/' + currentRoomId);
-            push(messagesRef, messageData).then(() => {
-                messageInput.value = '';
-                messageInput.focus();
-                playSound('send');
-                hideReplyBar();
-            }).catch((error) => {
-                console.error("خطأ في الإرسال:", error);
-                alert(currentLang === 'ar' ? "تعذر إرسال الرسالة. تحقق من الاتصال." : "Failed to send message. Check connection.");
-            });
-        }
-
-        function showReplyBar(sender, text, key) {
-            currentReply = { sender, text, key };
-            replyBarSender.textContent = `${translations[currentLang].replyLabel} ${sender}`;
-            replyBarText.textContent = text;
-            replyBar.classList.add('show');
-            playSound('reply');
-            messageInput.focus();
-        }
-
-        function hideReplyBar() {
-            currentReply = null;
-            replyBar.classList.remove('show');
-        }
-
-        replyBarClose.addEventListener('click', hideReplyBar);
-
-        function renderMessage(msg, key) {
-            const messageDiv = document.createElement('div');
-            const isOwnMessage = msg.sender === currentUserName;
-            messageDiv.className = `message ${isOwnMessage ? 'own' : 'other'}`;
-            messageDiv.dataset.key = key;
-            
-            let timeString = '...';
-            if (msg.timestamp) {
-                const date = new Date(msg.timestamp);
-                timeString = date.toLocaleTimeString(currentLang === 'ar' ? 'ar-EG' : 'en-US', { 
-                    hour: '2-digit', 
-                    minute: '2-digit', 
-                    hour12: true 
-                });
-            }
-
-            let replyHtml = '';
-            if (msg.replyTo) {
-                replyHtml = `
-                    <div class="message-reply">
-                        <div class="reply-sender">${escapeHtml(msg.replyTo.sender)}</div>
-                        <div class="reply-text">${escapeHtml(msg.replyTo.text)}</div>
-                    </div>
-                `;
-            }
-
-            const senderHtml = !isOwnMessage ? `<div class="message-sender">${escapeHtml(msg.sender)}</div>` : '';
-            const statusHtml = isOwnMessage ? `
-                <span class="message-status">
-                    <svg viewBox="0 0 16 15" width="16" height="15"><path fill="currentColor" d="M15.01 3.316l-.478-.372a.365.365 0 0 0-.51.063L8.666 9.879a.32.32 0 0 1-.484.033l-.358-.325a.319.319 0 0 0-.484.032l-.378.483a.418.418 0 0 0 .036.541l1.32 1.266c.143.14.361.125.484-.033l6.272-8.048a.366.366 0 0 0-.064-.512zm-4.1 0l-.478-.372a.365.365 0 0 0-.51.063L4.566 9.879a.32.32 0 0 1-.484.033L1.891 7.769a.366.366 0 0 0-.515.006l-.423.433a.364.364 0 0 0 .006.514l3.258 3.185c.143.14.361.125.484-.033l6.272-8.048a.365.365 0 0 0-.063-.51z"></path></svg>
-                </span>` : '';
-
-            const actionsHtml = `
-                <div class="message-actions" data-actions>
-                    <button class="action-btn" data-action="reply" title="رد">
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h10a8 8 0 018 8v2M3 10l6 6m-6-6l6-6" />
-                        </svg>
-                    </button>
-                </div>
-            `;
-
-            messageDiv.innerHTML = `
-                ${senderHtml}
-                ${replyHtml}
-                <div class="message-text">${escapeHtml(msg.text)}</div>
-                <div class="message-meta">
-                    <span class="message-time">${timeString}</span>
-                    ${statusHtml}
-                </div>
-                ${actionsHtml}
-            `;
-            
-            let pressTimer = null;
-
-            const startPress = () => {
-                pressTimer = setTimeout(() => {
-                    showActionsForMessage(messageDiv);
-                }, 500);
-            };
-
-            const endPress = () => {
-                if (pressTimer) {
-                    clearTimeout(pressTimer);
-                    pressTimer = null;
-                }
-            };
-
-            messageDiv.addEventListener('mousedown', startPress);
-            messageDiv.addEventListener('touchstart', startPress, { passive: true });
-            messageDiv.addEventListener('mouseup', endPress);
-            messageDiv.addEventListener('mouseleave', endPress);
-            messageDiv.addEventListener('touchend', endPress);
-            messageDiv.addEventListener('touchcancel', endPress);
-
-            const replyBtn = messageDiv.querySelector('[data-action="reply"]');
-            if (replyBtn) {
-                replyBtn.addEventListener('click', (e) => {
-                    e.stopPropagation();
-                    showReplyBar(msg.sender, msg.text, key);
-                    hideAllActions();
-                });
-            }
-
-            messagesContainer.appendChild(messageDiv);
-            scrollToBottom();
-        }
-
-        function showActionsForMessage(messageDiv) {
-            hideAllActions();
-            const actions = messageDiv.querySelector('[data-actions]');
-            if (actions) actions.classList.add('show');
-        }
-
-        function hideAllActions() {
-            document.querySelectorAll('.message-actions.show').forEach(el => {
-                el.classList.remove('show');
-            });
-        }
-
-        document.addEventListener('click', (e) => {
-            if (!e.target.closest('.message-actions') && !e.target.closest('.message')) {
-                hideAllActions();
-            }
-        });
-
-        function scrollToBottom() {
-            requestAnimationFrame(() => {
-                messagesContainer.scrollTop = messagesContainer.scrollHeight;
-            });
-        }
-
-        function escapeHtml(text) {
-            if (!text) return '';
-            const div = document.createElement('div');
-            div.textContent = text;
-            return div.innerHTML;
-        }
-
-        loginForm.addEventListener('submit', (e) => {
-            e.preventDefault();
-            const name = usernameInput.value.trim();
-            const room = roomIdInput.value.trim();
-            if (name && room) {
-                currentUserName = name;
-                currentRoomId = room;
-                localStorage.setItem('farhoud_chat_name', currentUserName);
-                localStorage.setItem('farhoud_chat_room', currentRoomId);
-                initAudio();
-                checkRoomSettingsAndEnter();
-            }
-        });
-
-        logoutBtn.addEventListener('click', () => {
-            if (confirm(translations[currentLang].exitConfirm)) showLoginScreen();
-        });
-
-        sendBtn.addEventListener('click', sendMessage);
-        messageInput.addEventListener('keypress', (e) => {
-            if (e.key === 'Enter') sendMessage();
-        });
-
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && currentReply) {
-                hideReplyBar();
-            }
-        });
-
-        window.addEventListener('beforeunload', () => {
-            cleanupPresence();
-            cleanupRoomSettingsListener();
-            stopRomanticMusic();
-        });
-
-        // ============================================
-        // PWA - Service Worker Registration
-        // ============================================
-        if ('serviceWorker' in navigator) {
-            window.addEventListener('load', () => {
-                navigator.serviceWorker.register('sw.js')
-                    .then((registration) => {
-                        console.log('[PWA] Service Worker registered:', registration.scope);
-                        
-                        registration.addEventListener('updatefound', () => {
-                            const newWorker = registration.installing;
-                            newWorker.addEventListener('statechange', () => {
-                                if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
-                                    if (confirm(translations[currentLang].updateAvailable)) {
-                                        newWorker.postMessage({ type: 'SKIP_WAITING' });
-                                        window.location.reload();
-                                    }
-                                }
-                            });
-                        });
-                    })
-                    .catch((error) => {
-                        console.error('[PWA] Service Worker registration failed:', error);
-                    });
-            });
-        }
-
-        // ============================================
-        // PWA - Install Prompt
-        // ============================================
-        let deferredPrompt = null;
-        const installBanner = document.createElement('div');
-        installBanner.id = 'install-banner';
-        installBanner.innerHTML = `
-            <div class="install-content">
-                <div class="install-icon">📲</div>
-                <div class="install-text">
-                    <div class="install-title">${translations[currentLang].installTitle}</div>
-                    <div class="install-desc">${translations[currentLang].installDesc}</div>
-                </div>
-                <button class="install-btn" id="install-btn">${translations[currentLang].installBtn}</button>
-                <button class="install-close" id="install-close">✕</button>
-            </div>
-        `;
-        document.body.appendChild(installBanner);
-
-        const installStyle = document.createElement('style');
-        installStyle.textContent = `
-            #install-banner {
-                position: fixed;
-                bottom: 80px;
-                left: 50%;
-                transform: translateX(-50%) translateY(100px);
-                background: var(--bg-header);
-                backdrop-filter: blur(12px);
-                border: var(--glass-border);
-                border-radius: 16px;
-                padding: 12px 16px;
-                box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-                z-index: 1000;
-                display: none;
-                max-width: 90%;
-                transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-            }
-            #install-banner.show {
-                display: block;
-                transform: translateX(-50%) translateY(0);
-            }
-            .install-content {
-                display: flex;
-                align-items: center;
-                gap: 12px;
-            }
-            .install-icon {
-                font-size: 2rem;
-            }
-            .install-text {
-                flex: 1;
-            }
-            .install-title {
-                font-weight: 800;
-                font-size: 0.95rem;
-                color: var(--text-primary);
-            }
-            .install-desc {
-                font-size: 0.75rem;
-                color: var(--text-secondary);
-                margin-top: 2px;
-            }
-            .install-btn {
-                background: var(--accent-gradient);
-                color: white;
-                border: none;
-                padding: 8px 16px;
-                border-radius: 10px;
-                font-weight: 700;
-                font-family: inherit;
-                cursor: pointer;
-                font-size: 0.85rem;
-            }
-            .install-close {
-                background: transparent;
-                border: none;
-                color: var(--text-secondary);
-                font-size: 1.2rem;
-                cursor: pointer;
-                padding: 4px 8px;
-            }
-        `;
-        document.head.appendChild(installStyle);
-
-        window.addEventListener('beforeinstallprompt', (e) => {
-            e.preventDefault();
-            deferredPrompt = e;
-            
-            setTimeout(() => {
-                if (!localStorage.getItem('farhoud_install_dismissed')) {
-                    installBanner.classList.add('show');
-                }
-            }, 3000);
-        });
-
-        document.getElementById('install-btn').addEventListener('click', async () => {
-            if (deferredPrompt) {
-                deferredPrompt.prompt();
-                const { outcome } = await deferredPrompt.userChoice;
-                console.log(`[PWA] Install outcome: ${outcome}`);
-                deferredPrompt = null;
-                installBanner.classList.remove('show');
-            }
-        });
-
-        document.getElementById('install-close').addEventListener('click', () => {
-            installBanner.classList.remove('show');
-            localStorage.setItem('farhoud_install_dismissed', 'true');
-        });
-
-        window.addEventListener('appinstalled', () => {
-            console.log('[PWA] App installed successfully!');
-            installBanner.classList.remove('show');
-            deferredPrompt = null;
-        });
-
-        // بدء التشغيل
-        setLanguage(currentLang);
-        updateSoundIcon();
-        updateMusicIcon();
-        checkSavedSession();
-    </script>
+<div id="app">
+
+<section class="scr on" id="s1">
+ <div class="tools"><button class="ic lg" data-lang aria-label="language">EN</button><button class="ic sw" data-theme aria-label="theme"></button></div>
+ <div class="glass">
+  <h1 class="brand">Farhoud Chat</h1>
+  <p class="sub" data-i="sub"></p>
+  <label for="nm" data-i="nm"></label><input type="text" id="nm" autocomplete="name" data-p="nmp">
+  <label for="rid" data-i="rm"></label><input type="text" id="rid" autocomplete="off" data-p="rmp">
+  <div class="err" id="e1"></div>
+  <button class="btn" id="go" data-i="go"></button>
+ </div>
+ <div class="cr">By Ahmed Emad Farhoud</div>
+</section>
+
+<section class="scr" id="s2">
+ <div class="tools"><button class="ic lg" data-lang>EN</button><button class="ic sw" data-theme></button></div>
+ <div class="glass">
+  <h1 class="brand" style="font-size:26px">Farhoud Chat</h1>
+  <p class="sub" data-i="ch"></p>
+  <div class="rt">
+   <button class="rc sel" id="cN"><i>💬</i><b data-i="nr"></b><span data-i="nrd"></span></button>
+   <button class="rc" id="cR"><i>❤️</i><b data-i="rr"></b><span data-i="rrd"></span></button>
+  </div>
+  <label data-i="cp"></label>
+  <div class="cps" id="cps">
+   <button class="cp sel" data-n="2">2</button><button class="cp" data-n="3">3</button><button class="cp" data-n="4">4</button><button class="cp" data-n="0" data-i="cu"></button>
+  </div>
+  <input type="number" id="cu" min="2" max="50" value="6" style="display:none;margin-top:8px" data-p="cup">
+  <div class="note" data-i="rn"></div>
+  <div class="err" id="e2"></div>
+  <button class="btn" id="en" data-i="en"></button>
+  <button class="btn ghost" id="bk" data-i="bk"></button>
+ </div>
+ <div class="cr">By Ahmed Emad Farhoud</div>
+</section>
+
+<section class="scr" id="chat">
+ <header id="hd">
+  <div class="r1"><div class="ttl"><b>Farhoud Chat</b><small>By Ahmed Emad Farhoud</small></div><span class="bdg" id="rbd"></span><span class="bdg" id="oc"></span></div>
+  <div class="r2">
+   <button class="ic" id="vc" aria-label="voice call">📞</button><button class="ic" id="vd" aria-label="video call">🎥</button>
+   <button class="ic" id="snd" aria-label="sound">🔔</button><button class="ic" id="mus" style="display:none" aria-label="music">🎵</button>
+   <button class="ic lg" data-lang>EN</button><button class="ic sw" data-theme></button>
+  </div>
+  <div id="mbar"><button class="ic" id="mp">⏸</button><input type="range" id="mv" min="0" max="1" step=".05" value=".5"><button class="ic" id="mu" data-t="loc">📁</button><button class="ic" id="mt">🎼</button><input type="file" id="mf" accept="audio/*" hidden></div>
+ </header>
+ <div id="msgs"></div>
+ <div id="sub"><img id="subi" alt="" hidden><div><b id="subt"></b><span id="subx"></span></div><button class="ic" id="subc">✕</button></div>
+ <div id="ib">
+  <div id="recbar"><i></i><span id="rt">0:00</span><span data-i="rec" style="flex:1"></span><button class="ic" id="rcx">✕</button></div>
+  <button class="ic" id="at" aria-label="image">📎</button><input type="file" id="af" accept="image/*" hidden>
+  <button class="ic" id="mic" aria-label="voice note">🎤</button>
+  <textarea id="ti" rows="1" data-p="mp2"></textarea>
+  <button class="ic" id="send" aria-label="send">➤</button>
+ </div>
+</section>
+
+<div id="menu"></div>
+<div class="ov" id="zoom"><img id="zi" alt=""><a class="btn" id="zd" download="farhoud-chat.jpg" style="width:auto;padding:10px 26px;text-decoration:none" data-i="dlb"></a></div>
+<div class="ov" id="inc"><div style="font-size:60px">📞</div><h2 id="incn" style="margin:0;color:#fff"></h2><div id="inck" style="color:#bbb"></div><div class="cb"><button class="ic hang" id="dc">✕</button><button class="ic acc" id="ac">✓</button></div></div>
+<div class="ov" id="call"><video id="rv" autoplay playsinline></video><video id="lv" autoplay playsinline muted></video>
+ <div class="in"><div id="cn" style="font-size:22px;font-weight:700"></div><div id="ct">00:00</div><div class="cb"><button class="ic" id="cm">🎙️</button><button class="ic" id="cc">📷</button><button class="ic hang" id="ch2">📵</button></div></div></div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+// ===== FIREBASE KEYS =====
+const firebaseConfig = {
+  apiKey: "AIzaSyACokfeCCP_MVLSHWWbSiyPldI8EYlxiPM",
+  authDomain: "farhoud-chat.firebaseapp.com",
+  databaseURL: "https://farhoud-chat-default-rtdb.firebaseio.com",
+  projectId: "farhoud-chat",
+  storageBucket: "farhoud-chat.firebasestorage.app",
+  messagingSenderId: "1026531075382",
+  appId: "1:1026531075382:web:b03b6d901768bf8adc7f97",
+  measurementId: "G-0WFK2T97SB"
+};
+// =========================
+const $=id=>document.getElementById(id);
+const E=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const vib=n=>{try{navigator.vibrate&&navigator.vibrate(n)}catch(e){}};
+const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+let db=null;
+try{if(window.firebase&&!!firebaseConfig.apiKey){firebase.initializeApp(firebaseConfig);db=firebase.database()}}catch(e){console.warn(e)}
+
+const T={
+ar:{sub:'دردشة فورية وخاصة',nm:'الاسم الكامل (ثلاثي)',nmp:'مثال: عمر علي حسن',rm:'رقم الغرفة',rmp:'مثال: 105',go:'متابعة',e3:'يرجى إدخال اسمك الثلاثي (3 كلمات على الأقل).',er:'أدخل رقم الغرفة.',ch:'اختر نوع الغرفة',nr:'الغرفة العادية',nrd:'دردشة هادئة بمظهر داكن أو فاتح',rr:'الغرفة الحمراء',rrd:'لشخصين فقط مع موسيقى رومانسية',cp:'عدد الأشخاص',cu:'مخصص',cup:'العدد الأقصى',rn:'الغرفة الحمراء لشخصين فقط',en:'دخول الغرفة',bk:'رجوع',lock:'الغرفة مقفلة / ممتلئة (2/2)',full:'الغرفة ممتلئة',on:'متصل',reply:'رد',edit:'تعديل الرسالة',del:'مسح من عند الجميع',edited:'معدّلة',mp2:'اكتب رسالة...',rpl:'الرد على',edi:'تعديل الرسالة',inc:'مكالمة واردة',vcl:'مكالمة صوتية',vdl:'مكالمة فيديو',calling:'جاري الاتصال...',cerr:'تعذر بدء المكالمة. تحقق من أذونات الميكروفون والكاميرا.',cdec:'تم رفض المكالمة',big:'الحجم كبير جدًا',nodb:'تعذر تهيئة Firebase. تحقق من firebaseConfig.',rec:'جاري التسجيل',micerr:'الميكروفون غير متاح',dlb:'تحميل',loc:'ملف صوتي من جهازك',conn:'تعذر الاتصال بالغرفة',room:'غرفة'},
+en:{sub:'Private, real-time chat',nm:'Full name (3 words)',nmp:'e.g. Omar Ali Hassan',rm:'Room ID',rmp:'e.g. 105',go:'Continue',e3:'Please enter your full triple name (at least 3 words).',er:'Enter a room ID.',ch:'Choose room type',nr:'Normal Room',nrd:'Calm chat in dark or light mode',rr:'Red Room',rrd:'Just two people, with romantic music',cp:'Capacity',cu:'Custom',cup:'Max users',rn:'Red Room is strictly for 2 people',en:'Enter room',bk:'Back',lock:'Room is locked / Full (2/2)',full:'Room is full',on:'online',reply:'Reply',edit:'Edit message',del:'Delete for everyone',edited:'edited',mp2:'Type a message...',rpl:'Replying to',edi:'Editing message',inc:'Incoming call',vcl:'Voice call',vdl:'Video call',calling:'Calling...',cerr:'Couldn\'t start the call. Check mic and camera permissions.',cdec:'Call declined',big:'File is too large',nodb:'Firebase failed to initialize. Check firebaseConfig.',rec:'Recording',micerr:'Microphone unavailable',dlb:'Download',loc:'Play a local audio file',conn:'Could not connect to the room',room:'Room'}};
+let L=store.get('fc_lang')||'ar';
+const t=k=>(T[L]&&T[L][k])||T.en[k]||k;
+const S={uid:store.get('fc_uid')||('u'+Math.random().toString(36).slice(2,10)+Date.now().toString(36)),name:'',room:'',type:'normal',max:2,reply:null,edit:null,img:null,sound:true,pc:0};
+store.set('fc_uid',S.uid);
+let toastT;
+function toast(m){document.querySelectorAll('.toast').forEach(x=>x.remove());const d=E('div','toast',m);document.body.appendChild(d);clearTimeout(toastT);toastT=setTimeout(()=>d.remove(),3200)}
+function applyLang(){
+ document.documentElement.lang=L;document.documentElement.dir=L==='ar'?'rtl':'ltr';
+ document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));
+ document.querySelectorAll('[data-p]').forEach(e=>e.placeholder=t(e.dataset.p));
+ document.querySelectorAll('[data-t]').forEach(e=>e.title=t(e.dataset.t));
+ document.querySelectorAll('[data-lang]').forEach(e=>e.textContent=L==='ar'?'EN':'ع');
+ $('zd').textContent=t('dlb');$('rbd').textContent=S.room?t('room')+' '+S.room:'';updCount();
+}
+function setTheme(light){document.body.classList.toggle('light',light);store.set('fc_theme',light?'light':'dark')}
+document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{L=L==='ar'?'en':'ar';store.set('fc_lang',L);applyLang()});
+document.querySelectorAll('[data-theme]').forEach(b=>b.onclick=()=>setTheme(!document.body.classList.contains('light')));
+setTheme(store.get('fc_theme')==='light');
+function show(id){document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id));if(id==='chat')setTimeout(scrollEnd,50)}
+function fit(){try{const h=(window.visualViewport&&visualViewport.height)||innerHeight;document.documentElement.style.setProperty('--h',h+'px');window.scrollTo(0,0);scrollEnd()}catch(e){}}
+try{visualViewport.addEventListener('resize',fit);visualViewport.addEventListener('scroll',()=>window.scrollTo(0,0))}catch(e){}
+window.addEventListener('resize',fit);fit();
+
+/* ---------- audio: chimes, ringtone, romantic music ---------- */
+let AC=null;
+function ac(){try{if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();return AC}catch(e){return null}}
+function tone(f,t0,d,type,vol,dest,att){const c=ac();if(!c)return;try{const o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=f;att=att||.02;g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(vol,t0+att);g.gain.exponentialRampToValueAtTime(.0001,t0+d);o.connect(g);g.connect(dest||c.destination);o.start(t0);o.stop(t0+d+.05)}catch(e){}}
+function chime(send){if(!S.sound)return;const c=ac();if(!c)return;const n=c.currentTime;if(send){tone(660,n,.18,'sine',.12);tone(880,n+.09,.25,'sine',.1)}else{tone(880,n,.2,'sine',.14);tone(1175,n+.12,.35,'sine',.12)}}
+let ringI=null;
+function ringStart(){ringStop();const r=()=>{const c=ac();if(!c)return;const n=c.currentTime;tone(523,n,.25,'triangle',.15);tone(659,n+.3,.25,'triangle',.15);tone(523,n+.6,.25,'triangle',.15)};r();ringI=setInterval(r,1800)}
+function ringStop(){clearInterval(ringI);ringI=null}
+const MU={on:false,i:0,timer:null,g:null,vol:.5,audio:null,local:false};
+const CH=[[220,261.63,329.63],[174.61,220,261.63],[261.63,329.63,392],[196,246.94,293.66]];
+function mstep(){const c=ac();if(!c||!MU.on||!MU.g)return;const ch=CH[MU.i++%4],n=c.currentTime+.05;ch.forEach(f=>{tone(f/2,n,4,'sine',.07,MU.g,.8);tone(f,n,3.6,'sine',.05,MU.g,.6)});ch.concat([ch[1]*2]).forEach((f,i)=>tone(f*2,n+.4+i*.7,1.8,'triangle',.05,MU.g,.02))}
+function musicStart(){if(MU.on)return;MU.on=true;try{if(MU.local&&MU.audio){MU.audio.volume=MU.vol;MU.audio.play().catch(()=>{})}else{const c=ac();if(!c)return;MU.g=c.createGain();MU.g.gain.value=MU.vol;MU.g.connect(c.destination);mstep();MU.timer=setInterval(mstep,3200)}}catch(e){}uiMusic()}
+function musicStop(){MU.on=false;clearInterval(MU.timer);try{if(MU.g){MU.g.gain.setTargetAtTime(0,AC.currentTime,.08);MU.g=null}if(MU.audio)MU.audio.pause()}catch(e){}uiMusic()}
+function uiMusic(){const p=$('mp');if(p)p.textContent=MU.on?'⏸':'▶'}
+$('mp').onclick=()=>MU.on?musicStop():musicStart();
+$('mv').oninput=e=>{MU.vol=+e.target.value;try{if(MU.g)MU.g.gain.value=MU.vol;if(MU.audio)MU.audio.volume=MU.vol}catch(x){}};
+$('mu').onclick=()=>$('mf').click();
+$('mf').onchange=e=>{const f=e.target.files&&e.target.files[0];if(!f)return;try{musicStop();MU.audio=new Audio(URL.createObjectURL(f));MU.audio.loop=true;MU.local=true;musicStart()}catch(x){}};
+$('mt').onclick=()=>{if(!MU.audio){$('mf').click();return}const was=MU.on;musicStop();MU.local=!MU.local;if(was)musicStart()};
+$('mus').onclick=()=>$('mbar').classList.toggle('show');
+$('snd').onclick=()=>{S.sound=!S.sound;$('snd').textContent=S.sound?'🔔':'🔕';$('snd').classList.toggle('off',!S.sound);chime(true)};
+function hearts(){if(!document.body.classList.contains('red')||document.hidden||document.querySelectorAll('.ht').length>22)return;const h=E('span','ht',['❤','♥','💗','✦'][Math.random()*4|0]);h.style.left=Math.random()*100+'vw';h.style.fontSize=(12+Math.random()*22)+'px';h.style.animationDuration=(7+Math.random()*7)+'s';h.onanimationend=()=>h.remove();document.body.appendChild(h)}
+setInterval(hearts,650);
+
+/* ---------- screen 1 & 2 ---------- */
+function applyMode(type){const red=type==='red';document.body.classList.toggle('red',red);$('cR').classList.toggle('sel',red);$('cN').classList.toggle('sel',!red);$('mus').style.display=red?'':'none';$('mbar').classList.toggle('show',red);
+ document.querySelectorAll('.cp').forEach(b=>{if(red){b.disabled=b.dataset.n!=='2'}else b.disabled=false});
+ if(red){pickCap('2')}else{musicStop()}
+ if(red)musicStart();S.type=type}
+function pickCap(n){document.querySelectorAll('.cp').forEach(b=>b.classList.toggle('sel',b.dataset.n===n));$('cu').style.display=n==='0'?'block':'none';S.max=n==='0'?Math.min(50,Math.max(2,+$('cu').value||2)):+n}
+document.querySelectorAll('.cp').forEach(b=>b.onclick=()=>{if(!b.disabled)pickCap(b.dataset.n)});
+$('cu').oninput=()=>pickCap('0');
+$('cN').onclick=()=>applyMode('normal');$('cR').onclick=()=>applyMode('red');
+$('nm').value=store.get('fc_name')||'';$('rid').value=store.get('fc_room')||'';
+$('go').onclick=()=>{const n=$('nm').value.trim().replace(/\s+/g,' '),r=$('rid').value.trim().replace(/[^A-Za-z0-9_\-\u0600-\u06FF]/g,'_').slice(0,40);
+ if(n.split(' ').filter(Boolean).length<3){$('e1').textContent=t('e3');vib(80);return}
+ if(!r){$('e1').textContent=t('er');return}
+ $('e1').textContent='';S.name=n;S.room=r;store.set('fc_name',n);store.set('fc_room',r);show('s2')};
+$('nm').onkeydown=$('rid').onkeydown=e=>{if(e.key==='Enter')$('go').click()};
+$('bk').onclick=()=>{applyMode('normal');show('s1')};
+$('en').onclick=async()=>{
+ if(!db){toast(t('nodb'));return}
+ const btn=$('en');btn.disabled=true;$('e2').textContent='';
+ try{
+  const ref=db.ref('rooms/'+S.room+'/meta');
+  const want={type:S.type,maxUsers:S.type==='red'?2:S.max};
+  const res=await ref.transaction(m=>{
+   if(m===null)return{type:want.type,maxUsers:want.maxUsers,allowedMembers:{[S.uid]:S.name},createdAt:Date.now()};
+   const al=m.allowedMembers||{};
+   if(al[S.uid])return m;
+   if(m.type==='red'){if(Object.keys(al).length>=2)return;al[S.uid]=S.name;m.allowedMembers=al;return m}
+   return m});
+  if(!res.committed){$('e2').textContent=t('lock');vib(120);btn.disabled=false;return}
+  const meta=res.snapshot.val()||want;S.type=meta.type;S.max=meta.maxUsers||2;
+  if(meta.type==='normal'){
+   const ps=await db.ref('rooms/'+S.room+'/presence').once('value');const v=ps.val()||{};
+   const others=Object.keys(v).filter(k=>k!==S.uid).length;
+   if(others>=S.max){$('e2').textContent=t('full');vib(120);btn.disabled=false;return}}
+  applyMode(S.type);if(S.type==='red')musicStart();
+  enterChat();
+ }catch(e){console.warn(e);$('e2').textContent=t('conn')}
+ btn.disabled=false};
+
+/* ---------- chat ---------- */
+const M2={};let ready=false,online=0,roomRef=null;
+function updCount(){const c=$('oc');if(c)c.textContent=online+'/'+(S.max||2)+' '+t('on')}
+function enterChat(){
+ roomRef=db.ref('rooms/'+S.room);$('rbd').textContent=t('room')+' '+S.room;show('chat');
+ try{
+  const pr=roomRef.child('presence/'+S.uid);
+  db.ref('.info/connected').on('value',s=>{if(s.val()){pr.onDisconnect().remove();pr.set({name:S.name,ts:Date.now()})}});
+  roomRef.child('presence').on('value',s=>{online=Object.keys(s.val()||{}).length;updCount()});
+  const mr=roomRef.child('messages').orderByChild('ts').limitToLast(200);
+  mr.on('child_added',s=>{const m=s.val();if(!m)return;draw(s.key,m);scrollEnd();if(ready&&m.uid!==S.uid)chime(false)});
+  mr.on('child_changed',s=>{const m=s.val();if(m)draw(s.key,m)});
+  mr.on('child_removed',s=>{const e=$('m_'+s.key);if(e)e.remove();delete M2[s.key]});
+  roomRef.child('messages').once('value').then(()=>{ready=true;scrollEnd()});
+  listenCalls();
+ }catch(e){console.warn(e);toast(t('conn'))}
+}
+function scrollEnd(){try{const m=$('msgs');m.scrollTop=m.scrollHeight}catch(e){}}
+const tm=ts=>{try{return new Date(ts||Date.now()).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}catch(e){return''}};
+const prev=m=>m.type==='img'?'📷':m.type==='audio'?'🎤':(m.text||'').slice(0,80);
+function player(src,dur){const w=E('div','ply'),p=E('button','pp','▶'),bar=E('div','pb'),fl=E('i'),tt=E('span','pt',fmt(dur||0)),a=new Audio(src);bar.appendChild(fl);
+ p.onclick=()=>{try{a.paused?a.play():a.pause()}catch(e){}};a.onplay=()=>p.textContent='⏸';a.onpause=()=>p.textContent='▶';a.ontimeupdate=()=>{if(a.duration&&isFinite(a.duration))fl.style.width=a.currentTime/a.duration*100+'%'};a.onended=()=>{p.textContent='▶';fl.style.width='0'};
+ w.append(p,bar,tt);return w}
+function draw(k,m){
+ M2[k]=m;let el=$('m_'+k);
+ if(!el){el=E('div','msg');el.id='m_'+k;$('msgs').appendChild(el);bind(el,k)}
+ const mine=m.uid===S.uid;el.className='msg '+(mine?'me':'them');el.textContent='';
+ const b=E('div','bub');el.appendChild(b);
+ if(!mine)b.appendChild(E('div','nm',m.name||''));
+ if(m.reply){const q=E('div','qt');q.appendChild(E('b','',m.reply.name));q.appendChild(E('span','',m.reply.text));q.onclick=e=>{e.stopPropagation();jump(m.reply.id)};b.appendChild(q)}
+ if(m.type==='img'){const i=new Image();i.src=m.data;i.className='im';i.onclick=()=>zoom(m.data);b.appendChild(i);if(m.text)b.appendChild(E('div','tx',m.text))}
+ else if(m.type==='audio')b.appendChild(player(m.data,m.dur));
+ else b.appendChild(E('div','tx',m.text||''));
+ b.appendChild(E('div','ft',(m.edited?'('+t('edited')+') ':'')+tm(m.ts)));
+ const mb=E('button','mb','⋯');mb.onclick=e=>{e.stopPropagation();const r=mb.getBoundingClientRect();menu(k,r.left,r.bottom)};b.appendChild(mb);
+}
+function jump(id){const e=$('m_'+id);if(!e)return;e.scrollIntoView({behavior:'smooth',block:'center'});e.classList.add('flash');setTimeout(()=>e.classList.remove('flash'),1300)}
+function bind(el,k){
+ let sx=0,sy=0,dx=0,lp=0,sw=false;
+ el.addEventListener('touchstart',e=>{const p=e.touches[0];sx=p.clientX;sy=p.clientY;dx=0;sw=false;clearTimeout(lp);lp=setTimeout(()=>{lp=0;vib(15);menu(k,sx,sy)},480)},{passive:true});
+ el.addEventListener('touchmove',e=>{const p=e.touches[0],mx=p.clientX-sx,my=p.clientY-sy;if(Math.abs(mx)>10||Math.abs(my)>10)clearTimeout(lp);
+  if(Math.abs(mx)>12&&Math.abs(my)<24){sw=true;dx=Math.max(-80,Math.min(80,mx));const b=el.firstChild;if(b){b.style.transition='none';b.style.transform='translateX('+dx+'px)'}}},{passive:true});
+ el.addEventListener('touchend',()=>{clearTimeout(lp);const b=el.firstChild;if(b){b.style.transition='transform .25s';b.style.transform=''}if(sw&&Math.abs(dx)>=60){vib(20);setReply(k)}sw=false});
+ el.addEventListener('contextmenu',e=>{e.preventDefault();menu(k,e.clientX,e.clientY)});
+ el.addEventListener('dblclick',()=>setReply(k));
+}
+let menuT=0;
+function menu(k,x,y){const m=M2[k];if(!m)return;const mn=$('menu');mn.textContent='';const mine=m.uid===S.uid;
+ const add=(ic,tx,fn,dg)=>{const b=E('button',dg?'dg':'');b.append(E('span','',ic),E('span','',tx));b.onclick=()=>{closeMenu();fn()};mn.appendChild(b)};
+ add('↩',t('reply'),()=>setReply(k));
+ if(mine&&m.type==='text')add('✎',t('edit'),()=>startEdit(k));
+ if(mine)add('🗑',t('del'),()=>delMsg(k),1);
+ mn.style.visibility='hidden';mn.classList.add('on');menuT=Date.now();
+ const w=mn.offsetWidth,h=mn.offsetHeight;
+ mn.style.left=Math.min(Math.max(8,x),innerWidth-w-8)+'px';mn.style.top=Math.min(Math.max(8,y),innerHeight-h-8)+'px';mn.style.visibility='visible'}
+function closeMenu(){$('menu').classList.remove('on')}
+['click','touchstart'].forEach(ev=>document.addEventListener(ev,e=>{if(Date.now()-menuT>350&&!$('menu').contains(e.target))closeMenu()},{passive:true}));
+function setBar(on,title,text,img){$('sub').classList.toggle('on',on);$('subt').textContent=title||'';$('subx').textContent=text||'';const i=$('subi');if(img){i.src=img;i.hidden=false}else i.hidden=true}
+function clearBar(){S.reply=null;S.edit=null;S.img=null;setBar(false);$('ti').value='';grow()}
+function setReply(k){const m=M2[k];if(!m)return;S.edit=null;S.reply={id:k,name:m.name,text:prev(m)};setBar(true,t('rpl')+' '+m.name,prev(m),S.img);$('ti').focus()}
+function startEdit(k){const m=M2[k];if(!m)return;S.reply=null;S.edit=k;setBar(true,t('edi'),m.text);$('ti').value=m.text;grow();$('ti').focus()}
+function delMsg(k){try{roomRef.child('messages/'+k).remove()}catch(e){}}
+$('subc').onclick=clearBar;
+function grow(){const i=$('ti');i.style.height='auto';i.style.height=Math.min(110,i.scrollHeight)+'px'}
+$('ti').oninput=grow;
+$('ti').onfocus=()=>setTimeout(scrollEnd,320);
+$('ti').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!/Mobi|Android/i.test(navigator.userAgent)){e.preventDefault();sendText()}};
+$('send').onclick=sendText;
+function push(o){try{const m=Object.assign({uid:S.uid,name:S.name,ts:firebase.database.ServerValue.TIMESTAMP},o);if(S.reply&&!o.noReply)m.reply=S.reply;delete m.noReply;roomRef.child('messages').push(m);chime(true)}catch(e){console.warn(e);toast(t('conn'))}}
+function sendText(){
+ const v=$('ti').value.trim();
+ if(S.edit){if(!v)return;try{roomRef.child('messages/'+S.edit).update({text:v,edited:true})}catch(e){}clearBar();return}
+ if(S.img){push({type:'img',data:S.img,text:v});clearBar();return}
+ if(!v)return;push({type:'text',text:v});clearBar();$('ti').focus();
+}
+/* image */
+$('at').onclick=()=>$('af').click();
+$('af').onchange=e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
+ const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{try{const s=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);const d=c.toDataURL('image/jpeg',.75);
+  if(d.length>700000){toast(t('big'));return}S.img=d;S.edit=null;setBar(true,'📷',S.reply?S.reply.text:'',d)}catch(x){toast(t('big'))}};im.src=r.result};r.readAsDataURL(f)};
+function zoom(src){$('zi').src=src;$('zd').href=src;$('zoom').classList.add('on')}
+$('zoom').onclick=e=>{if(e.target.id!=='zd')$('zoom').classList.remove('on')};
+/* voice note */
+let mr=null,chunks=[],rt0=0,rti=null,rcancel=false,rstream=null;
+function recUI(on){$('recbar').classList.toggle('on',on);['at','ti','send'].forEach(i=>$(i).style.display=on?'none':'');$('mic').textContent=on?'⏹':'🎤'}
+$('mic').onclick=async()=>{
+ if(mr&&mr.state==='recording'){mr.stop();return}
+ try{rstream=await navigator.mediaDevices.getUserMedia({audio:true});mr=new MediaRecorder(rstream);chunks=[];rcancel=false;
+  mr.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+  mr.onstop=()=>{clearInterval(rti);recUI(false);try{rstream.getTracks().forEach(x=>x.stop())}catch(e){}if(rcancel)return;const dur=Math.round((Date.now()-rt0)/1000);
+   const rd=new FileReader();rd.onload=()=>{if(rd.result.length>450000){toast(t('big'));return}push({type:'audio',data:rd.result,dur});S.reply=null;setBar(false)};rd.readAsDataURL(new Blob(chunks,{type:mr.mimeType||'audio/webm'}))};
+  mr.start();rt0=Date.now();recUI(true);$('rt').textContent='0:00';
+  rti=setInterval(()=>{const s=(Date.now()-rt0)/1000;$('rt').textContent=fmt(s);if(s>=45&&mr.state==='recording')mr.stop()},250)
+ }catch(e){toast(t('micerr'))}};
+$('rcx').onclick=()=>{rcancel=true;try{if(mr&&mr.state==='recording')mr.stop()}catch(e){}};
+
+/* ---------- WebRTC calls (1-on-1, Firebase signaling) ---------- */
+let pc=null,lstream=null,pend=[],ctI=null,ctS=0,curCall=null;
+const cref=()=>roomRef.child('calls');
+function mkPC(){pc=new RTCPeerConnection({iceServers:[{urls:'stun:stun.l.google.com:19302'}]});pend=[];
+ pc.onicecandidate=e=>{if(e.candidate){try{cref().child('ice').push({from:S.uid,c:e.candidate.toJSON()})}catch(x){}}};
+ pc.ontrack=e=>{try{$('rv').srcObject=e.streams[0]}catch(x){}};
+ pc.onconnectionstatechange=()=>{if(pc&&(pc.connectionState==='failed'||pc.connectionState==='closed'))endCall(true)};
+ lstream.getTracks().forEach(tr=>pc.addTrack(tr,lstream));$('lv').srcObject=lstream}
+function flushIce(){if(!pc||!pc.remoteDescription)return;pend.splice(0).forEach(c=>pc.addIceCandidate(c).catch(()=>{}))}
+function showCall(video,name){$('call').classList.add('on');$('cn').textContent=name;$('lv').style.display=video?'':'none';$('cc').style.display=video?'':'none';$('ct').textContent=t('calling');$('cm').textContent='🎙️'}
+function startTimer(){clearInterval(ctI);ctS=Date.now();ctI=setInterval(()=>{$('ct').textContent=fmt((Date.now()-ctS)/1000)},500)}
+async function startCall(video){
+ if(!db||pc||!roomRef)return;
+ try{lstream=await navigator.mediaDevices.getUserMedia({audio:true,video:!!video});mkPC();
+  const o=await pc.createOffer();await pc.setLocalDescription(o);
+  await cref().set({callerId:S.uid,name:S.name,video:!!video,offer:{type:o.type,sdp:o.sdp},ts:Date.now()});
+  showCall(video,t(video?'vdl':'vcl'));
+ }catch(e){console.warn(e);toast(t('cerr'));endCall(true)}}
+$('vc').onclick=()=>startCall(false);$('vd').onclick=()=>startCall(true);
+function listenCalls(){
+ try{
+  cref().on('value',async s=>{const v=s.val();
+   if(!v){if(pc||$('inc').classList.contains('on')||$('call').classList.contains('on'))endCall(false);return}
+   curCall=v;
+   if(v.callerId!==S.uid&&!pc&&!v.answer&&!v.declined&&!$('inc').classList.contains('on')&&!S.pc){$('incn').textContent=v.name||'';$('inck').textContent=t('inc')+' · '+t(v.video?'vdl':'vcl');$('inc').classList.add('on');ringStart()}
+   if(v.callerId===S.uid&&v.answer&&pc&&!pc.remoteDescription){try{await pc.setRemoteDescription(v.answer);flushIce();startTimer()}catch(e){console.warn(e)}}
+   if(v.declined&&v.callerId===S.uid){toast(t('cdec'));endCall(true)}});
+  cref().child('ice').on('child_added',s=>{const v=s.val();if(!v||v.from===S.uid)return;pend.push(v.c);flushIce()});
+ }catch(e){console.warn(e)}}
+$('ac').onclick=async()=>{const v=curCall;if(!v)return;ringStop();$('inc').classList.remove('on');S.pc=1;
+ try{lstream=await navigator.mediaDevices.getUserMedia({audio:true,video:!!v.video});mkPC();
+  await pc.setRemoteDescription(v.offer);flushIce();const a=await pc.createAnswer();await pc.setLocalDescription(a);
+  await cref().child('answer').set({type:a.type,sdp:a.sdp});showCall(v.video,v.name);startTimer();
+ }catch(e){console.warn(e);toast(t('cerr'));endCall(true)}};
+$('dc').onclick=()=>{ringStop();$('inc').classList.remove('on');try{cref().update({declined:true})}catch(e){}};
+function endCall(remote){
+ ringStop();clearInterval(ctI);S.pc=0;
+ try{if(pc){pc.onconnectionstatechange=null;pc.close()}}catch(e){}pc=null;
+ try{if(lstream)lstream.getTracks().forEach(x=>x.stop())}catch(e){}lstream=null;
+ $('call').classList.remove('on');$('inc').classList.remove('on');$('rv').srcObject=null;$('lv').srcObject=null;pend=[];
+ if(remote){try{cref().remove()}catch(e){}}}
+$('ch2').onclick=()=>endCall(true);
+$('cm').onclick=()=>{try{const tr=lstream.getAudioTracks()[0];tr.enabled=!tr.enabled;$('cm').textContent=tr.enabled?'🎙️':'🔇'}catch(e){}};
+$('cc').onclick=()=>{try{const tr=lstream.getVideoTracks()[0];if(tr){tr.enabled=!tr.enabled;$('cc').style.opacity=tr.enabled?1:.4}}catch(e){}};
+window.addEventListener('beforeunload',()=>{try{if(pc)cref().remove()}catch(e){}});
+applyLang();applyMode('normal');
+</script>
 </body>
 </html>
