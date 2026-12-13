@@ -3,18 +3,40 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <meta name="theme-color" content="#0f172a">
+    <meta name="theme-color" content="#0f172a" id="theme-color-meta">
     <title>Farhoud Chat</title>
     
-    <!-- خط عربي وإنجليزي عصري -->
+    <!-- ============================================
+         PWA Meta Tags
+         ============================================ -->
+    <meta name="description" content="Farhoud Chat - تطبيق محادثة فوري احترافي وآمن">
+    <meta name="author" content="Ahmed Emad Farhoud">
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+    
+    <!-- Apple Touch Icons -->
+    <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-192.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="icons/icon-192.png">
+    <link rel="shortcut icon" href="icons/icon-192.png">
+    
+    <!-- Apple PWA Meta Tags -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Farhoud Chat">
+    
+    <!-- Microsoft Tiles -->
+    <meta name="msapplication-TileImage" content="icons/icon-512.png">
+    <meta name="msapplication-TileColor" content="#0f172a">
+    <meta name="msapplication-tap-highlight" content="no">
+    
+    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
 
     <style>
-        /* =========================================
-           متغيرات الألوان والتصميم الحصري
-           ========================================= */
         :root {
             --bg-app: #f8fafc;
             --bg-header: rgba(255, 255, 255, 0.85);
@@ -29,6 +51,8 @@
             --border-color: #e2e8f0;
             --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
             --glass-border: 1px solid rgba(255, 255, 255, 0.5);
+            --reply-bg: rgba(59, 130, 246, 0.1);
+            --reply-border: #3b82f6;
         }
 
         [data-theme="dark"] {
@@ -45,6 +69,39 @@
             --border-color: #334155;
             --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
             --glass-border: 1px solid rgba(255, 255, 255, 0.05);
+            --reply-bg: rgba(59, 130, 246, 0.15);
+            --reply-border: #3b82f6;
+        }
+
+        [data-romantic="true"] {
+            --bg-app: #1a0000;
+            --bg-header: rgba(40, 0, 20, 0.9);
+            --bg-input: #2d0015;
+            --bg-msg-own: #dc143c;
+            --bg-msg-other: #4a0020;
+            --text-primary: #ffe4e1;
+            --text-secondary: #ffb6c1;
+            --text-msg-own: #ffffff;
+            --text-msg-other: #ffe4e1;
+            --accent-gradient: linear-gradient(135deg, #ff1744 0%, #e91e63 50%, #9c27b0 100%);
+            --border-color: #4a0020;
+            --glass-border: 1px solid rgba(255, 105, 180, 0.2);
+            --reply-bg: rgba(220, 20, 60, 0.2);
+            --reply-border: #ff1744;
+        }
+
+        [data-romantic="true"][data-theme="light"] {
+            --bg-app: #fff0f5;
+            --bg-header: rgba(255, 240, 245, 0.9);
+            --bg-input: #ffffff;
+            --bg-msg-own: #ff1744;
+            --bg-msg-other: #ffe4e1;
+            --text-primary: #4a0020;
+            --text-secondary: #c71585;
+            --text-msg-own: #ffffff;
+            --text-msg-other: #4a0020;
+            --border-color: #ffb6c1;
+            --glass-border: 1px solid rgba(255, 105, 180, 0.3);
         }
 
         * {
@@ -66,12 +123,12 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            transition: background-color 0.4s ease, color 0.4s ease;
+            transition: background-color 0.6s ease, color 0.4s ease;
             overscroll-behavior: none;
             -webkit-overflow-scrolling: touch;
+            position: relative;
         }
 
-        /* خلفية بنمط حصري */
         body::before {
             content: "";
             position: fixed;
@@ -81,16 +138,59 @@
                 radial-gradient(circle at 90% 80%, rgba(6, 182, 212, 0.08) 0%, transparent 20%);
             pointer-events: none;
             z-index: 0;
+            transition: all 0.6s ease;
         }
 
-        /* =========================================
-           شاشة الدخول
-           ========================================= */
-        #login-screen {
+        [data-romantic="true"] body::before {
+            background-image: 
+                radial-gradient(circle at 15% 25%, rgba(255, 23, 68, 0.15) 0%, transparent 30%),
+                radial-gradient(circle at 85% 75%, rgba(233, 30, 99, 0.15) 0%, transparent 30%),
+                radial-gradient(circle at 50% 50%, rgba(156, 39, 176, 0.1) 0%, transparent 40%);
+        }
+
+        .hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+            display: none;
+        }
+
+        [data-romantic="true"] .hearts-container {
+            display: block;
+        }
+
+        .floating-heart {
+            position: absolute;
+            bottom: -50px;
+            font-size: 24px;
+            opacity: 0;
+            animation: floatUp 8s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% { opacity: 0.8; }
+            90% { opacity: 0.6; }
+            100% {
+                transform: translateY(-110vh) translateX(var(--drift, 50px)) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        #login-screen, #room-setup-screen {
             background: var(--bg-header);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
-            padding: 2rem 1.5rem;
+            padding: 2rem 1.5rem 1.5rem 1.5rem;
             border-radius: 24px;
             box-shadow: 0 20px 40px rgba(0,0,0,0.15);
             width: 92%;
@@ -103,8 +203,12 @@
             z-index: 10;
             border: var(--glass-border);
             animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-            max-height: 90vh;
+            max-height: 92vh;
             overflow-y: auto;
+        }
+
+        #room-setup-screen {
+            display: none;
         }
 
         .top-controls {
@@ -115,6 +219,11 @@
             display: flex;
             justify-content: space-between;
             z-index: 20;
+        }
+
+        .controls-group {
+            display: flex;
+            gap: 6px;
         }
 
         .icon-btn {
@@ -130,12 +239,19 @@
             transition: all 0.3s;
             min-width: 40px;
             min-height: 40px;
+            font-family: inherit;
+            font-weight: 800;
+            font-size: 0.75rem;
         }
         [data-theme="dark"] .icon-btn { background: rgba(255,255,255,0.1); }
         .icon-btn:hover, .icon-btn:active { 
             background: var(--accent-gradient); 
             color: white; 
             transform: translateY(-2px);
+        }
+        .icon-btn.active {
+            background: var(--accent-gradient);
+            color: white;
         }
         .icon-btn svg { width: 20px; height: 20px; }
 
@@ -188,6 +304,10 @@
             border-color: #3b82f6; 
             box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
         }
+        [data-romantic="true"] .input-group input:focus {
+            border-color: #ff1744;
+            box-shadow: 0 0 0 4px rgba(255, 23, 68, 0.15);
+        }
 
         .btn-primary {
             background: var(--accent-gradient);
@@ -210,9 +330,177 @@
             box-shadow: 0 8px 25px rgba(59, 130, 246, 0.4);
         }
 
-        /* =========================================
-           شاشة المحادثة
-           ========================================= */
+        .setup-section {
+            text-align: start;
+            margin-top: 1rem;
+        }
+
+        .setup-section h3 {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .setup-section h3 svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .option-buttons {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .option-btn {
+            background: var(--bg-input);
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            padding: 12px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .option-btn:hover {
+            border-color: #3b82f6;
+            transform: translateY(-2px);
+        }
+
+        .option-btn.selected {
+            background: var(--accent-gradient);
+            color: white;
+            border-color: transparent;
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+        }
+
+        .custom-input-wrapper {
+            margin-top: 10px;
+            display: none;
+        }
+
+        .custom-input-wrapper.show {
+            display: block;
+        }
+
+        .custom-input-wrapper input {
+            width: 100%;
+            padding: 12px 16px;
+            background: var(--bg-input);
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 1rem;
+            color: var(--text-primary);
+            outline: none;
+            text-align: center;
+        }
+
+        .custom-input-wrapper input:focus {
+            border-color: #3b82f6;
+        }
+
+        /* تذييل المطور */
+        .developer-footer {
+            margin-top: 1.2rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+            position: relative;
+            animation: fadeInFooter 1s ease-out 0.5s both;
+        }
+
+        .footer-line {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+            flex-wrap: wrap;
+        }
+
+        .footer-line .label {
+            opacity: 0.85;
+        }
+
+        .developer-name {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 800;
+            font-size: 0.85rem;
+            background: var(--accent-gradient);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: shine 4s linear infinite;
+            letter-spacing: 0.3px;
+            display: inline-block;
+            padding: 0 2px;
+        }
+
+        .footer-sparkle {
+            display: inline-block;
+            animation: sparkleRotate 3s ease-in-out infinite;
+            font-size: 0.9rem;
+            filter: drop-shadow(0 0 4px rgba(59, 130, 246, 0.5));
+        }
+
+        [data-romantic="true"] .footer-sparkle {
+            filter: drop-shadow(0 0 6px rgba(255, 23, 68, 0.6));
+        }
+
+        .footer-heart {
+            display: inline-block;
+            color: #ef4444;
+            animation: heartbeat 1.5s ease-in-out infinite;
+            font-size: 0.85rem;
+        }
+
+        [data-romantic="true"] .footer-heart {
+            color: #ff1744;
+            filter: drop-shadow(0 0 6px rgba(255, 23, 68, 0.8));
+        }
+
+        .footer-version {
+            margin-top: 6px;
+            font-size: 0.65rem;
+            color: var(--text-secondary);
+            opacity: 0.6;
+            letter-spacing: 1px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        @keyframes fadeInFooter {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes sparkleRotate {
+            0%, 100% { transform: scale(1) rotate(0deg); opacity: 1; }
+            25% { transform: scale(1.2) rotate(15deg); opacity: 0.8; }
+            50% { transform: scale(1) rotate(0deg); opacity: 1; }
+            75% { transform: scale(1.2) rotate(-15deg); opacity: 0.8; }
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            15% { transform: scale(1.3); }
+            30% { transform: scale(1); }
+            45% { transform: scale(1.2); }
+            60% { transform: scale(1); }
+        }
+
+        /* شاشة المحادثة */
         #chat-screen {
             display: none;
             flex-direction: column;
@@ -235,7 +523,6 @@
             }
         }
 
-        /* الشريط العلوي */
         .chat-header {
             background: var(--bg-header);
             backdrop-filter: blur(12px);
@@ -250,6 +537,7 @@
             padding-top: max(10px, env(safe-area-inset-top));
         }
 
+        .header-info { flex: 1; min-width: 0; }
         .header-logo {
             font-family: 'Poppins', sans-serif;
             font-size: 1.15rem;
@@ -261,23 +549,16 @@
             animation: shine 4s linear infinite;
             background-size: 200% auto;
         }
-
-        .header-info { flex: 1; }
-        .header-info h2 {
-            font-size: 0.95rem;
-            color: var(--text-primary);
-            font-weight: 700;
-            line-height: 1.2;
-        }
-        .header-info p {
+        .header-status {
             font-size: 0.75rem;
             color: #10b981;
             font-weight: 600;
             display: flex;
             align-items: center;
             gap: 4px;
+            margin-top: 2px;
         }
-        .header-info p::before {
+        .header-status::before {
             content: "";
             width: 6px;
             height: 6px;
@@ -286,15 +567,16 @@
             display: inline-block;
             animation: pulse 2s infinite;
         }
+        [data-romantic="true"] .header-status { color: #ff1744; }
+        [data-romantic="true"] .header-status::before { background: #ff1744; }
 
         @keyframes pulse {
             0%, 100% { opacity: 1; }
             50% { opacity: 0.5; }
         }
 
-        .header-actions { display: flex; gap: 6px; }
+        .header-actions { display: flex; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
 
-        /* حاوية الرسائل */
         #messages-container {
             flex: 1;
             overflow-y: auto;
@@ -304,12 +586,13 @@
             gap: 8px;
             scroll-behavior: smooth;
             overscroll-behavior: contain;
+            position: relative;
+            z-index: 5;
         }
 
-        /* فقاعات الرسائل */
         .message {
             max-width: 82%;
-            padding: 10px 14px 12px 14px;
+            padding: 8px 12px 10px 12px;
             border-radius: 18px;
             position: relative;
             word-wrap: break-word;
@@ -317,7 +600,10 @@
             animation: popIn 0.4s cubic-bezier(0.16, 1, 0.3, 1);
             font-size: 0.95rem;
             line-height: 1.5;
+            cursor: pointer;
+            transition: transform 0.2s;
         }
+        .message:active { transform: scale(0.98); }
 
         .message.own {
             align-self: flex-start;
@@ -342,6 +628,35 @@
             text-transform: uppercase;
             letter-spacing: 0.5px;
         }
+        [data-romantic="true"] .message-sender { color: #ff69b4; }
+
+        .message-reply {
+            background: var(--reply-bg);
+            border-inline-start: 3px solid var(--reply-border);
+            padding: 6px 10px;
+            border-radius: 8px;
+            margin-bottom: 6px;
+            font-size: 0.8rem;
+            line-height: 1.3;
+        }
+        .message-reply .reply-sender {
+            font-weight: 800;
+            font-size: 0.7rem;
+            color: var(--reply-border);
+            margin-bottom: 2px;
+        }
+        .message-reply .reply-text {
+            opacity: 0.85;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 250px;
+        }
+
+        .message-text {
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
 
         .message-meta {
             display: flex;
@@ -356,6 +671,7 @@
             color: var(--text-secondary);
             opacity: 0.8;
         }
+        .message.own .message-time { color: rgba(255,255,255,0.7); }
 
         .message-status {
             color: #38bdf8;
@@ -363,7 +679,96 @@
         }
         .message-status svg { width: 16px; height: 16px; }
 
-        /* منطقة الإدخال */
+        .message-actions {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--bg-header);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 6px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            display: none;
+            z-index: 100;
+            animation: popIn 0.2s ease-out;
+        }
+        .message-actions.show { display: flex; gap: 4px; }
+        .message.own .message-actions { left: -50px; }
+        .message.other .message-actions { right: -50px; }
+        
+        @media (max-width: 500px) {
+            .message.own .message-actions { left: 5px; top: -40px; transform: none; }
+            .message.other .message-actions { right: 5px; top: -40px; transform: none; }
+        }
+
+        .action-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-primary);
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+        .action-btn:hover { background: var(--accent-gradient); color: white; }
+        .action-btn svg { width: 18px; height: 18px; }
+
+        .reply-bar {
+            background: var(--bg-header);
+            backdrop-filter: blur(12px);
+            padding: 10px 16px;
+            border-top: 1px solid var(--border-color);
+            display: none;
+            align-items: center;
+            gap: 10px;
+            animation: slideUp 0.3s ease-out;
+        }
+        .reply-bar.show { display: flex; }
+
+        .reply-bar-content {
+            flex: 1;
+            background: var(--reply-bg);
+            border-inline-start: 3px solid var(--reply-border);
+            padding: 8px 12px;
+            border-radius: 8px;
+            min-width: 0;
+        }
+        .reply-bar-sender {
+            font-size: 0.75rem;
+            font-weight: 800;
+            color: var(--reply-border);
+            margin-bottom: 2px;
+        }
+        .reply-bar-text {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .reply-bar-close {
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            padding: 6px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .reply-bar-close:hover { background: rgba(0,0,0,0.05); }
+        [data-theme="dark"] .reply-bar-close:hover { background: rgba(255,255,255,0.1); }
+
+        @keyframes slideUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
         .input-area {
             background: var(--bg-header);
             backdrop-filter: blur(12px);
@@ -397,6 +802,10 @@
             border-color: #3b82f6; 
             box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
         }
+        [data-romantic="true"] #message-input:focus {
+            border-color: #ff1744;
+            box-shadow: 0 0 0 3px rgba(255, 23, 68, 0.15);
+        }
         #message-input::placeholder { color: var(--text-secondary); }
 
         .btn-send {
@@ -416,27 +825,8 @@
             touch-action: manipulation;
         }
         .btn-send:active { transform: scale(0.92); }
-        
-        /* إصلاح اتجاه سهم الإرسال */
-        html[dir="rtl"] .btn-send svg { transform: rotate(180deg); }
-        html[dir="ltr"] .btn-send svg { transform: rotate(0deg); }
-        
-        .btn-send svg { width: 22px; height: 22px; transition: transform 0.3s; }
+        .btn-send svg { width: 22px; height: 22px; }
 
-        /* رسالة النظام */
-        .system-message {
-            align-self: center;
-            background: rgba(0,0,0,0.05);
-            color: var(--text-secondary);
-            padding: 6px 16px;
-            border-radius: 20px;
-            font-size: 0.8rem;
-            margin: 8px 0;
-            font-weight: 600;
-        }
-        [data-theme="dark"] .system-message { background: rgba(255,255,255,0.05); }
-
-        /* Animations */
         @keyframes fadeInUp {
             from { opacity: 0; transform: translateY(40px); }
             to { opacity: 1; transform: translateY(0); }
@@ -446,33 +836,39 @@
             to { opacity: 1; transform: scale(1) translateY(0); }
         }
 
-        /* Scrollbar styling */
         #messages-container::-webkit-scrollbar { width: 6px; }
         #messages-container::-webkit-scrollbar-track { background: transparent; }
         #messages-container::-webkit-scrollbar-thumb { background-color: rgba(100, 116, 139, 0.3); border-radius: 10px; }
 
-        /* تحسينات إضافية للموبايل */
         @media (max-width: 480px) {
             .animated-logo { font-size: 1.8rem; }
             .header-logo { font-size: 1rem; }
             .message { font-size: 0.9rem; }
             #message-input { font-size: 0.95rem; }
+            .icon-btn { min-width: 36px; min-height: 36px; padding: 6px; }
+            .icon-btn svg { width: 18px; height: 18px; }
+            .developer-name { font-size: 0.78rem; }
+            .footer-line { font-size: 0.72rem; }
         }
     </style>
 </head>
 <body>
 
-    <!-- =========================================
-         شاشة الدخول
-         ========================================= -->
+    <div class="hearts-container" id="hearts-container"></div>
+
+    <!-- شاشة الدخول -->
     <div id="login-screen">
         <div class="top-controls">
-            <button class="icon-btn" id="lang-toggle" title="Change Language">
-                <span id="lang-text" style="font-weight: 800; font-size: 0.8rem;">EN</span>
-            </button>
-            <button class="icon-btn" id="theme-toggle-login" title="تغيير المظهر">
-                <svg id="icon-theme" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" /></svg>
-            </button>
+            <div class="controls-group">
+                <button class="icon-btn" id="lang-toggle" title="Change Language">
+                    <span id="lang-text">EN</span>
+                </button>
+            </div>
+            <div class="controls-group">
+                <button class="icon-btn" id="theme-toggle-login" title="تغيير المظهر">
+                    <svg id="icon-theme" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" /></svg>
+                </button>
+            </div>
         </div>
 
         <div class="animated-logo">Farhoud Chat</div>
@@ -489,21 +885,100 @@
                 <input type="text" id="room-id" data-i18n-placeholder="roomIdPlaceholder" placeholder="مثال: room123" required autocomplete="off">
             </div>
             
-            <button type="submit" class="btn-primary" data-i18n="join">دخول المحادثة</button>
+            <button type="submit" class="btn-primary" data-i18n="next">التالي</button>
         </form>
+
+        <div class="developer-footer">
+            <div class="footer-line">
+                <span class="label" data-i18n="developedBy">تم التطوير بواسطة</span>
+                <span class="footer-heart"></span>
+                <span class="developer-name">Ahmed Emad Farhoud</span>
+                <span class="footer-sparkle"></span>
+            </div>
+            <div class="footer-version">FARHOUD CHAT • v2.0</div>
+        </div>
     </div>
 
-    <!-- =========================================
-         شاشة المحادثة
-         ========================================= -->
+    <!-- شاشة إعدادات الغرفة -->
+    <div id="room-setup-screen">
+        <div class="top-controls">
+            <div class="controls-group">
+                <button class="icon-btn" id="back-to-login" title="رجوع">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                    </svg>
+                </button>
+            </div>
+            <div class="controls-group">
+                <button class="icon-btn" id="theme-toggle-setup" title="تغيير المظهر">
+                    <svg class="icon-theme-svg" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" /></svg>
+                </button>
+            </div>
+        </div>
+
+        <div class="animated-logo">Farhoud Chat</div>
+        <p class="welcome-text" data-i18n="roomSetup">إعدادات الغرفة</p>
+
+        <div class="setup-section">
+            <h3>
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                </svg>
+                <span data-i18n="maxUsers">الحد الأقصى للأشخاص</span>
+            </h3>
+            <div class="option-buttons" id="user-limit-options">
+                <button class="option-btn" data-value="2">2</button>
+                <button class="option-btn" data-value="3">3</button>
+                <button class="option-btn" data-value="4">4</button>
+                <button class="option-btn" data-value="custom" data-i18n="custom">مخصص</button>
+            </div>
+            <div class="custom-input-wrapper" id="custom-user-limit-wrapper">
+                <input type="number" id="custom-user-limit" min="2" max="100" placeholder="أدخل العدد" data-i18n-placeholder="enterNumber">
+            </div>
+        </div>
+
+        <div class="setup-section">
+            <h3>
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                </svg>
+                <span data-i18n="roomTheme">نوع الغرفة</span>
+            </h3>
+            <div class="option-buttons" id="room-theme-options">
+                <button class="option-btn" data-value="normal" data-i18n="normalRoom">عادية</button>
+                <button class="option-btn" data-value="romantic" data-i18n="romanticRoom">رومانسية ❤️</button>
+            </div>
+        </div>
+
+        <button class="btn-primary" id="enter-room-btn" data-i18n="enterRoom">دخول الغرفة</button>
+
+        <div class="developer-footer">
+            <div class="footer-line">
+                <span class="label" data-i18n="developedBy">تم التطوير بواسطة</span>
+                <span class="footer-heart">❤️</span>
+                <span class="developer-name">Ahmed Emad Farhoud</span>
+                <span class="footer-sparkle">✨</span>
+            </div>
+            <div class="footer-version">FARHOUD CHAT • v2.0</div>
+        </div>
+    </div>
+
+    <!-- شاشة المحادثة -->
     <div id="chat-screen">
         <header class="chat-header">
             <div class="header-info">
                 <div class="header-logo">Farhoud Chat</div>
-                <p data-i18n="connected">متصل الآن</p>
+                <div class="header-status">
+                    <span id="online-count" data-i18n-template="onlineCount">1 متصل</span>
+                </div>
             </div>
             <div class="header-actions">
-                <button class="icon-btn" id="sound-toggle" title="تفعيل/إيقاف الصوت">
+                <button class="icon-btn" id="music-toggle" title="الموسيقى">
+                    <svg id="music-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
+                    </svg>
+                </button>
+                <button class="icon-btn" id="sound-toggle" title="الصوت">
                     <svg id="sound-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
                     </svg>
@@ -519,28 +994,35 @@
 
         <div id="messages-container"></div>
 
+        <div class="reply-bar" id="reply-bar">
+            <div class="reply-bar-content">
+                <div class="reply-bar-sender" id="reply-bar-sender"></div>
+                <div class="reply-bar-text" id="reply-bar-text"></div>
+            </div>
+            <button class="reply-bar-close" id="reply-bar-close">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+        </div>
+
         <div class="input-area">
             <input type="text" id="message-input" data-i18n-placeholder="typeMessage" placeholder="اكتب رسالة..." autocomplete="off">
             <button id="send-btn" class="btn-send" title="إرسال">
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 5l7 7-7 7M5 12h15" />
                 </svg>
             </button>
         </div>
     </div>
 
-    <!-- =========================================
-         كود JavaScript والربط مع Firebase
-         ========================================= -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
         import { 
-            getDatabase, ref, push, onChildAdded, query, orderByChild, serverTimestamp, off 
+            getDatabase, ref, push, onChildAdded, query, orderByChild, serverTimestamp, off,
+            set, onDisconnect, onValue, remove, get
         } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
 
-        // ==========================================================
-        // إعدادات Firebase الخاصة بك
-        // ==========================================================
         const firebaseConfig = {
             apiKey: "AIzaSyACokfeCCP_MVLSHWWbSiyPldI8EYlxiPM",
             authDomain: "farhoud-chat.firebaseapp.com",
@@ -554,9 +1036,6 @@
         const app = initializeApp(firebaseConfig);
         const db = getDatabase(app);
 
-        // ==========================================================
-        // قاموس الترجمة
-        // ==========================================================
         const translations = {
             ar: {
                 welcome: "تجربة محادثة فورية احترافية وآمنة",
@@ -564,11 +1043,26 @@
                 namePlaceholder: "أدخل اسمك هنا",
                 roomId: "كود الغرفة",
                 roomIdPlaceholder: "مثال: room123",
-                join: "دخول المحادثة",
+                next: "التالي",
+                roomSetup: "إعدادات الغرفة",
+                maxUsers: "الحد الأقصى للأشخاص",
+                custom: "مخصص",
+                enterNumber: "أدخل العدد",
+                roomTheme: "نوع الغرفة",
+                normalRoom: "عادية",
+                romanticRoom: "رومانسية ❤️",
+                enterRoom: "دخول الغرفة",
                 typeMessage: "اكتب رسالة...",
-                connected: "متصل الآن",
+                onlineCount: (n, max) => max ? `${n}/${max} متصل` : `${n} متصل`,
                 exitConfirm: "هل أنت متأكد من الخروج من هذه الغرفة؟",
-                langBtn: "EN"
+                langBtn: "EN",
+                replyLabel: "رد على",
+                roomFull: "الغرفة ممتلئة! الحد الأقصى: ",
+                developedBy: "تم التطوير بواسطة",
+                installTitle: "تثبيت التطبيق",
+                installDesc: "أضف Farhoud Chat إلى شاشتك الرئيسية",
+                installBtn: "تثبيت",
+                updateAvailable: "يتوفر تحديث جديد للتطبيق. هل تريد التحديث الآن؟"
             },
             en: {
                 welcome: "A professional and secure instant messaging experience",
@@ -576,11 +1070,26 @@
                 namePlaceholder: "Enter your name",
                 roomId: "Room ID",
                 roomIdPlaceholder: "e.g., room123",
-                join: "Join Chat",
+                next: "Next",
+                roomSetup: "Room Setup",
+                maxUsers: "Maximum Users",
+                custom: "Custom",
+                enterNumber: "Enter number",
+                roomTheme: "Room Theme",
+                normalRoom: "Normal",
+                romanticRoom: "Romantic ❤️",
+                enterRoom: "Enter Room",
                 typeMessage: "Type a message...",
-                connected: "Online now",
+                onlineCount: (n, max) => max ? `${n}/${max} Online` : `${n} Online`,
                 exitConfirm: "Are you sure you want to leave this room?",
-                langBtn: "عربي"
+                langBtn: "عربي",
+                replyLabel: "Reply to",
+                roomFull: "Room is full! Maximum: ",
+                developedBy: "Developed by",
+                installTitle: "Install App",
+                installDesc: "Add Farhoud Chat to your home screen",
+                installBtn: "Install",
+                updateAvailable: "A new update is available. Update now?"
             }
         };
 
@@ -590,9 +1099,19 @@
         let messagesQuery = null;
         let isListenerActive = false;
         let soundEnabled = localStorage.getItem('farhoud_sound') !== 'false';
+        let musicEnabled = localStorage.getItem('farhoud_music') === 'true';
+        let romanticMode = false;
+        let currentReply = null;
+        let presenceRef = null;
+        let presenceListener = null;
+        let roomSettingsRef = null;
+        let roomSettingsListener = null;
+        let selectedUserLimit = null;
+        let selectedRoomTheme = 'normal';
+        let isRoomOwner = false;
 
-        // عناصر DOM
         const loginScreen = document.getElementById('login-screen');
+        const roomSetupScreen = document.getElementById('room-setup-screen');
         const chatScreen = document.getElementById('chat-screen');
         const loginForm = document.getElementById('login-form');
         const usernameInput = document.getElementById('username');
@@ -605,30 +1124,40 @@
         const langText = document.getElementById('lang-text');
         const soundToggle = document.getElementById('sound-toggle');
         const soundIcon = document.getElementById('sound-icon');
+        const musicToggle = document.getElementById('music-toggle');
+        const musicIcon = document.getElementById('music-icon');
+        const onlineCountEl = document.getElementById('online-count');
+        const replyBar = document.getElementById('reply-bar');
+        const replyBarSender = document.getElementById('reply-bar-sender');
+        const replyBarText = document.getElementById('reply-bar-text');
+        const replyBarClose = document.getElementById('reply-bar-close');
+        const heartsContainer = document.getElementById('hearts-container');
+        const backToLoginBtn = document.getElementById('back-to-login');
+        const enterRoomBtn = document.getElementById('enter-room-btn');
+        const customUserLimitWrapper = document.getElementById('custom-user-limit-wrapper');
+        const customUserLimitInput = document.getElementById('custom-user-limit');
 
-        // ==========================================================
-        // نظام الأصوات (Web Audio API)
-        // ==========================================================
         let audioContext = null;
 
         function initAudio() {
             if (!audioContext) {
-                audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                try {
+                    audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                } catch (e) {
+                    console.error('Audio not supported:', e);
+                }
             }
         }
 
         function playSound(type) {
             if (!soundEnabled || !audioContext) return;
-            
             try {
                 const oscillator = audioContext.createOscillator();
                 const gainNode = audioContext.createGain();
-                
                 oscillator.connect(gainNode);
                 gainNode.connect(audioContext.destination);
                 
                 if (type === 'send') {
-                    // صوت الإرسال: نغمة صاعدة
                     oscillator.frequency.setValueAtTime(800, audioContext.currentTime);
                     oscillator.frequency.setValueAtTime(1200, audioContext.currentTime + 0.1);
                     gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
@@ -636,16 +1165,22 @@
                     oscillator.start(audioContext.currentTime);
                     oscillator.stop(audioContext.currentTime + 0.2);
                 } else if (type === 'receive') {
-                    // صوت الاستقبال: نغمة هابطة
                     oscillator.frequency.setValueAtTime(600, audioContext.currentTime);
                     oscillator.frequency.setValueAtTime(400, audioContext.currentTime + 0.1);
                     gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
                     gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.2);
                     oscillator.start(audioContext.currentTime);
                     oscillator.stop(audioContext.currentTime + 0.2);
+                } else if (type === 'reply') {
+                    oscillator.frequency.setValueAtTime(500, audioContext.currentTime);
+                    oscillator.frequency.setValueAtTime(700, audioContext.currentTime + 0.08);
+                    gainNode.gain.setValueAtTime(0.2, audioContext.currentTime);
+                    gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.15);
+                    oscillator.start(audioContext.currentTime);
+                    oscillator.stop(audioContext.currentTime + 0.15);
                 }
             } catch (error) {
-                console.error('خطأ في تشغيل الصوت:', error);
+                console.error('Sound error:', error);
             }
         }
 
@@ -653,7 +1188,7 @@
             if (soundEnabled) {
                 soundIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />';
             } else {
-                soundIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" />';
+                soundIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" /><path stroke-linecap="round" stroke-linejoin="round" d="M20 12l-6 6m0-6l6 6" />';
             }
         }
 
@@ -667,9 +1202,170 @@
             }
         });
 
-        // ==========================================================
-        // إدارة اللغة
-        // ==========================================================
+        let musicInterval = null;
+        let musicGain = null;
+
+        function startRomanticMusic() {
+            if (!audioContext) initAudio();
+            if (!audioContext || musicInterval) return;
+
+            musicGain = audioContext.createGain();
+            musicGain.gain.value = 0.08;
+            musicGain.connect(audioContext.destination);
+
+            const romanticNotes = [
+                { freq: 523.25, dur: 0.5 },
+                { freq: 659.25, dur: 0.5 },
+                { freq: 783.99, dur: 0.75 },
+                { freq: 659.25, dur: 0.5 },
+                { freq: 587.33, dur: 0.75 },
+                { freq: 523.25, dur: 1.0 },
+                { freq: 493.88, dur: 0.5 },
+                { freq: 523.25, dur: 0.75 },
+                { freq: 440.00, dur: 1.0 },
+                { freq: 523.25, dur: 0.5 },
+                { freq: 587.33, dur: 0.75 },
+                { freq: 523.25, dur: 1.0 },
+            ];
+
+            let noteIndex = 0;
+            let nextTime = audioContext.currentTime;
+
+            function playNextNote() {
+                if (!musicEnabled) return;
+                const note = romanticNotes[noteIndex % romanticNotes.length];
+                
+                const osc = audioContext.createOscillator();
+                const noteGain = audioContext.createGain();
+                
+                osc.type = 'sine';
+                osc.frequency.value = note.freq;
+                
+                osc.connect(noteGain);
+                noteGain.connect(musicGain);
+                
+                noteGain.gain.setValueAtTime(0, nextTime);
+                noteGain.gain.linearRampToValueAtTime(0.5, nextTime + 0.05);
+                noteGain.gain.exponentialRampToValueAtTime(0.01, nextTime + note.dur);
+                
+                osc.start(nextTime);
+                osc.stop(nextTime + note.dur);
+                
+                nextTime += note.dur;
+                noteIndex++;
+            }
+
+            musicInterval = setInterval(() => {
+                if (!musicEnabled) {
+                    stopRomanticMusic();
+                    return;
+                }
+                for (let i = 0; i < 3; i++) {
+                    playNextNote();
+                }
+            }, 1500);
+
+            for (let i = 0; i < 4; i++) {
+                playNextNote();
+            }
+        }
+
+        function stopRomanticMusic() {
+            if (musicInterval) {
+                clearInterval(musicInterval);
+                musicInterval = null;
+            }
+            if (musicGain) {
+                try {
+                    musicGain.gain.exponentialRampToValueAtTime(0.001, audioContext.currentTime + 0.5);
+                } catch(e) {}
+                musicGain = null;
+            }
+        }
+
+        function updateMusicIcon() {
+            if (musicEnabled) {
+                musicIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />';
+                musicToggle.classList.add('active');
+            } else {
+                musicIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" /><path stroke-linecap="round" stroke-linejoin="round" d="M20 12l-6 6m0-6l6 6" />';
+                musicToggle.classList.remove('active');
+            }
+        }
+
+        musicToggle.addEventListener('click', () => {
+            musicEnabled = !musicEnabled;
+            localStorage.setItem('farhoud_music', musicEnabled);
+            updateMusicIcon();
+            if (musicEnabled) {
+                initAudio();
+                if (audioContext.state === 'suspended') audioContext.resume();
+                startRomanticMusic();
+            } else {
+                stopRomanticMusic();
+            }
+        });
+
+        let heartsInterval = null;
+
+        function startHeartsAnimation() {
+            if (heartsInterval) return;
+            for (let i = 0; i < 8; i++) {
+                setTimeout(() => createHeart(), i * 300);
+            }
+            heartsInterval = setInterval(() => {
+                if (document.querySelectorAll('.floating-heart').length < 25) {
+                    createHeart();
+                }
+            }, 600);
+        }
+
+        function stopHeartsAnimation() {
+            if (heartsInterval) {
+                clearInterval(heartsInterval);
+                heartsInterval = null;
+            }
+            heartsContainer.innerHTML = '';
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'floating-heart';
+            const hearts = ['❤️', '💖', '💕', '💗', '💘', '💝', '🌹', '✨'];
+            heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+            heart.style.left = Math.random() * 100 + '%';
+            const size = 16 + Math.random() * 24;
+            heart.style.fontSize = size + 'px';
+            const duration = 6 + Math.random() * 6;
+            heart.style.animationDuration = duration + 's';
+            const drift = (Math.random() - 0.5) * 200;
+            heart.style.setProperty('--drift', drift + 'px');
+            heart.style.animationDelay = Math.random() * 2 + 's';
+            heartsContainer.appendChild(heart);
+            setTimeout(() => {
+                if (heart.parentNode) heart.remove();
+            }, (duration + 2) * 1000);
+        }
+
+        function applyRomanticMode(enabled) {
+            romanticMode = enabled;
+            document.documentElement.setAttribute('data-romantic', enabled);
+            
+            if (enabled) {
+                startHeartsAnimation();
+                if (!musicEnabled) {
+                    musicEnabled = true;
+                    localStorage.setItem('farhoud_music', true);
+                    updateMusicIcon();
+                    initAudio();
+                    if (audioContext && audioContext.state === 'suspended') audioContext.resume();
+                    startRomanticMusic();
+                }
+            } else {
+                stopHeartsAnimation();
+            }
+        }
+
         function setLanguage(lang) {
             currentLang = lang;
             localStorage.setItem('farhoud_lang', lang);
@@ -689,16 +1385,26 @@
             });
 
             langText.textContent = translations[lang].langBtn;
+            updateOnlineCountDisplay(currentOnlineCount, currentMaxUsers);
+            
+            // تحديث نصوص شريط التثبيت
+            const installTitle = document.querySelector('.install-title');
+            const installDesc = document.querySelector('.install-desc');
+            const installBtn = document.getElementById('install-btn');
+            if (installTitle) installTitle.textContent = translations[lang].installTitle;
+            if (installDesc) installDesc.textContent = translations[lang].installDesc;
+            if (installBtn) installBtn.textContent = translations[lang].installBtn;
         }
 
         langToggle.addEventListener('click', () => {
             setLanguage(currentLang === 'ar' ? 'en' : 'ar');
         });
 
-        // ==========================================================
-        // إدارة المظهر
-        // ==========================================================
-        const themeToggles = [document.getElementById('theme-toggle-login'), document.getElementById('theme-toggle-chat')];
+        const themeToggles = [
+            document.getElementById('theme-toggle-login'),
+            document.getElementById('theme-toggle-setup'),
+            document.getElementById('theme-toggle-chat')
+        ];
         const themeIcons = document.querySelectorAll('#icon-theme, .icon-theme-svg');
         
         const moonIcon = '<path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />';
@@ -710,7 +1416,10 @@
             themeIcons.forEach(icon => {
                 icon.innerHTML = theme === 'dark' ? sunIcon : moonIcon;
             });
-            document.querySelector('meta[name="theme-color"]').setAttribute('content', theme === 'dark' ? '#0f172a' : '#f8fafc');
+            const color = romanticMode 
+                ? (theme === 'dark' ? '#1a0000' : '#fff0f5')
+                : (theme === 'dark' ? '#0f172a' : '#f8fafc');
+            document.getElementById('theme-color-meta').setAttribute('content', color);
         }
 
         const savedTheme = localStorage.getItem('farhoud_theme');
@@ -724,42 +1433,212 @@
             });
         });
 
-        // ==========================================================
-        // إدارة الجلسة
-        // ==========================================================
+        document.querySelectorAll('#user-limit-options .option-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('#user-limit-options .option-btn').forEach(b => b.classList.remove('selected'));
+                btn.classList.add('selected');
+                const value = btn.dataset.value;
+                
+                if (value === 'custom') {
+                    customUserLimitWrapper.classList.add('show');
+                    customUserLimitInput.focus();
+                    selectedUserLimit = null;
+                } else {
+                    customUserLimitWrapper.classList.remove('show');
+                    selectedUserLimit = parseInt(value);
+                }
+            });
+        });
+
+        customUserLimitInput.addEventListener('input', () => {
+            const value = parseInt(customUserLimitInput.value);
+            if (value >= 2 && value <= 100) {
+                selectedUserLimit = value;
+            } else {
+                selectedUserLimit = null;
+            }
+        });
+
+        document.querySelectorAll('#room-theme-options .option-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('#room-theme-options .option-btn').forEach(b => b.classList.remove('selected'));
+                btn.classList.add('selected');
+                selectedRoomTheme = btn.dataset.value;
+            });
+        });
+
+        backToLoginBtn.addEventListener('click', () => {
+            roomSetupScreen.style.display = 'none';
+            loginScreen.style.display = 'flex';
+        });
+
         function checkSavedSession() {
             const savedName = localStorage.getItem('farhoud_chat_name');
             const savedRoom = localStorage.getItem('farhoud_chat_room');
             if (savedName && savedRoom) {
                 currentUserName = savedName;
                 currentRoomId = savedRoom;
+                checkRoomSettingsAndEnter();
+            }
+        }
+
+        function checkRoomSettingsAndEnter() {
+            roomSettingsRef = ref(db, `room_settings/${currentRoomId}`);
+            
+            get(roomSettingsRef).then((snapshot) => {
+                const settings = snapshot.val();
+                
+                if (settings) {
+                    applyRoomSettings(settings);
+                    showChatScreen();
+                } else {
+                    showRoomSetupScreen();
+                }
+            }).catch((error) => {
+                console.error('Error checking room settings:', error);
+                showRoomSetupScreen();
+            });
+        }
+
+        function showRoomSetupScreen() {
+            loginScreen.style.display = 'none';
+            roomSetupScreen.style.display = 'flex';
+            
+            document.querySelectorAll('#user-limit-options .option-btn').forEach(b => b.classList.remove('selected'));
+            document.querySelectorAll('#room-theme-options .option-btn').forEach(b => b.classList.remove('selected'));
+            customUserLimitWrapper.classList.remove('show');
+            customUserLimitInput.value = '';
+            selectedUserLimit = null;
+            selectedRoomTheme = 'normal';
+        }
+
+        enterRoomBtn.addEventListener('click', () => {
+            if (!selectedUserLimit) {
+                alert(currentLang === 'ar' ? 'الرجاء اختيار عدد الأشخاص' : 'Please select user limit');
+                return;
+            }
+
+            const settings = {
+                maxUsers: selectedUserLimit,
+                theme: selectedRoomTheme,
+                createdBy: currentUserName,
+                createdAt: serverTimestamp()
+            };
+
+            set(roomSettingsRef, settings).then(() => {
+                isRoomOwner = true;
+                applyRoomSettings(settings);
                 showChatScreen();
+            }).catch((error) => {
+                console.error('Error saving room settings:', error);
+                alert(currentLang === 'ar' ? 'خطأ في حفظ الإعدادات' : 'Error saving settings');
+            });
+        });
+
+        function applyRoomSettings(settings) {
+            if (settings.theme === 'romantic') {
+                applyRomanticMode(true);
+            } else {
+                applyRomanticMode(false);
             }
         }
 
         function showChatScreen() {
-            loginScreen.style.display = 'none';
+            roomSetupScreen.style.display = 'none';
             chatScreen.style.display = 'flex';
             messagesContainer.innerHTML = '';
             startListeningToMessages();
+            setupPresence();
+            listenToRoomSettings();
             setTimeout(() => messageInput.focus(), 100);
         }
 
         function showLoginScreen() {
             stopListeningToMessages();
+            cleanupPresence();
+            cleanupRoomSettingsListener();
             localStorage.removeItem('farhoud_chat_name');
             localStorage.removeItem('farhoud_chat_room');
             currentUserName = '';
             currentRoomId = '';
             chatScreen.style.display = 'none';
+            roomSetupScreen.style.display = 'none';
             loginScreen.style.display = 'flex';
             usernameInput.value = '';
             roomIdInput.value = '';
+            hideReplyBar();
+            applyRomanticMode(false);
         }
 
-        // ==========================================================
-        // وظائف Firebase
-        // ==========================================================
+        let currentOnlineCount = 0;
+        let currentMaxUsers = null;
+
+        function setupPresence() {
+            const userKey = currentUserName + '_' + Date.now();
+            presenceRef = ref(db, `presence/${currentRoomId}/${userKey}`);
+            
+            const userData = {
+                name: currentUserName,
+                lastSeen: serverTimestamp()
+            };
+            
+            set(presenceRef, userData);
+            onDisconnect(presenceRef).remove();
+            
+            const presenceRoomRef = ref(db, `presence/${currentRoomId}`);
+            presenceListener = onValue(presenceRoomRef, (snapshot) => {
+                const data = snapshot.val();
+                const count = data ? Object.keys(data).length : 0;
+                currentOnlineCount = count;
+                
+                if (currentMaxUsers && count > currentMaxUsers) {
+                    if (!isRoomOwner) {
+                        alert(translations[currentLang].roomFull + currentMaxUsers);
+                        showLoginScreen();
+                        return;
+                    }
+                }
+                
+                updateOnlineCountDisplay(count, currentMaxUsers);
+            });
+        }
+
+        function cleanupPresence() {
+            if (presenceRef) {
+                remove(presenceRef).catch(() => {});
+                presenceRef = null;
+            }
+            if (presenceListener) {
+                const presenceRoomRef = ref(db, `presence/${currentRoomId}`);
+                off(presenceRoomRef, 'value', presenceListener);
+                presenceListener = null;
+            }
+        }
+
+        function listenToRoomSettings() {
+            roomSettingsListener = onValue(roomSettingsRef, (snapshot) => {
+                const settings = snapshot.val();
+                if (settings) {
+                    currentMaxUsers = settings.maxUsers;
+                    applyRoomSettings(settings);
+                    updateOnlineCountDisplay(currentOnlineCount, currentMaxUsers);
+                }
+            });
+        }
+
+        function cleanupRoomSettingsListener() {
+            if (roomSettingsListener && roomSettingsRef) {
+                off(roomSettingsRef, 'value', roomSettingsListener);
+                roomSettingsListener = null;
+            }
+        }
+
+        function updateOnlineCountDisplay(count, max) {
+            if (translations[currentLang] && translations[currentLang].onlineCount) {
+                onlineCountEl.textContent = translations[currentLang].onlineCount(count, max);
+            }
+        }
+
         function startListeningToMessages() {
             if (isListenerActive) return;
             const messagesRef = ref(db, 'chats/' + currentRoomId);
@@ -769,8 +1648,7 @@
             onChildAdded(messagesQuery, (snapshot) => {
                 const messageData = snapshot.val();
                 if (messageData) {
-                    renderMessage(messageData);
-                    // تشغيل صوت الاستقبال إذا كانت الرسالة من شخص آخر
+                    renderMessage(messageData, snapshot.key);
                     if (messageData.sender !== currentUserName) {
                         playSound('receive');
                     }
@@ -798,25 +1676,46 @@
                 timestamp: serverTimestamp()
             };
 
+            if (currentReply) {
+                messageData.replyTo = {
+                    sender: currentReply.sender,
+                    text: currentReply.text
+                };
+            }
+
             const messagesRef = ref(db, 'chats/' + currentRoomId);
             push(messagesRef, messageData).then(() => {
                 messageInput.value = '';
                 messageInput.focus();
-                // تشغيل صوت الإرسال
                 playSound('send');
+                hideReplyBar();
             }).catch((error) => {
                 console.error("خطأ في الإرسال:", error);
                 alert(currentLang === 'ar' ? "تعذر إرسال الرسالة. تحقق من الاتصال." : "Failed to send message. Check connection.");
             });
         }
 
-        // ==========================================================
-        // واجهة المستخدم
-        // ==========================================================
-        function renderMessage(msg) {
+        function showReplyBar(sender, text, key) {
+            currentReply = { sender, text, key };
+            replyBarSender.textContent = `${translations[currentLang].replyLabel} ${sender}`;
+            replyBarText.textContent = text;
+            replyBar.classList.add('show');
+            playSound('reply');
+            messageInput.focus();
+        }
+
+        function hideReplyBar() {
+            currentReply = null;
+            replyBar.classList.remove('show');
+        }
+
+        replyBarClose.addEventListener('click', hideReplyBar);
+
+        function renderMessage(msg, key) {
             const messageDiv = document.createElement('div');
             const isOwnMessage = msg.sender === currentUserName;
             messageDiv.className = `message ${isOwnMessage ? 'own' : 'other'}`;
+            messageDiv.dataset.key = key;
             
             let timeString = '...';
             if (msg.timestamp) {
@@ -828,24 +1727,95 @@
                 });
             }
 
+            let replyHtml = '';
+            if (msg.replyTo) {
+                replyHtml = `
+                    <div class="message-reply">
+                        <div class="reply-sender">${escapeHtml(msg.replyTo.sender)}</div>
+                        <div class="reply-text">${escapeHtml(msg.replyTo.text)}</div>
+                    </div>
+                `;
+            }
+
             const senderHtml = !isOwnMessage ? `<div class="message-sender">${escapeHtml(msg.sender)}</div>` : '';
             const statusHtml = isOwnMessage ? `
                 <span class="message-status">
                     <svg viewBox="0 0 16 15" width="16" height="15"><path fill="currentColor" d="M15.01 3.316l-.478-.372a.365.365 0 0 0-.51.063L8.666 9.879a.32.32 0 0 1-.484.033l-.358-.325a.319.319 0 0 0-.484.032l-.378.483a.418.418 0 0 0 .036.541l1.32 1.266c.143.14.361.125.484-.033l6.272-8.048a.366.366 0 0 0-.064-.512zm-4.1 0l-.478-.372a.365.365 0 0 0-.51.063L4.566 9.879a.32.32 0 0 1-.484.033L1.891 7.769a.366.366 0 0 0-.515.006l-.423.433a.364.364 0 0 0 .006.514l3.258 3.185c.143.14.361.125.484-.033l6.272-8.048a.365.365 0 0 0-.063-.51z"></path></svg>
                 </span>` : '';
 
+            const actionsHtml = `
+                <div class="message-actions" data-actions>
+                    <button class="action-btn" data-action="reply" title="رد">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h10a8 8 0 018 8v2M3 10l6 6m-6-6l6-6" />
+                        </svg>
+                    </button>
+                </div>
+            `;
+
             messageDiv.innerHTML = `
                 ${senderHtml}
+                ${replyHtml}
                 <div class="message-text">${escapeHtml(msg.text)}</div>
                 <div class="message-meta">
                     <span class="message-time">${timeString}</span>
                     ${statusHtml}
                 </div>
+                ${actionsHtml}
             `;
             
+            let pressTimer = null;
+
+            const startPress = () => {
+                pressTimer = setTimeout(() => {
+                    showActionsForMessage(messageDiv);
+                }, 500);
+            };
+
+            const endPress = () => {
+                if (pressTimer) {
+                    clearTimeout(pressTimer);
+                    pressTimer = null;
+                }
+            };
+
+            messageDiv.addEventListener('mousedown', startPress);
+            messageDiv.addEventListener('touchstart', startPress, { passive: true });
+            messageDiv.addEventListener('mouseup', endPress);
+            messageDiv.addEventListener('mouseleave', endPress);
+            messageDiv.addEventListener('touchend', endPress);
+            messageDiv.addEventListener('touchcancel', endPress);
+
+            const replyBtn = messageDiv.querySelector('[data-action="reply"]');
+            if (replyBtn) {
+                replyBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    showReplyBar(msg.sender, msg.text, key);
+                    hideAllActions();
+                });
+            }
+
             messagesContainer.appendChild(messageDiv);
             scrollToBottom();
         }
+
+        function showActionsForMessage(messageDiv) {
+            hideAllActions();
+            const actions = messageDiv.querySelector('[data-actions]');
+            if (actions) actions.classList.add('show');
+        }
+
+        function hideAllActions() {
+            document.querySelectorAll('.message-actions.show').forEach(el => {
+                el.classList.remove('show');
+            });
+        }
+
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.message-actions') && !e.target.closest('.message')) {
+                hideAllActions();
+            }
+        });
 
         function scrollToBottom() {
             requestAnimationFrame(() => {
@@ -854,14 +1824,12 @@
         }
 
         function escapeHtml(text) {
+            if (!text) return '';
             const div = document.createElement('div');
             div.textContent = text;
             return div.innerHTML;
         }
 
-        // ==========================================================
-        // معالجات الأحداث
-        // ==========================================================
         loginForm.addEventListener('submit', (e) => {
             e.preventDefault();
             const name = usernameInput.value.trim();
@@ -871,9 +1839,8 @@
                 currentRoomId = room;
                 localStorage.setItem('farhoud_chat_name', currentUserName);
                 localStorage.setItem('farhoud_chat_room', currentRoomId);
-                // تهيئة الصوت عند أول تفاعل من المستخدم
                 initAudio();
-                showChatScreen();
+                checkRoomSettingsAndEnter();
             }
         });
 
@@ -886,9 +1853,165 @@
             if (e.key === 'Enter') sendMessage();
         });
 
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && currentReply) {
+                hideReplyBar();
+            }
+        });
+
+        window.addEventListener('beforeunload', () => {
+            cleanupPresence();
+            cleanupRoomSettingsListener();
+            stopRomanticMusic();
+        });
+
+        // ============================================
+        // PWA - Service Worker Registration
+        // ============================================
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js')
+                    .then((registration) => {
+                        console.log('[PWA] Service Worker registered:', registration.scope);
+                        
+                        registration.addEventListener('updatefound', () => {
+                            const newWorker = registration.installing;
+                            newWorker.addEventListener('statechange', () => {
+                                if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+                                    if (confirm(translations[currentLang].updateAvailable)) {
+                                        newWorker.postMessage({ type: 'SKIP_WAITING' });
+                                        window.location.reload();
+                                    }
+                                }
+                            });
+                        });
+                    })
+                    .catch((error) => {
+                        console.error('[PWA] Service Worker registration failed:', error);
+                    });
+            });
+        }
+
+        // ============================================
+        // PWA - Install Prompt
+        // ============================================
+        let deferredPrompt = null;
+        const installBanner = document.createElement('div');
+        installBanner.id = 'install-banner';
+        installBanner.innerHTML = `
+            <div class="install-content">
+                <div class="install-icon">📲</div>
+                <div class="install-text">
+                    <div class="install-title">${translations[currentLang].installTitle}</div>
+                    <div class="install-desc">${translations[currentLang].installDesc}</div>
+                </div>
+                <button class="install-btn" id="install-btn">${translations[currentLang].installBtn}</button>
+                <button class="install-close" id="install-close">✕</button>
+            </div>
+        `;
+        document.body.appendChild(installBanner);
+
+        const installStyle = document.createElement('style');
+        installStyle.textContent = `
+            #install-banner {
+                position: fixed;
+                bottom: 80px;
+                left: 50%;
+                transform: translateX(-50%) translateY(100px);
+                background: var(--bg-header);
+                backdrop-filter: blur(12px);
+                border: var(--glass-border);
+                border-radius: 16px;
+                padding: 12px 16px;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+                z-index: 1000;
+                display: none;
+                max-width: 90%;
+                transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            }
+            #install-banner.show {
+                display: block;
+                transform: translateX(-50%) translateY(0);
+            }
+            .install-content {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+            }
+            .install-icon {
+                font-size: 2rem;
+            }
+            .install-text {
+                flex: 1;
+            }
+            .install-title {
+                font-weight: 800;
+                font-size: 0.95rem;
+                color: var(--text-primary);
+            }
+            .install-desc {
+                font-size: 0.75rem;
+                color: var(--text-secondary);
+                margin-top: 2px;
+            }
+            .install-btn {
+                background: var(--accent-gradient);
+                color: white;
+                border: none;
+                padding: 8px 16px;
+                border-radius: 10px;
+                font-weight: 700;
+                font-family: inherit;
+                cursor: pointer;
+                font-size: 0.85rem;
+            }
+            .install-close {
+                background: transparent;
+                border: none;
+                color: var(--text-secondary);
+                font-size: 1.2rem;
+                cursor: pointer;
+                padding: 4px 8px;
+            }
+        `;
+        document.head.appendChild(installStyle);
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            
+            setTimeout(() => {
+                if (!localStorage.getItem('farhoud_install_dismissed')) {
+                    installBanner.classList.add('show');
+                }
+            }, 3000);
+        });
+
+        document.getElementById('install-btn').addEventListener('click', async () => {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                const { outcome } = await deferredPrompt.userChoice;
+                console.log(`[PWA] Install outcome: ${outcome}`);
+                deferredPrompt = null;
+                installBanner.classList.remove('show');
+            }
+        });
+
+        document.getElementById('install-close').addEventListener('click', () => {
+            installBanner.classList.remove('show');
+            localStorage.setItem('farhoud_install_dismissed', 'true');
+        });
+
+        window.addEventListener('appinstalled', () => {
+            console.log('[PWA] App installed successfully!');
+            installBanner.classList.remove('show');
+            deferredPrompt = null;
+        });
+
         // بدء التشغيل
         setLanguage(currentLang);
         updateSoundIcon();
+        updateMusicIcon();
         checkSavedSession();
     </script>
 </body>
