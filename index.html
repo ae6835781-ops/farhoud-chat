@@ -143,6 +143,23 @@ html[dir=rtl] #send svg{transform:scaleX(-1)}
 body:not(.red){--doodle:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160' fill='none' stroke='white' stroke-opacity='.05' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='24' cy='28' r='8'/%3E%3Cpath d='M80 18l6 12 13 2-9 9 2 13-12-6-12 6 2-13-9-9 13-2z'/%3E%3Cpath d='M130 30c0-8 12-8 12 0 0 8-12 14-12 14s-12-6-12-14c0-8 12-8 12 0z'/%3E%3Crect x='20' y='90' width='22' height='16' rx='4'/%3E%3Cpath d='M70 100q10-14 20 0t20 0'/%3E%3Ccircle cx='130' cy='100' r='3'/%3E%3Cpath d='M40 140l8-8m0 8l-8-8'/%3E%3Cpath d='M100 140h20m-10-10v20'/%3E%3C/svg%3E")}
 body.light:not(.red){--doodle:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160' fill='none' stroke='black' stroke-opacity='.07' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='24' cy='28' r='8'/%3E%3Cpath d='M80 18l6 12 13 2-9 9 2 13-12-6-12 6 2-13-9-9 13-2z'/%3E%3Cpath d='M130 30c0-8 12-8 12 0 0 8-12 14-12 14s-12-6-12-14c0-8 12-8 12 0z'/%3E%3Crect x='20' y='90' width='22' height='16' rx='4'/%3E%3Cpath d='M70 100q10-14 20 0t20 0'/%3E%3Ccircle cx='130' cy='100' r='3'/%3E%3Cpath d='M40 140l8-8m0 8l-8-8'/%3E%3Cpath d='M100 140h20m-10-10v20'/%3E%3C/svg%3E")}
 body:not(.red) #msgs{background-image:var(--doodle)}
+/* ===== v3: layout fixes + security UI ===== */
+#s1,#s2{justify-content:flex-start;padding-top:64px;padding-bottom:24px}
+#s1>.glass,#s2>.glass{margin-top:auto}
+#s1>.cr,#s2>.cr{margin-bottom:auto}
+#saved{max-height:34vh;overflow-y:auto;scrollbar-width:none;overscroll-behavior:contain}
+#saved::-webkit-scrollbar{display:none}
+.svr{gap:12px;padding:10px 12px}
+.svm b{letter-spacing:1px}
+.svm small{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:2px}
+.svm small .snm{unicode-bidi:plaintext;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.svm small .stp{font-size:10px;padding:1px 8px;border-radius:10px;background:var(--card);border:1px solid var(--bd);white-space:nowrap}
+.svx{display:grid;place-items:center;border-radius:50%;background:var(--card);border:1px solid var(--bd);flex:none;font-size:12px}
+#ti{overflow-y:auto;scrollbar-width:none;-ms-overflow-style:none}
+#ti::-webkit-scrollbar{display:none;width:0;height:0}
+#ld{color:#ff5c7c;border-color:#ff5c7c}
+#wt .av,#rq .av{width:84px;height:84px;font-size:34px;margin:0 auto 12px}
+#wt h3,#rq h3{margin:0 0 6px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -155,7 +172,7 @@ body:not(.red) #msgs{background-image:var(--doodle)}
   <h1 class="brand">Farhoud Chat</h1>
   <p class="sub" data-i="sub"></p>
   <label for="nm" data-i="nm"></label><input type="text" id="nm" autocomplete="name" data-p="nmp">
-  <label for="rid" data-i="rm"></label><input type="text" id="rid" autocomplete="off" data-p="rmp">
+  <label for="rid" data-i="rm"></label><input type="text" id="rid" autocomplete="off" inputmode="numeric" pattern="[0-9]*" maxlength="6" data-p="rmp">
   <div class="err" id="e1"></div>
   <button class="btn" id="go" data-i="go"></button>
   <div id="saved"></div>
@@ -210,7 +227,9 @@ body:not(.red) #msgs{background-image:var(--doodle)}
 <div id="menu"></div>
 <audio id="ra" autoplay playsinline></audio>
 <div class="ov" id="zoom"><img id="zi" alt=""><a class="btn" id="zd" download="farhoud-chat.jpg" style="width:auto;padding:10px 26px;text-decoration:none" data-i="dlb"></a></div>
-<div class="ov" id="lo"><div class="glass" style="text-align:center;max-width:320px"><h3 style="margin:0 0 6px" data-i="lq"></h3><div style="display:flex;gap:10px"><button class="btn" id="ly" data-i="yes"></button><button class="btn ghost" id="ln" data-i="no"></button></div></div></div>
+<div class="ov" id="lo"><div class="glass" style="text-align:center;max-width:320px"><h3 style="margin:0 0 6px" id="lqt"></h3><div style="display:flex;gap:10px"><button class="btn" id="ly" data-i="yes"></button><button class="btn ghost" id="ln" data-i="no"></button></div><button class="btn ghost" id="ld" data-i="dr" style="display:none"></button></div></div>
+<div class="ov" id="wt" style="z-index:72"><div class="glass" style="text-align:center;max-width:320px"><div class="av">⏳</div><h3 data-i="wait"></h3><p class="sub" data-i="waitx" style="margin-bottom:6px"></p><button class="btn ghost" id="wcx" data-i="cancel"></button></div></div>
+<div class="ov" id="rq" style="z-index:65"><div class="glass" style="text-align:center;max-width:320px"><div class="av" id="rqa"></div><h3 id="rqt"></h3><p class="sub" id="rqx" style="margin-bottom:6px"></p><div style="display:flex;gap:10px"><button class="btn" id="rqy" data-i="acc"></button><button class="btn ghost" id="rqno" data-i="rej"></button></div></div></div>
 <div class="ov" id="inc"><div class="av" id="inca"></div><h2 id="incn" style="margin:0;color:#fff"></h2><div id="inck" style="color:#aebac1"></div><div class="cb"><button class="ic hang" id="dc"></button><button class="ic acc" id="ac"></button></div></div>
 <div class="ov" id="call">
  <video id="rv" autoplay playsinline></video>
@@ -263,11 +282,13 @@ async function ensureDB(){if(db)return true;if(initDB())return true;
 initDB();
 
 const T={
-ar:{sv:'الغرف المحفوظة',rd:'حمراء',nd:'عادية',ch2:'إعدادات الغرفة',sub:'دردشة فورية وخاصة',nm:'الاسم الكامل (ثلاثي)',nmp:'اكتب اسمك الثلاثي',rm:'رقم الغرفة',rmp:'اكتب رقم الغرفة',go:'متابعة',e3:'يرجى إدخال اسمك الثلاثي (3 كلمات على الأقل).',er:'أدخل رقم الغرفة.',ch:'اختر نوع الغرفة',nr:'الغرفة العادية',rr:'الغرفة الحمراء',cp:'عدد الأشخاص',cu:'مخصص',cup:'العدد الأقصى',rn:'الغرفة الحمراء لشخصين فقط',en:'دخول الغرفة',bk:'رجوع',lock:'الغرفة مقفلة / ممتلئة (2/2)',full:'الغرفة ممتلئة',on:'متصل',reply:'رد',edit:'تعديل الرسالة',del:'مسح من عند الجميع',edited:'معدّلة',mp2:'اكتب رسالة...',rpl:'الرد على',edi:'تعديل الرسالة',inc:'مكالمة واردة',vcl:'مكالمة صوتية',vdl:'مكالمة فيديو',calling:'جاري الاتصال...',cerr:'تعذر بدء المكالمة. تحقق من أذونات الميكروفون والكاميرا.',cdec:'تم رفض المكالمة',big:'الحجم كبير جدًا',nodb:'تعذر تحميل Firebase. تأكد من الإنترنت وافتح التطبيق من رابط https (مش من ملف على الجهاز).',rec:'جاري التسجيل',micerr:'الميكروفون غير متاح',dlb:'تحميل',loc:'اختر أغنية من جهازك (تشتغل عند الطرفين فورًا)',trk:'تغيير الموسيقى',conn:'تعذر الاتصال بالغرفة',room:'غرفة',typing:'يكتب الآن...',recing:'يسجل رسالة صوتية...',deleted:'مسح رسالة',lq:'هل تريد الخروج؟',yes:'نعم',no:'لا',today:'اليوم',yday:'أمس'},
-en:{sv:'Saved rooms',rd:'Red',nd:'Normal',ch2:'Room settings',sub:'Private, real-time chat',nm:'Full name (3 words)',nmp:'Enter your full name',rm:'Room ID',rmp:'Enter room ID',go:'Continue',e3:'Please enter your full triple name (at least 3 words).',er:'Enter a room ID.',ch:'Choose room type',nr:'Normal Room',rr:'Red Room',cp:'Capacity',cu:'Custom',cup:'Max users',rn:'Red Room is strictly for 2 people',en:'Enter room',bk:'Back',lock:'Room is locked / Full (2/2)',full:'Room is full',on:'online',reply:'Reply',edit:'Edit message',del:'Delete for everyone',edited:'edited',mp2:'Type a message...',rpl:'Replying to',edi:'Editing message',inc:'Incoming call',vcl:'Voice call',vdl:'Video call',calling:'Calling...',cerr:'Couldn\'t start the call. Check mic and camera permissions.',cdec:'Call declined',big:'File is too large',nodb:'Could not load Firebase. Check your internet and open the app from an https link (not a local file).',rec:'Recording',micerr:'Microphone unavailable',dlb:'Download',loc:'Pick a song (plays for both instantly)',trk:'Change track',conn:'Could not connect to the room',room:'Room',typing:'is typing...',recing:'is recording a voice note...',deleted:'deleted a message',lq:'Do you want to log out?',yes:'Yes',no:'No',today:'Today',yday:'Yesterday'}};
+ar:{sv:'الغرف المحفوظة',rd:'حمراء',nd:'عادية',ch2:'إعدادات الغرفة',sub:'دردشة فورية وخاصة',nm:'الاسم الكامل (ثلاثي)',nmp:'اكتب اسمك الثلاثي',rm:'رقم الغرفة',rmp:'اكتب رقم الغرفة',go:'متابعة',e3:'يرجى إدخال اسمك الثلاثي (3 كلمات على الأقل).',er:'أدخل رقم الغرفة.',ch:'اختر نوع الغرفة',nr:'الغرفة العادية',rr:'الغرفة الحمراء',cp:'عدد الأشخاص',cu:'مخصص',cup:'العدد الأقصى',rn:'الغرفة الحمراء لشخصين فقط',en:'دخول الغرفة',bk:'رجوع',lock:'الغرفة مقفلة / ممتلئة (2/2)',full:'الغرفة ممتلئة',on:'متصل',reply:'رد',edit:'تعديل الرسالة',del:'مسح من عند الجميع',edited:'معدّلة',mp2:'اكتب رسالة...',rpl:'الرد على',edi:'تعديل الرسالة',inc:'مكالمة واردة',vcl:'مكالمة صوتية',vdl:'مكالمة فيديو',calling:'جاري الاتصال...',cerr:'تعذر بدء المكالمة. تحقق من أذونات الميكروفون والكاميرا.',cdec:'تم رفض المكالمة',big:'الحجم كبير جدًا',nodb:'تعذر تحميل Firebase. تأكد من الإنترنت وافتح التطبيق من رابط https (مش من ملف على الجهاز).',rec:'جاري التسجيل',micerr:'الميكروفون غير متاح',dlb:'تحميل',loc:'اختر أغنية من جهازك (تشتغل عند الطرفين فورًا)',trk:'تغيير الموسيقى',conn:'تعذر الاتصال بالغرفة',room:'غرفة',typing:'يكتب الآن...',recing:'يسجل رسالة صوتية...',deleted:'مسح رسالة',lq:'هل تريد الخروج؟',yes:'نعم',no:'لا',today:'اليوم',yday:'أمس',
+ e6:'رقم الغرفة لازم يكون 6 أرقام بالظبط.',gone:'هذه الغرفة محذوفة ولا يمكن استخدام رقمها مرة أخرى.',wait:'في انتظار الموافقة',waitx:'تم إرسال طلب دخول لصاحب الغرفة. انتظر حتى يوافق.',cancel:'إلغاء',deny:'تم رفض طلبك لدخول الغرفة.',blk:'أنت محظور من هذه الغرفة.',rq:'يريد دخول الغرفة',acc:'قبول',rej:'رفض',dq:'حذف الغرفة نهائيًا من عند الجميع؟',dr:'حذف الغرفة نهائيًا',rdel:'تم حذف الغرفة'},
+en:{sv:'Saved rooms',rd:'Red',nd:'Normal',ch2:'Room settings',sub:'Private, real-time chat',nm:'Full name (3 words)',nmp:'Enter your full name',rm:'Room ID',rmp:'Enter room ID',go:'Continue',e3:'Please enter your full triple name (at least 3 words).',er:'Enter a room ID.',ch:'Choose room type',nr:'Normal Room',rr:'Red Room',cp:'Capacity',cu:'Custom',cup:'Max users',rn:'Red Room is strictly for 2 people',en:'Enter room',bk:'Back',lock:'Room is locked / Full (2/2)',full:'Room is full',on:'online',reply:'Reply',edit:'Edit message',del:'Delete for everyone',edited:'edited',mp2:'Type a message...',rpl:'Replying to',edi:'Editing message',inc:'Incoming call',vcl:'Voice call',vdl:'Video call',calling:'Calling...',cerr:'Couldn\'t start the call. Check mic and camera permissions.',cdec:'Call declined',big:'File is too large',nodb:'Could not load Firebase. Check your internet and open the app from an https link (not a local file).',rec:'Recording',micerr:'Microphone unavailable',dlb:'Download',loc:'Pick a song (plays for both instantly)',trk:'Change track',conn:'Could not connect to the room',room:'Room',typing:'is typing...',recing:'is recording a voice note...',deleted:'deleted a message',lq:'Do you want to log out?',yes:'Yes',no:'No',today:'Today',yday:'Yesterday',
+ e6:'Room ID must be exactly 6 digits.',gone:'This room was deleted and its ID can never be used again.',wait:'Waiting for approval',waitx:'A join request was sent to the room owner. Please wait for approval.',cancel:'Cancel',deny:'Your request to join was declined.',blk:'You are blocked from this room.',rq:'wants to join the room',acc:'Accept',rej:'Decline',dq:'Permanently delete the room for everyone?',dr:'Delete room permanently',rdel:'The room was deleted'}};
 let L=store.get('fc_lang')||'ar';
 const t=k=>(T[L]&&T[L][k])||T.en[k]||k;
-const S={uid:store.get('fc_uid')||('u'+Math.random().toString(36).slice(2,10)+Date.now().toString(36)),name:'',room:'',type:'normal',max:2,reply:null,edit:null,img:null,sound:true,pc:0};
+const S={uid:store.get('fc_uid')||('u'+Math.random().toString(36).slice(2,10)+Date.now().toString(36)),name:'',room:'',type:'normal',max:2,reply:null,edit:null,img:null,sound:true,pc:0,owner:false};
 store.set('fc_uid',S.uid);
 let toastT;
 function toast(m){document.querySelectorAll('.toast').forEach(x=>x.remove());const d=E('div','toast',m);document.body.appendChild(d);clearTimeout(toastT);toastT=setTimeout(()=>d.remove(),3200)}
@@ -348,12 +369,15 @@ setInterval(hearts,650);
 function notify(m){if(!document.hidden||!('Notification' in window)||Notification.permission!=='granted')return;try{navigator.serviceWorker.ready.then(r=>r.showNotification(m.name||'Farhoud Chat',{body:prev(m),icon:'icon-192.png',tag:'fc-msg',renotify:true}))}catch(e){}}
 
 /* ---------- saved rooms + session ---------- */
+const RID=/^\d{6}$/;
 function getRooms(){try{return JSON.parse(store.get('fc_rooms')||'[]')}catch(e){return[]}}
 function saveRoom(){const a=getRooms().filter(r=>r.room!==S.room);a.unshift({room:S.room,name:S.name,type:S.type,max:S.max,ts:Date.now()});store.set('fc_rooms',JSON.stringify(a.slice(0,15)));store.set('fc_sess',JSON.stringify({room:S.room,name:S.name,type:S.type,max:S.max}))}
-function quickJoin(r){S.name=r.name;S.room=r.room;applyMode(r.type,true);S.max=r.max||2;$('en').onclick()}
-function renderSaved(){const box=$('saved');if(!box)return;box.textContent='';const a=getRooms();if(!a.length)return;box.appendChild(E('div','svt',t('sv')));
+function removeSaved(room){store.set('fc_rooms',JSON.stringify(getRooms().filter(z=>z.room!==room)));try{const ss=JSON.parse(store.get('fc_sess')||'null');if(ss&&ss.room===room)store.set('fc_sess','')}catch(e){}renderSaved()}
+function quickJoin(r){if(!RID.test(String(r.room)))return;S.name=r.name;S.room=r.room;applyMode(r.type,true);S.max=r.max||2;$('en').onclick()}
+function renderSaved(){const box=$('saved');if(!box)return;box.textContent='';const a=getRooms().filter(r=>RID.test(String(r.room)));if(!a.length)return;box.appendChild(E('div','svt',t('sv')));
  a.forEach(r=>{const row=E('div','svr'),ic=E('span','sva',r.type==='red'?'❤':String(r.room).charAt(0).toUpperCase()),mid=E('div','svm'),x=E('button','svx','✕');
-  mid.append(E('b','',r.room),E('small','',r.name+' · '+(r.type==='red'?t('rd'):t('nd'))));
+  const sm=E('small');sm.append(E('span','snm',r.name),E('span','stp',r.type==='red'?t('rd'):t('nd')));
+  mid.append(E('b','',r.room),sm);
   row.onclick=()=>quickJoin(r);x.onclick=e=>{e.stopPropagation();store.set('fc_rooms',JSON.stringify(getRooms().filter(z=>z.room!==r.room)));renderSaved()};
   row.append(ic,mid,x);box.appendChild(row)})}
 
@@ -368,46 +392,88 @@ document.querySelectorAll('.cp').forEach(b=>b.onclick=()=>{if(!b.disabled)pickCa
 $('cu').oninput=()=>pickCap('0');
 $('cN').onclick=()=>applyMode('normal');$('cR').onclick=()=>applyMode('red');
 $('nm').value=store.get('fc_name')||'';$('rid').value=store.get('fc_room')||'';
-$('go').onclick=()=>{const n=$('nm').value.trim().replace(/\s+/g,' '),r=$('rid').value.trim().replace(/[^A-Za-z0-9_\-\u0600-\u06FF]/g,'_').slice(0,40);
+$('rid').oninput=()=>{$('rid').value=$('rid').value.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\D/g,'').slice(0,6)};
+$('go').onclick=()=>{const n=$('nm').value.trim().replace(/\s+/g,' '),r=$('rid').value.trim();
  if(n.split(' ').filter(Boolean).length<3){$('e1').textContent=t('e3');vib(80);return}
  if(!r){$('e1').textContent=t('er');return}
+ if(!RID.test(r)){$('e1').textContent=t('e6');vib(80);return}
  $('e1').textContent='';S.name=n;S.room=r;store.set('fc_name',n);store.set('fc_room',r);show('s2')};
 $('nm').onkeydown=$('rid').onkeydown=e=>{if(e.key==='Enter')$('go').click()};
 $('bk').onclick=()=>{applyMode('normal');show('s1')};
+const ownerOf=m=>(m&&(m.owner||Object.keys(m.allowedMembers||{})[0]))||'';
+let W=null;
+function roomGone(){$('e2').textContent=t('gone');toast(t('gone'));removeSaved(S.room);sfx('err');vib(120)}
+async function proceed(meta){
+ S.type=meta.type;S.max=meta.maxUsers||2;S.owner=ownerOf(meta)===S.uid;
+ if(meta.type==='normal'){
+  const ps=await db.ref('rooms/'+S.room+'/presence').once('value');const v=ps.val()||{};
+  const others=Object.keys(v).filter(k=>k!==S.uid).length;
+  if(others>=S.max){$('e2').textContent=t('full');toast(t('full'));sfx('err');vib(120);return false}}
+ applyMode(S.type,true);if(S.type==='normal')musicStop();
+ saveRoom();
+ enterChat();return true}
+async function requestAccess(meta){
+ const al=meta.allowedMembers||{};
+ const bl=await db.ref('rooms/'+S.room+'/blocked/'+S.uid).once('value');
+ if(bl.exists()){$('e2').textContent=t('blk');toast(t('blk'));sfx('err');vib(120);return}
+ if(Object.keys(al).length>=(meta.maxUsers||2)){$('e2').textContent=t('lock');toast(t('lock'));sfx('err');vib(120);return}
+ const room=S.room,rq=db.ref('rooms/'+room+'/requests/'+S.uid),mem=db.ref('rooms/'+room+'/meta/allowedMembers/'+S.uid),dd=db.ref('deletedRooms/'+room);
+ const stop=()=>{try{rq.off();mem.off();dd.off()}catch(e){}$('wt').classList.remove('on');W=null};
+ W={stop,rq};
+ $('wt').classList.add('on');
+ try{rq.onDisconnect().remove();await rq.set({name:S.name,ts:Date.now()})}catch(e){stop();toast(t('conn'));return}
+ rq.on('value',s=>{const v=s.val();if(v&&v.denied){stop();try{rq.remove()}catch(e){}$('e2').textContent=t('deny');toast(t('deny'));sfx('err');vib(120)}});
+ dd.on('value',s=>{if(s.exists()){stop();roomGone()}});
+ mem.on('value',async s=>{if(!s.exists())return;stop();try{rq.onDisconnect().cancel()}catch(e){}
+  try{const m=(await db.ref('rooms/'+room+'/meta').once('value')).val();if(m)await proceed(m)}catch(e){toast(t('conn'))}})}
+$('wcx').onclick=()=>{const w=W;if(!w)return;w.stop();try{w.rq.onDisconnect().cancel();w.rq.remove()}catch(e){}};
 $('en').onclick=async()=>{
  ac();
  if(!(await ensureDB())){const m=t('nodb')+(dbErr?' ('+dbErr+')':'');$('e2').textContent=m;toast(m);sfx('err');return}
  const btn=$('en');btn.disabled=true;$('e2').textContent='';
  try{
+  const dl=await db.ref('deletedRooms/'+S.room).once('value');
+  if(dl.exists()){roomGone();btn.disabled=false;return}
   const ref=db.ref('rooms/'+S.room+'/meta');
   const want={type:S.type,maxUsers:S.type==='red'?2:S.max};
   const res=await ref.transaction(m=>{
-   if(m===null)return{type:want.type,maxUsers:want.maxUsers,allowedMembers:{[S.uid]:S.name},createdAt:Date.now()};
+   if(m===null)return{type:want.type,maxUsers:want.maxUsers,owner:S.uid,allowedMembers:{[S.uid]:S.name},createdAt:Date.now()};
    const al=m.allowedMembers||{};
    if(al[S.uid])return m;
-   if(m.type==='red'){if(Object.keys(al).length>=2)return;al[S.uid]=S.name;m.allowedMembers=al;return m}
-   return m});
-  if(!res.committed){$('e2').textContent=t('lock');toast(t('lock'));sfx('err');vib(120);btn.disabled=false;return}
-  const meta=res.snapshot.val()||want;S.type=meta.type;S.max=meta.maxUsers||2;
-  if(meta.type==='normal'){
-   const ps=await db.ref('rooms/'+S.room+'/presence').once('value');const v=ps.val()||{};
-   const others=Object.keys(v).filter(k=>k!==S.uid).length;
-   if(others>=S.max){$('e2').textContent=t('full');toast(t('full'));sfx('err');vib(120);btn.disabled=false;return}}
-  applyMode(S.type,true);if(S.type==='normal')musicStop();
-  saveRoom();
-  enterChat();
+   return});
+  const meta=res.snapshot.val();
+  if(!res.committed){
+   if(!meta){$('e2').textContent=t('conn');toast(t('conn'))}
+   else await requestAccess(meta);
+   btn.disabled=false;return}
+  await proceed(meta||want);
  }catch(e){console.warn(e);$('e2').textContent=t('conn');toast(t('conn'))}
  btn.disabled=false};
 
 /* ---------- chat ---------- */
-const M2={},P={},SEEN={};let ready=false,online=0,roomRef=null,mrq=null,PR={},LD='';
+const M2={},P={},SEEN={};let ready=false,online=0,roomRef=null,mrq=null,PR={},LD='',RQ=[],RQK={};
 function updCount(){const c=$('oc');if(c)c.textContent=online+'/'+(S.max||2)+' '+t('on')}
 function otherName(){const k=Object.keys(PR).filter(x=>x!==S.uid)[0];return k?(PR[k]&&PR[k].name)||'':''}
 const dayLbl=ts=>{const d=new Date(ts||Date.now()),n=new Date(),df=Math.round((new Date(n.toDateString())-new Date(d.toDateString()))/864e5);return df===0?t('today'):df===1?t('yday'):d.toLocaleDateString(L==='ar'?'ar-EG':'en',{day:'numeric',month:'long',year:'numeric'})};
+/* owner: approve / reject join requests */
+function showRq(){const o=$('rq');if(!RQ.length){o.classList.remove('on');return}const r=RQ[0];$('rqa').textContent=String(r.name||'?').trim().charAt(0).toUpperCase();$('rqt').textContent=r.name||'';$('rqx').textContent=t('rq')+(RQ.length>1?'  (+'+(RQ.length-1)+')':'');o.classList.add('on')}
+function approve(r){
+ if(!db||!roomRef)return;
+ db.ref('rooms/'+S.room+'/meta').transaction(m=>{if(!m)return m;const al=m.allowedMembers||{};if(al[r.uid])return m;if(Object.keys(al).length>=(m.maxUsers||2))return;al[r.uid]=r.name;m.allowedMembers=al;return m}).then(x=>{
+  if(!roomRef)return;
+  if(x.committed)roomRef.child('requests/'+r.uid).remove();
+  else{toast(t('lock'));roomRef.child('requests/'+r.uid).set({name:r.name,denied:true})}
+ }).catch(()=>toast(t('conn')))}
+function reject(r){try{roomRef.child('blocked/'+r.uid).set(true);roomRef.child('requests/'+r.uid).set({name:r.name,denied:true})}catch(e){}}
+$('rqy').onclick=()=>{const r=RQ[0];if(r)approve(r)};
+$('rqno').onclick=()=>{const r=RQ[0];if(r)reject(r)};
 function enterChat(){
  roomRef=db.ref('rooms/'+S.room);ready=false;$('rbd').textContent=t('room')+' '+S.room;show('chat');
  try{if('Notification' in window&&Notification.permission==='default')Notification.requestPermission()}catch(e){}
  try{
+  db.ref('deletedRooms/'+S.room).on('value',s=>{if(s.exists()){const r=S.room;toast(t('rdel'));removeSaved(r);logout()}});
+  if(S.owner){roomRef.child('requests').on('value',s=>{const v=s.val()||{};const q=Object.keys(v).filter(k=>v[k]&&!v[k].denied).map(k=>({uid:k,name:v[k].name||''}));
+   const nw=q.some(x=>!RQK[x.uid]);RQK={};q.forEach(x=>RQK[x.uid]=1);RQ=q;if(nw){sfx('join');vib([120,60,120])}showRq()})}
   const pr=roomRef.child('presence/'+S.uid);
   db.ref('.info/connected').on('value',s=>{if(s.val()){pr.onDisconnect().remove();pr.set({name:S.name,ts:Date.now()})}});
   roomRef.child('presence').on('value',s=>{const o=online;PR=s.val()||{};online=Object.keys(PR).length;updCount();if(ready&&online>o&&o>0)sfx('join');if(ready&&online>o&&MV&&MV.src==='file'&&MV.by===S.uid&&MU.audio)shareStart()});
@@ -442,17 +508,25 @@ function logout(){
  stopTyping();
  try{endCall(true)}catch(e){}
  try{if(roomRef&&MV&&MV.src==='file'&&MV.by===S.uid)roomRef.child('music').update({on:false,src:'gen',by:null});fileStop()}catch(e){}
- try{if(roomRef){roomRef.child('presence/'+S.uid).remove();['presence','typing','music','calls','mstream/offer'].forEach(n=>roomRef.child(n).off());roomRef.child('calls/ice').off()}if(mrq)mrq.off();db.ref('.info/connected').off()}catch(e){}
- mrq=null;roomRef=null;MV=null;MU.audio=null;MU.node=null;ready=false;online=0;PR={};S.room='';S.name='';
+ try{if(roomRef){roomRef.child('presence/'+S.uid).remove();['presence','typing','music','calls','mstream/offer','requests'].forEach(n=>roomRef.child(n).off());roomRef.child('calls/ice').off()}if(mrq)mrq.off();db.ref('.info/connected').off();if(S.room)db.ref('deletedRooms/'+S.room).off()}catch(e){}
+ mrq=null;roomRef=null;MV=null;MU.audio=null;MU.node=null;ready=false;online=0;PR={};S.room='';S.name='';S.owner=false;RQ=[];RQK={};
+ $('rq').classList.remove('on');$('wt').classList.remove('on');$('lo').classList.remove('on');
  $('msgs').textContent='';LD='';for(const k in M2)delete M2[k];for(const k in P)delete P[k];for(const k in SEEN)delete SEEN[k];
  clearBar();applyMode('normal');store.set('fc_sess','');$('nm').value=store.get('fc_name')||'';$('rid').value='';$('rbd').textContent='';$('tp').textContent='';$('ttl').classList.remove('ty');
  renderSaved();show('s1')}
-let lpT=0;const ttl=$('ttl');
-ttl.addEventListener('pointerdown',()=>{clearTimeout(lpT);lpT=setTimeout(()=>{lpT=0;vib(30);$('lo').classList.add('on')},700)});
+/* delete room permanently for everyone (owner only) */
+async function deleteRoom(){
+ if(!S.owner||!S.room||!db)return;
+ const r=S.room;
+ try{await db.ref('deletedRooms/'+r).set(Date.now());await db.ref('rooms/'+r).remove()}catch(e){console.warn(e);toast(t('conn'))}}
+let lpT=0,loMode='out';const ttl=$('ttl');
+function openLo(){loMode='out';$('lqt').textContent=t('lq');$('ld').style.display=S.owner?'':'none';$('lo').classList.add('on')}
+ttl.addEventListener('pointerdown',()=>{clearTimeout(lpT);lpT=setTimeout(()=>{lpT=0;vib(30);openLo()},700)});
 ['pointerup','pointerleave','pointercancel'].forEach(ev=>ttl.addEventListener(ev,()=>clearTimeout(lpT)));
 ttl.addEventListener('contextmenu',e=>e.preventDefault());
-$('ly').onclick=()=>{$('lo').classList.remove('on');logout()};
+$('ly').onclick=()=>{$('lo').classList.remove('on');if(loMode==='del')deleteRoom();else logout()};
 $('ln').onclick=()=>$('lo').classList.remove('on');
+$('ld').onclick=()=>{loMode='del';$('lqt').textContent=t('dq');$('ld').style.display='none'};
 function scrollEnd(){try{const m=$('msgs');m.scrollTop=m.scrollHeight}catch(e){}}
 const tm=ts=>{try{return new Date(ts||Date.now()).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}catch(e){return''}};
 const prev=m=>m.type==='img'?'📷':m.type==='audio'?'🎤':(m.text||'').slice(0,80);
@@ -625,7 +699,7 @@ window.addEventListener('beforeunload',()=>{try{if(pc)cref().remove()}catch(e){}
 applyLang();applyMode('normal');updBtns();
 /* PWA + auto-resume last session */
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
-try{const ss=JSON.parse(store.get('fc_sess')||'null');if(ss&&ss.room&&ss.name)setTimeout(()=>quickJoin(ss),250)}catch(e){}
+try{const ss=JSON.parse(store.get('fc_sess')||'null');if(ss&&ss.room&&ss.name&&RID.test(String(ss.room)))setTimeout(()=>quickJoin(ss),250)}catch(e){}
 </script>
 </body>
 </html>
