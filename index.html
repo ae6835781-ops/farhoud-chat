@@ -57,7 +57,11 @@ body.light .sw::after{content:'☀️';transform:translateX(calc(24px * var(--d)
 .cp.sel{background:var(--ac);color:#fff;border-color:var(--ac)}.cp:disabled{opacity:.35;cursor:not-allowed}
 .note{font-size:12px;color:var(--ac);margin-top:8px;display:none}
 body.red .note{display:block}
-#chat{padding:0;justify-content:flex-start;gap:0;align-items:stretch}
+#chat{padding:0;justify-content:flex-start;gap:0;align-items:stretch;overflow:hidden}
+/* طبقات الشات: القلوب في الخلفية فقط */
+#chat>*{position:relative;z-index:1}
+#chat>#hbg{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;display:none}
+body.red #chat>#hbg{display:block}
 #hd{padding:8px 10px;background:var(--card);border-bottom:1px solid var(--bd);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);display:flex;flex-direction:column;gap:6px;flex:none}
 .r1,.r2{display:flex;align-items:center;gap:8px}
 .r2{overflow-x:auto;scrollbar-width:none}.r2 .ic{flex:none;width:34px;height:34px}
@@ -66,14 +70,20 @@ body.red .note{display:block}
 .ttl .tp{display:none;font-size:12px;font-weight:700;color:var(--ac);direction:inherit}
 .ttl.ty .tp{display:block}.ttl.ty .cred{display:none}
 .bdg{font-size:12px;padding:4px 10px;border-radius:20px;background:var(--bg2);border:1px solid var(--bd);white-space:nowrap}
+/* إخفاء اسم/رقم الغرفة من الأعلى في الغرفة الحمراء */
+#rbd{display:none}
+#net{display:none;position:absolute;top:0;left:0;right:0;z-index:5;text-align:center;font-size:12px;padding:3px 8px;background:#e5173f;color:#fff}
+#net.on{display:block}
 #mbar{display:none;align-items:center;gap:8px;font-size:12px;color:var(--mu)}
 body.red #mbar.show{display:flex}
-#mbar input{flex:1;accent-color:var(--ac)}
-#msgs{flex:1;overflow-y:auto;padding:12px 10px;display:flex;flex-direction:column;gap:6px;overscroll-behavior:contain}
+#mbar input[type=range]{flex:1;min-width:60px;accent-color:var(--ac)}
+#mbar .ic{flex:none;width:34px;height:34px}
+#mn{max-width:96px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;color:var(--ac);font-weight:700}
+#msgs{flex:1;overflow-y:auto;padding:12px 10px;display:flex;flex-direction:column;gap:6px;overscroll-behavior:contain;background:transparent}
 .msg{display:flex;max-width:84%;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;animation:pop .3s cubic-bezier(.2,1.2,.4,1);position:relative}
 @keyframes pop{from{opacity:0;transform:scale(.85) translateY(10px)}}
 .msg.me{align-self:flex-end}.msg.them{align-self:flex-start}
-.bub{position:relative;padding:8px 12px 6px;border-radius:16px;background:var(--them);color:var(--tx);box-shadow:0 2px 8px rgba(0,0,0,.15);min-width:70px;word-break:break-word;cursor:pointer;transition:background .2s}
+.bub{position:relative;padding:8px 12px 6px;border-radius:18px;background:var(--them);color:var(--tx);box-shadow:0 2px 8px rgba(0,0,0,.15);min-width:70px;word-break:break-word;cursor:pointer;transition:background .2s}
 .bub:active{filter:brightness(0.9)}
 .me .bub{background:var(--me);color:#fff;border-end-end-radius:4px}.them .bub{border-end-start-radius:4px}
 .nm{font-size:11px;font-weight:700;color:var(--ac);margin-bottom:2px}
@@ -93,7 +103,7 @@ body.red #mbar.show{display:flex}
 #menu.on{display:block}#menu button{display:flex;gap:10px;width:100%;padding:10px 12px;border-radius:10px;text-align:start;color:var(--tx)}#menu button:hover{background:var(--card)}#menu .dg{color:#ff5c7c}
 #sub{display:none;align-items:center;gap:10px;padding:6px 12px;background:var(--bg2);border-top:1px solid var(--bd);font-size:13px;flex:none}
 #sub.on{display:flex}#sub div{flex:1;min-width:0;border-inline-start:3px solid var(--ac);padding-inline-start:8px}#sub b{display:block;color:var(--ac);font-size:12px}#sub span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--mu)}#sub img{height:44px;border-radius:8px}
-#ib{display:flex;align-items:flex-end;gap:6px;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--bd);flex:none}
+#ib{display:flex;align-items:flex-end;gap:6px;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--bd);flex:none;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
 #ti{flex:1;resize:none;max-height:110px;padding:10px 14px;border-radius:20px;border:1px solid var(--bd);background:var(--bg2);color:var(--tx);caret-color:var(--ac);outline:0;line-height:1.4;min-height:42px}
 #send{background:var(--ac);color:#fff;transition:transform .2s}#send:active{transform:scale(.8)}
 .ov{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px;padding:16px}
@@ -104,7 +114,7 @@ body.red #mbar.show{display:flex}
 .hang svg{transform:rotate(135deg)}
 .av{width:110px;height:110px;border-radius:50%;background:var(--ac);color:#fff;display:grid;place-items:center;font-size:48px;font-weight:800;animation:ring 2s infinite}
 @keyframes ring{0%{box-shadow:0 0 0 0 rgba(255,255,255,.3)}70%,100%{box-shadow:0 0 0 34px transparent}}
-#call{background:#0b141a;padding:0;display:none}
+#call{background:#0b141a;padding:0;display:none;overflow:hidden}
 #call.on{display:block}
 #call video{position:absolute;object-fit:cover;background:#111}
 #call .big{inset:0;width:100%;height:100%;border-radius:0;z-index:1}
@@ -119,9 +129,16 @@ body.red #mbar.show{display:flex}
 .cbtn svg{width:24px;height:24px}
 .cbtn:active{transform:scale(.9)}.cbtn.act{background:#fff;color:#111}
 .cbtn.hang{background:#e5173f;color:#fff}
+/* قلوب المكالمة (تظهر عند الطرفين) */
+.fh{position:absolute;z-index:6;pointer-events:none;opacity:0;animation:fhup 1.9s ease-out forwards;will-change:transform,opacity}
+.fh svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 2px 8px rgba(0,0,0,.4)) drop-shadow(0 0 8px rgba(255,80,130,.6))}
+@keyframes fhup{0%{opacity:0;transform:translate(0,0) scale(.4)}12%{opacity:1}100%{opacity:0;transform:translate(var(--dx),-220px) scale(1.2) rotate(var(--r))}}
 .toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--bg2);color:var(--tx);border:1px solid var(--bd);padding:10px 16px;border-radius:14px;z-index:99;font-size:13px;max-width:90%;text-align:center;animation:pop .3s}
-.ht{position:fixed;bottom:-30px;pointer-events:none;z-index:1;color:var(--ac);opacity:.5;animation:up linear forwards}
-@keyframes up{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+/* قلوب خلفية الشات فقط */
+.ht{position:absolute;bottom:-50px;pointer-events:none;opacity:0;animation:up linear forwards;will-change:transform,opacity}
+.ht svg{display:block;width:100%;height:100%;overflow:visible;animation:sway 3.5s ease-in-out infinite alternate;filter:drop-shadow(0 0 5px rgba(255,60,120,.45))}
+@keyframes up{0%{opacity:0;transform:translateY(0)}10%{opacity:var(--o,.5)}85%{opacity:var(--o,.5)}100%{opacity:0;transform:translateY(-115vh)}}
+@keyframes sway{from{transform:translateX(-12px) rotate(-14deg) scale(.95)}to{transform:translateX(12px) rotate(14deg) scale(1.05)}}
 #recbar{background:var(--bg2);border:1px solid var(--bd);border-radius:22px;min-height:42px;padding:0 12px}
 #recbar span{color:var(--tx);font-weight:700}
 #recbar #rt{color:var(--tx);min-width:38px;font-variant-numeric:tabular-nums}
@@ -219,18 +236,19 @@ input[type=text]:focus,input[type=number]:focus{border-color:var(--ac);box-shado
 #s1 .glass>:nth-child(10){animation-delay:.4s}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
-/* ===== Reactions UI ===== */
-#react-picker{position:fixed;z-index:100;background:var(--bg2);border:1px solid var(--bd);border-radius:24px;padding:6px 10px;display:none;gap:12px;box-shadow:0 8px 30px rgba(0,0,0,0.4);backdrop-filter:blur(10px);animation:pop .2s cubic-bezier(.2,1.2,.4,1)}
+/* ===== Reactions UI (واتساب) ===== */
+#react-picker{position:fixed;z-index:100;background:var(--bg2);border:1px solid var(--bd);border-radius:26px;padding:6px 8px;display:none;gap:4px;box-shadow:0 8px 30px rgba(0,0,0,0.4);animation:pop .2s cubic-bezier(.2,1.2,.4,1)}
 #react-picker.on{display:flex}
-#react-picker span{font-size:26px;cursor:pointer;transition:transform .2s cubic-bezier(.2,1.4,.4,1);line-height:1}
-#react-picker span:hover,#react-picker span:active{transform:scale(1.4) translateY(-4px)}
-.reacts{display:flex;gap:4px;margin-top:4px;flex-wrap:wrap;justify-content:flex-end}
-.msg.them .reacts{justify-content:flex-start}
-.react-badge{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:2px 6px;font-size:12px;display:flex;align-items:center;gap:4px;animation:pop .2s}
-.react-badge.me{background:var(--ac);color:#fff;border-color:var(--ac)}
-.react-badge .rname{font-size:10px;opacity:.8;max-width:60px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#react-picker span{font-size:26px;cursor:pointer;line-height:1;padding:4px;border-radius:50%;transition:transform .2s cubic-bezier(.2,1.4,.4,1)}
+#react-picker span:hover,#react-picker span:active{transform:scale(1.35) translateY(-4px)}
+#react-picker span.sel{background:var(--card)}
+.msg{touch-action:pan-y}
+.msg.hasr{margin-bottom:14px}
+.reacts{position:absolute;bottom:-13px;inset-inline-end:10px;display:flex;align-items:center;gap:2px;background:var(--bg2);border:1px solid var(--bd);border-radius:12px;padding:1px 6px;font-size:13px;line-height:1.35;box-shadow:0 1px 3px rgba(0,0,0,.25);cursor:pointer;z-index:2;animation:pop .2s}
+.reacts .rc2{font-size:11px;color:var(--mu);margin-inline-start:2px;font-weight:700}
+.swi{position:absolute;top:50%;margin-top:-13px;width:26px;height:26px;border-radius:50%;background:var(--card);border:1px solid var(--bd);display:grid;place-items:center;font-size:14px;opacity:0;pointer-events:none}
 
-/* ===== Red Room Extras (Hearts & Roulette) ===== */
+/* ===== Red Room Extras (Roulette) ===== */
 #tgl_rl{display:none}
 body.red #tgl_rl{display:grid}
 #rl{display:none;align-items:center;gap:8px;margin-top:4px;transition:all .3s ease}
@@ -250,6 +268,12 @@ body.red #rl{display:flex}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="hgA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--ac)"/><stop offset="1" style="stop-color:var(--ac2)"/></linearGradient>
+<linearGradient id="hgB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5c8a"/><stop offset="1" stop-color="#e0145a"/></linearGradient>
+<linearGradient id="hgC" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffc2d4"/><stop offset="1" stop-color="#ff7aa8"/></linearGradient>
+<linearGradient id="hgD" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9a8b"/><stop offset="1" stop-color="#ff2a6d"/></linearGradient>
+</defs></svg>
 <div id="app">
 
 <section class="scr on" id="s1">
@@ -291,6 +315,8 @@ body.red #rl{display:flex}
 </section>
 
 <section class="scr" id="chat">
+ <div id="hbg" aria-hidden="true"></div>
+ <div id="net" data-i="offl"></div>
  <header id="hd">
   <div class="r1"><div class="ttl" id="ttl"><b id="rn" class="gt">Farhoud Chat</b><small class="cred gt">Made by Ahmed Emad Farhoud</small><small class="tp" id="tp"></small></div><span class="bdg" id="rbd"></span><span class="bdg" id="oc"></span></div>
   <div class="r2">
@@ -304,7 +330,7 @@ body.red #rl{display:flex}
    <button class="ic" id="rlb" aria-label="roulette">🎲</button>
    <div id="rlw"><div id="rlt" class="idle"></div></div>
   </div>
-  <div id="mbar"><button class="ic" id="mp">⏸</button><input type="range" id="mv" min="0" max="1" step=".05" value=".5"><button class="ic" id="mt" data-t="trk">🎼1</button><button class="ic" id="mu" data-t="loc">📁</button><input type="file" id="mf" accept="audio/*" hidden></div>
+  <div id="mbar"><button class="ic" id="mp" aria-label="play pause">⏸</button><span id="mn"></span><input type="range" id="mv" min="0" max="1" step=".05" value=".5"><button class="ic" id="mt" data-t="trk" style="display:none">🎼</button><button class="ic" id="mu" data-t="loc">📁</button><input type="file" id="mf" accept="audio/*" hidden></div>
  </header>
  <div id="msgs"></div>
  <div id="sub"><img id="subi" alt="" hidden><div><b id="subt"></b><span id="subx"></span></div><button class="ic" id="subc">✕</button></div>
@@ -312,7 +338,7 @@ body.red #rl{display:flex}
   <div id="recbar"><button class="ic" id="rcx" aria-label="cancel"></button><i class="rdot"></i><span id="rt">0:00</span><div id="wave"></div></div>
   <button class="ic" id="at" aria-label="image"></button><input type="file" id="af" accept="image/*" hidden>
   <button class="ic" id="mic" aria-label="voice note"></button>
-  <textarea id="ti" rows="1" data-p="mp2"></textarea>
+  <textarea id="ti" rows="1" maxlength="2000" data-p="mp2"></textarea>
   <button class="ic" id="send" aria-label="send"></button>
  </div>
 </section>
@@ -374,14 +400,16 @@ async function ensureDB(){if(db)return true;if(initDB())return true;
 initDB();
 
 const T={
-ar:{sv:'الغرف المحفوظة',rd:'حمراء',nd:'عادية',ch2:'إعدادات الغرفة',sub:'دردشة فورية وخاصة',nm:'الاسم الكامل (ثلاثي)',nmp:'اكتب اسمك الثلاثي',rm:'رقم الغرفة',rmp:'اكتب ID الخاص بالغرفة (لا يقل عن 6 أرقام)',go:'متابعة',e3:'يرجى إدخال اسمك الثلاثي (3 كلمات على الأقل).',er:'أدخل رقم الغرفة.',ch:'اختر نوع الغرفة',nr:'الغرفة العادية',rr:'الغرفة الحمراء',cp:'عدد الأشخاص',cu:'مخصص',cup:'العدد الأقصى',rn:'الغرفة الحمراء لشخصين فقط',en:'دخول الغرفة',bk:'رجوع',lock:'الغرفة مقفلة / ممتلئة (2/2)',full:'الغرفة ممتلئة',on:'متصل',reply:'رد',edit:'تعديل الرسالة',del:'مسح من عند الجميع',edited:'معدّلة',mp2:'اكتب رسالة...',rpl:'الرد على',edi:'تعديل الرسالة',inc:'مكالمة واردة',vcl:'مكالمة صوتية',vdl:'مكالمة فيديو',calling:'جاري الاتصال...',cerr:'تعذر بدء المكالمة. تحقق من أذونات الميكروفون والكاميرا.',cdec:'تم رفض المكالمة',big:'حجم الملف كبير جداً (الحد الأقصى 3 ميجابايت)',nodb:'تعذر تحميل Firebase. تأكد من الإنترنت وافتح التطبيق من رابط https.',rec:'جاري التسجيل',micerr:'الميكروفون غير متاح',dlb:'تحميل',loc:'اختر أغنية (تُشغَّل عند الطرفين فوراً عبر أي شبكة)',trk:'تغيير الموسيقى',conn:'تعذر الاتصال بالغرفة',room:'غرفة',typing:'يكتب الآن...',recing:'يسجل رسالة صوتية...',deleted:'مسح رسالة',lq:'هل تريد الخروج؟',yes:'نعم',no:'لا',today:'اليوم',yday:'أمس',
+ar:{sv:'الغرف المحفوظة',rd:'حمراء',nd:'عادية',ch2:'إعدادات الغرفة',sub:'دردشة فورية وخاصة',nm:'الاسم الكامل (ثلاثي)',nmp:'اكتب اسمك الثلاثي',rm:'رقم الغرفة',rmp:'اكتب ID الخاص بالغرفة (لا يقل عن 6 أرقام)',go:'متابعة',e3:'يرجى إدخال اسمك الثلاثي (3 كلمات على الأقل).',er:'أدخل رقم الغرفة.',ch:'اختر نوع الغرفة',nr:'الغرفة العادية',rr:'الغرفة الحمراء',cp:'عدد الأشخاص',cu:'مخصص',cup:'العدد الأقصى',rn:'الغرفة الحمراء لشخصين فقط',en:'دخول الغرفة',bk:'رجوع',lock:'الغرفة مقفلة / ممتلئة (2/2)',full:'الغرفة ممتلئة',on:'متصل',reply:'رد',edit:'تعديل الرسالة',del:'مسح من عند الجميع',edited:'معدّلة',mp2:'اكتب رسالة...',rpl:'الرد على',edi:'تعديل الرسالة',inc:'مكالمة واردة',vcl:'مكالمة صوتية',vdl:'مكالمة فيديو',calling:'جاري الاتصال...',cerr:'تعذر بدء المكالمة. تحقق من أذونات الميكروفون والكاميرا.',cdec:'تم رفض المكالمة',big:'حجم الملف كبير جداً (الحد الأقصى 3 ميجابايت)',nodb:'تعذر تحميل Firebase. تأكد من الإنترنت وافتح التطبيق من رابط https.',rec:'جاري التسجيل',micerr:'الميكروفون غير متاح',dlb:'تحميل',loc:'اختر أغنية (تُشغَّل عند الطرفين فوراً عبر أي شبكة)',trk:'العودة للموسيقى الهادئة',conn:'تعذر الاتصال بالغرفة',room:'غرفة',typing:'يكتب الآن...',recing:'يسجل رسالة صوتية...',deleted:'مسح رسالة',lq:'هل تريد الخروج؟',yes:'نعم',no:'لا',today:'اليوم',yday:'أمس',
  e6:'يجب أن يتكون ID الغرفة من 6 أرقام على الأقل.',gone:'تم حذف هذه الغرفة.',wait:'في انتظار الموافقة',waitx:'تم إرسال طلب دخول لصاحب الغرفة. انتظر حتى يوافق.',cancel:'إلغاء',deny:'تم رفض طلبك لدخول الغرفة.',blk:'أنت محظور من هذه الغرفة.',rq:'يريد دخول الغرفة',acc:'قبول',rej:'رفض',dq:'حذف الغرفة نهائيًا من عند الجميع؟',dr:'حذف الغرفة نهائيًا',rdel:'تم حذف الغرفة',
  sure:'نعم، أنا متأكد',dsq:'هل أنت متأكد من حذف الغرفة؟',notown:'تمت إزالتها من قائمتك فقط.',left:'المحاولات المتبقية:',blk3:'تم رفض طلبك 3 مرات وتم حظرك من هذه الغرفة.',
- intt:'تثبيت التطبيق',inx:'ثبّت التطبيق على شاشتك الرئيسية.',inxi:'لتثبيت التطبيق: اضغط زر المشاركة ثم "إضافة إلى الشاشة الرئيسية".',inst:'تثبيت',later:'ليس الآن',ok:'حسنًا'},
-en:{sv:'Saved rooms',rd:'Red',nd:'Normal',ch2:'Room settings',sub:'Private, real-time chat',nm:'Full name (3 words)',nmp:'Enter your full name',rm:'Room ID',rmp:'Enter the room ID (at least 6 digits)',go:'Continue',e3:'Please enter your full name (at least 3 words).',er:'Enter a room ID.',ch:'Choose room type',nr:'Normal Room',rr:'Red Room',cp:'Capacity',cu:'Custom',cup:'Max users',rn:'Red Room is strictly for 2 people',en:'Enter room',bk:'Back',lock:'Room is locked / full (2/2)',full:'Room is full',on:'online',reply:'Reply',edit:'Edit message',del:'Delete for everyone',edited:'edited',mp2:'Type a message...',rpl:'Replying to',edi:'Editing message',inc:'Incoming call',vcl:'Voice call',vdl:'Video call',calling:'Calling...',cerr:'Couldn\'t start the call. Check mic and camera permissions.',cdec:'Call declined',big:'File is too large (max 3MB)',nodb:'Could not load Firebase. Check your internet.',rec:'Recording',micerr:'Microphone unavailable',dlb:'Download',loc:'Pick a song (plays for both instantly)',trk:'Change track',conn:'Could not connect to the room',room:'Room',typing:'is typing...',recing:'is recording a voice note...',deleted:'deleted a message',lq:'Do you want to log out?',yes:'Yes',no:'No',today:'Today',yday:'Yesterday',
+ intt:'تثبيت التطبيق',inx:'ثبّت التطبيق على شاشتك الرئيسية.',inxi:'لتثبيت التطبيق: اضغط زر المشاركة ثم "إضافة إلى الشاشة الرئيسية".',inst:'تثبيت',later:'ليس الآن',ok:'حسنًا',
+ amb:'موسيقى هادئة',upl:'جاري إرسال الأغنية...',uplok:'تم إرسال الأغنية للطرف الآخر',offl:'لا يوجد اتصال، جاري إعادة المحاولة...',noaud:'تعذر تشغيل الصوت',longrec:'التسجيل طويل جداً',noans:'لم يتم الرد على المكالمة',dls:'جاري تحميل الأغنية...',bigs:'حجم الأغنية كبير جداً (الحد الأقصى 20 ميجابايت)'},
+en:{sv:'Saved rooms',rd:'Red',nd:'Normal',ch2:'Room settings',sub:'Private, real-time chat',nm:'Full name (3 words)',nmp:'Enter your full name',rm:'Room ID',rmp:'Enter the room ID (at least 6 digits)',go:'Continue',e3:'Please enter your full name (at least 3 words).',er:'Enter a room ID.',ch:'Choose room type',nr:'Normal Room',rr:'Red Room',cp:'Capacity',cu:'Custom',cup:'Max users',rn:'Red Room is strictly for 2 people',en:'Enter room',bk:'Back',lock:'Room is locked / full (2/2)',full:'Room is full',on:'online',reply:'Reply',edit:'Edit message',del:'Delete for everyone',edited:'edited',mp2:'Type a message...',rpl:'Replying to',edi:'Editing message',inc:'Incoming call',vcl:'Voice call',vdl:'Video call',calling:'Calling...',cerr:'Couldn\'t start the call. Check mic and camera permissions.',cdec:'Call declined',big:'File is too large (max 3MB)',nodb:'Could not load Firebase. Check your internet.',rec:'Recording',micerr:'Microphone unavailable',dlb:'Download',loc:'Pick a song (plays for both instantly)',trk:'Back to the calm music',conn:'Could not connect to the room',room:'Room',typing:'is typing...',recing:'is recording a voice note...',deleted:'deleted a message',lq:'Do you want to log out?',yes:'Yes',no:'No',today:'Today',yday:'Yesterday',
  e6:'Room ID must be at least 6 characters.',gone:'This room was deleted.',wait:'Waiting for approval',waitx:'A join request was sent to the room owner.',cancel:'Cancel',deny:'Your request to join was declined.',blk:'You are blocked from this room.',rq:'wants to join the room',acc:'Accept',rej:'Decline',dq:'Permanently delete the room for everyone?',dr:'Delete room permanently',rdel:'The room was deleted',
  sure:'I\'m sure',dsq:'Are you sure you want to delete this room?',notown:'Removed from your list only.',left:'Attempts left:',blk3:'Your request was declined 3 times. You are now blocked.',
- intt:'Install the app',inx:'Install the app on your home screen.',inxi:'To install: tap Share then "Add to Home Screen".',inst:'Install',later:'Not now',ok:'OK'}};
+ intt:'Install the app',inx:'Install the app on your home screen.',inxi:'To install: tap Share then "Add to Home Screen".',inst:'Install',later:'Not now',ok:'OK',
+ amb:'Ambient music',upl:'Sending the song...',uplok:'Song sent to the other person',offl:'Offline, reconnecting...',noaud:'Couldn\'t play audio',longrec:'Recording is too long',noans:'No answer',dls:'Loading the song...',bigs:'Song is too large (max 20MB)'}};
 let L=store.get('fc_lang')||'ar';
 const t=k=>(T[L]&&T[L][k])||T.en[k]||k;
 const S={uid:store.get('fc_uid')||('u'+Math.random().toString(36).slice(2,10)+Date.now().toString(36)),name:'',room:'',type:'normal',max:2,reply:null,edit:null,img:null,sound:true,pc:0,owner:false};
@@ -394,7 +422,7 @@ function applyLang(){
  document.querySelectorAll('[data-p]').forEach(e=>e.placeholder=t(e.dataset.p));
  document.querySelectorAll('[data-t]').forEach(e=>e.title=t(e.dataset.t));
  document.querySelectorAll('[data-lang]').forEach(e=>e.textContent=L==='ar'?'EN':'ع');
- $('zd').textContent=t('dlb');$('rbd').textContent=S.room?t('room')+' '+S.room:'';updCount();renderSaved();
+ $('zd').textContent=t('dlb');$('rbd').textContent=S.room?t('room')+' '+S.room:'';updCount();renderSaved();try{updMu()}catch(e){}
 }
 function setTheme(light){document.body.classList.toggle('light',light);store.set('fc_theme',light?'light':'dark');try{document.querySelector('meta[name=theme-color]').content=light?'#eef1f9':'#0e1322'}catch(e){}}
 document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{L=L==='ar'?'en':'ar';store.set('fc_lang',L);applyLang()});
@@ -407,7 +435,12 @@ window.addEventListener('resize',fit);fit();
 
 let AC=null;
 function ac(){try{if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();return AC}catch(e){return null}}
-document.addEventListener('pointerdown',()=>{ac();try{const a=$('ra');if(a.srcObject&&a.paused)a.play()}catch(e){}});
+document.addEventListener('pointerdown',()=>{ac();
+ try{const a=$('ra');if(a.srcObject&&a.paused)a.play()}catch(e){}
+ try{
+  if(MU.want&&!MU.v&&!MU.ambOn&&!MU.userOff)ambPlay();
+  if(MU.audio&&MU.v&&MU.v.playing&&MU.audio.paused)MU.audio.play().catch(()=>{});
+ }catch(e){}});
 function tone(f,t0,d,type,vol,dest,att){const c=ac();if(!c)return;try{const o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=f;att=att||.02;g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(vol,t0+att);g.gain.exponentialRampToValueAtTime(.0001,t0+d);o.connect(g);g.connect(dest||c.destination);o.start(t0);o.stop(t0+d+.05)}catch(e){}}
 function chime(send){if(!S.sound)return;const c=ac();if(!c)return;const n=c.currentTime;if(send){tone(660,n,.18,'sine',.12);tone(880,n+.09,.25,'sine',.1)}else{tone(880,n,.2,'sine',.14);tone(1175,n+.12,.35,'sine',.12)}}
 function sfx(n){if(!S.sound)return;const c=ac();if(!c)return;const t0=c.currentTime;
@@ -418,63 +451,110 @@ function ringStart(){ringStop();const r=()=>{vib([400,200,400]);const c=ac();if(
 function ringStop(){clearInterval(ringI);ringI=null}
 function rbStart(){rbStop();const r=()=>{const c=ac();if(!c||!S.sound)return;const n=c.currentTime;tone(440,n,1.2,'sine',.08);tone(480,n,1.2,'sine',.08)};r();rbI=setInterval(r,3500)}
 function rbStop(){clearInterval(rbI);rbI=null}
-const MU={on:false,i:0,timer:null,g:null,vol:.5,audio:null,local:false,track:0,currentMusicId:null};
+$('snd').onclick=()=>{S.sound=!S.sound;$('snd').textContent=S.sound?'🔔':'🔕';$('snd').classList.toggle('off',!S.sound)};
 const inRed=()=>S.type==='red'&&roomRef;
 
-/* ---------- Music via Firebase (Cross-Network Reliable) ---------- */
-$('mu').onclick=()=>$('mf').click();
-$('mf').onchange=e=>{
- const f=e.target.files&&e.target.files[0];e.target.value='';
- if(!f||!inRed())return;
- if(f.size>3*1024*1024){toast(t('big'));return;}
- const reader=new FileReader();
- reader.onload=()=>{
-  try{
-   roomRef.child('sharedMusic').set({
-    data:reader.result, name:f.name, by:S.uid, ts:Date.now(), playing:true
-   });
-   toast('تم رفع الموسيقى بنجاح');
-  }catch(x){toast('خطأ في رفع الملف')}
- };
- reader.readAsDataURL(f);
-};
-
+/* ---------- Music: موسيقى رومانسية هادئة واحدة + أغاني مشتركة (حتى 20 ميجا) ---------- */
+const MU={vol:.5,audio:null,id:null,v:null,pend:null,ld:null,ambOn:false,ambT:null,amb:null,want:false,userOff:false,off:0,up:0};
+const MAXMB=20,CHK=700000;
+const CHORDS=[
+ {p:[130.81,196,246.94,329.63],a:[523.25,659.25,783.99,987.77,783.99,659.25,523.25,392]},
+ {p:[110,164.81,196,261.63],a:[440,523.25,659.25,783.99,659.25,523.25,440,329.63]},
+ {p:[87.31,174.61,220,329.63],a:[349.23,440,523.25,659.25,523.25,440,349.23,261.63]},
+ {p:[98,146.83,246.94,293.66],a:[392,493.88,587.33,783.99,587.33,493.88,392,293.66]}];
+function updMu(){
+ const pl=(MU.audio&&MU.v)?!MU.audio.paused:MU.ambOn;
+ const p=$('mp'),n=$('mn'),m=$('mt');if(!p||!n)return;
+ p.textContent=pl?'⏸':'▶';
+ n.textContent=MU.v?(MU.v.name||''):(MU.want?t('amb'):'');
+ if(m)m.style.display=MU.v?'':'none'}
+function ambPlay(){
+ const c=ac();if(!c||MU.ambOn)return;
+ MU.ambOn=true;
+ const g=c.createGain(),lp=c.createBiquadFilter(),dry=c.createGain(),wet=c.createGain(),cv=c.createConvolver();
+ g.gain.value=MU.vol*.7;lp.type='lowpass';lp.frequency.value=2200;dry.gain.value=.65;wet.gain.value=.55;
+ const n=Math.floor(c.sampleRate*3.5),b=c.createBuffer(2,n,c.sampleRate);
+ for(let k=0;k<2;k++){const d=b.getChannelData(k);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,2.6)}
+ cv.buffer=b;
+ g.connect(lp);lp.connect(dry);dry.connect(c.destination);lp.connect(cv);cv.connect(wet);wet.connect(c.destination);
+ const A=MU.amb={g,nodes:[g,lp,dry,wet,cv],i:0};
+ const bar=()=>{
+  if(!MU.ambOn||MU.amb!==A)return;
+  const t0=c.currentTime,ch=CHORDS[A.i++%4];
+  ch.p.forEach((f,i)=>tone(f,t0,9,'sine',i?.05:.09,A.g,2.2));
+  ch.a.forEach((f,i)=>{if(Math.random()<.18)return;const tt=t0+i+Math.random()*.08;tone(f,tt,3.4,'sine',.06,A.g,.015);tone(f*2,tt,1.6,'sine',.012,A.g,.015)})};
+ bar();MU.ambT=setInterval(bar,8000);updMu()}
+function ambStop(){
+ clearInterval(MU.ambT);MU.ambT=null;const A=MU.amb;MU.amb=null;MU.ambOn=false;
+ if(A){try{const c=ac();A.g.gain.setTargetAtTime(0,c.currentTime,.3);setTimeout(()=>{A.nodes.forEach(x=>{try{x.disconnect()}catch(e){}})},1500)}catch(e){}}
+ updMu()}
+function stopShared(){MU.pend=null;MU.ld=null;if(MU.audio){try{MU.audio.pause()}catch(e){}}MU.audio=null;MU.id=null;MU.v=null}
+function applyShared(){
+ const a=MU.audio,v=MU.v;if(!a||!v)return;a.volume=MU.vol;
+ if(v.playing){
+  let p=(v.pos||0)+(v.at?Math.max(0,(Date.now()+MU.off-v.at)/1000):0);
+  const go=()=>{if(a.duration&&isFinite(a.duration))p=p%a.duration;if(Math.abs(a.currentTime-p)>1.5){try{a.currentTime=p}catch(e){}}a.play().catch(()=>{})};
+  a.readyState>=1?go():a.addEventListener('loadedmetadata',go,{once:true});
+ }else{a.pause();if(v.pos!=null&&a.readyState>=1){try{a.currentTime=v.pos}catch(e){}}}
+ updMu()}
+async function fetchShared(rr,v){
+ const n=v.n||0;if(!n)return null;
+ const jobs=[];for(let i=0;i<n;i++)jobs.push(rr.child('musicData/'+v.id+'/c/'+i).once('value').then(s=>s.val()||''));
+ const b64=(await Promise.all(jobs)).join('');if(!b64)return null;
+ const blob=await (await fetch('data:'+(v.mime||'audio/mpeg')+';base64,'+b64)).blob();
+ return URL.createObjectURL(blob)}
+function mkAudio(url){const a=new Audio(url);a.loop=true;a.volume=MU.vol;a.onplay=a.onpause=updMu;return a}
 function listenMusic(){
- if(!roomRef)return;
- roomRef.child('sharedMusic').on('value',s=>{
+ const rr=roomRef;if(!rr)return;
+ db.ref('.info/serverTimeOffset').once('value').then(s=>{MU.off=s.val()||0}).catch(()=>{});
+ rr.child('sharedMusic').on('value',async s=>{
   const v=s.val();
-  if(!v){if(MU.audio){MU.audio.pause();MU.audio=null;}return;}
-  if(v.by===S.uid)return; 
-  
-  if(!MU.audio||MU.currentMusicId!==v.ts){
-   if(MU.audio)MU.audio.pause();
-   MU.audio=new Audio(v.data);
-   MU.currentMusicId=v.ts;
-   MU.audio.loop=true;
-   MU.audio.volume=MU.vol;
-  }
-  if(v.playing&&MU.audio.paused){
-   MU.audio.play().catch(()=>{});
-  }else if(!v.playing&&!MU.audio.paused){
-   MU.audio.pause();
-  }
- });
-}
-
+  if(!v){stopShared();if(MU.want&&!MU.userOff)ambPlay();updMu();return}
+  MU.pend=v;ambStop();
+  if(MU.id!==v.id){
+   if(MU.ld===v.id)return;
+   MU.ld=v.id;toast(t('dls'));
+   let url=null;try{url=await fetchShared(rr,v)}catch(e){console.warn(e)}
+   if(MU.ld===v.id)MU.ld=null;
+   if(!MU.pend||MU.pend.id!==v.id)return;
+   if(!url){toast(t('conn'));return}
+   if(MU.audio){try{MU.audio.pause()}catch(e){}}
+   MU.audio=mkAudio(url);MU.id=v.id}
+  MU.v=MU.pend;applyShared()})}
+$('mu').onclick=()=>$('mf').click();
+$('mf').onchange=async e=>{
+ const f=e.target.files&&e.target.files[0];e.target.value='';
+ if(!f||!inRed()||MU.up)return;
+ if(f.size>MAXMB*1024*1024){toast(t('bigs'));return}
+ MU.up=1;
+ const rr=roomRef,id=String(Date.now()),name=f.name.replace(/\.[^.]+$/,'').slice(0,40);
+ try{
+  /* تشغيل فوري عندك من الملف مباشرة */
+  ambStop();if(MU.audio){try{MU.audio.pause()}catch(x){}}
+  const a=mkAudio(URL.createObjectURL(f));MU.audio=a;MU.id=id;MU.v={id,name,playing:true,pos:0};a.play().catch(()=>{});updMu();
+  const du=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(f)});
+  const mime=du.slice(5,du.indexOf(';')),b64=du.slice(du.indexOf(',')+1),n=Math.ceil(b64.length/CHK);
+  await rr.child('musicData').remove();
+  for(let i=0;i<n;i+=3){
+   const jobs=[];for(let j=i;j<Math.min(n,i+3);j++)jobs.push(rr.child('musicData/'+id+'/c/'+j).set(b64.slice(j*CHK,(j+1)*CHK)));
+   await Promise.all(jobs);toast(t('upl')+' '+Math.round(Math.min(n,i+3)/n*100)+'%')}
+  await rr.child('sharedMusic').set({id,name,by:S.uid,n,mime,playing:!a.paused,pos:a.currentTime,at:firebase.database.ServerValue.TIMESTAMP});
+  toast(t('uplok'))
+ }catch(x){console.warn(x);toast(t('conn'))}
+ MU.up=0};
 $('mp').onclick=()=>{
- if(!inRed()||!MU.audio)return;
- const isPlaying=!MU.audio.paused;
- roomRef.child('sharedMusic/playing').set(!isPlaying);
-};
-$('mt').onclick=()=>{
- if(!inRed())return;
- const n=(MU.track+1)%3;
- roomRef.child('sharedMusic').update({track:n, ts:Date.now()});
-};
+ if(!inRed())return;ac();
+ if(MU.v&&MU.audio){
+  const p=!MU.audio.paused;
+  roomRef.child('sharedMusic').update({playing:!p,pos:MU.audio.currentTime,at:firebase.database.ServerValue.TIMESTAMP});
+ }else{
+  if(MU.ambOn){MU.userOff=true;ambStop()}else{MU.userOff=false;ambPlay()}
+ }};
+$('mt').onclick=()=>{if(!inRed()||!MU.v)return;roomRef.child('sharedMusic').remove();roomRef.child('musicData').remove()};
 $('mv').oninput=e=>{
  MU.vol=+e.target.value;
  if(MU.audio)MU.audio.volume=MU.vol;
-};
+ if(MU.amb){try{MU.amb.g.gain.value=MU.vol*.7}catch(x){}}};
 $('mus').onclick=()=>$('mbar').classList.toggle('show');
 
 /* ---------- Saved rooms ---------- */
@@ -490,7 +570,7 @@ function renderSaved(){const box=$('saved');if(!box)return;box.textContent='';co
   row.onclick=()=>quickJoin(r);x.onclick=e=>{e.stopPropagation();askDel(r.room)};
   row.append(ic,mid,x);box.appendChild(row)})}
 let loMode='out',loRoom='';
-function askDel(room){loMode='x';loRoom=room;$('lqt').textContent=t('dsq')+' ('+room+')';$('ld').style.display='none';$('ly').textContent=t('sure');$('ln').textContent=t('cancel');$('lo').classList.add('on')}
+function askDel(room){loMode='x';loRoom=room;$('lqt').textContent=t('dsq');$('ld').style.display='none';$('ly').textContent=t('sure');$('ln').textContent=t('cancel');$('lo').classList.add('on')}
 async function delSaved(room){
  if(!(await ensureDB())){toast(t('nodb'));return}
  try{
@@ -565,7 +645,7 @@ $('en').onclick=async()=>{
  btn.disabled=false};
 
 /* ---------- chat ---------- */
-const M2={},P={},SEEN={};let ready=false,online=0,roomRef=null,mrq=null,PR={},LD='',RQ=[],RQK={};
+const M2={},P={},SEEN={},PL={};let ready=false,online=0,roomRef=null,mrq=null,fxQ=null,PR={},LD='',RQ=[],RQK={};
 function updCount(){const c=$('oc');if(c)c.textContent=online+'/'+(S.max||2)+' '+t('on')}
 function otherName(){const k=Object.keys(PR).filter(x=>x!==S.uid)[0];return k?(PR[k]&&PR[k].name)||'':''}
 const dayLbl=ts=>{const d=new Date(ts||Date.now()),n=new Date(),df=Math.round((new Date(n.toDateString())-new Date(d.toDateString()))/864e5);return df===0?t('today'):df===1?t('yday'):d.toLocaleDateString(L==='ar'?'ar-EG':'en',{day:'numeric',month:'long',year:'numeric'})};
@@ -598,7 +678,7 @@ function enterChat(){
   if(S.owner){roomRef.child('requests').on('value',s=>{const v=s.val()||{};const q=Object.keys(v).filter(k=>v[k]&&!v[k].denied).map(k=>({uid:k,name:v[k].name||''}));
    const nw=q.some(x=>!RQK[x.uid]);RQK={};q.forEach(x=>RQK[x.uid]=1);RQ=q;if(nw){sfx('join');vib([120,60,120])}showRq()})}
   const pr=roomRef.child('presence/'+S.uid);
-  db.ref('.info/connected').on('value',s=>{if(s.val()){pr.onDisconnect().remove();pr.set({name:S.name,ts:Date.now()})}});
+  db.ref('.info/connected').on('value',s=>{$('net').classList.toggle('on',!s.val());if(s.val()){pr.onDisconnect().remove();pr.set({name:S.name,ts:Date.now()})}});
   roomRef.child('presence').on('value',s=>{const o=online;PR=s.val()||{};online=Object.keys(PR).length;updCount();if(ready&&online>o&&o>0)sfx('join')});
   roomRef.child('typing').on('value',s=>{const v=s.val()||{};const o=Object.keys(v).filter(k=>k!==S.uid).map(k=>v[k])[0];
    $('tp').textContent=o?first(o.name)+' '+t(o.s==='r'?'recing':'typing'):'';$('ttl').classList.toggle('ty',!!o)});
@@ -609,10 +689,18 @@ function enterChat(){
   mrq.on('child_changed',s=>{const m=s.val();if(m)draw(s.key,m)});
   mrq.on('child_removed',s=>{const old=M2[s.key];const e=$('m_'+s.key);if(e)e.remove();delete M2[s.key];if(ready&&old&&old.uid!==S.uid){sfx('del');toast(first(old.name)+' '+t('deleted'))}});
   roomRef.child('messages').once('value').then(()=>{ready=true;scrollEnd();markSeen()});
-  
+
   if(S.type==='red'){
-   listenMusic();
-   roomRef.child('theme').on('value',s=>{const v=s.val();if(v&&typeof v.light==='boolean'&&v.light!==document.body.classList.contains('light'))setTheme(v.light)})}
+   /* الموسيقى تبدأ تلقائياً أول ما تدخل الغرفة الحمراء */
+   MU.want=true;MU.userOff=false;
+   listenMusic();updMu();
+   roomRef.child('theme').on('value',s=>{const v=s.val();if(v&&typeof v.light==='boolean'&&v.light!==document.body.classList.contains('light'))setTheme(v.light)});
+   /* قلوب المكالمة: تظهر عند الطرف الآخر */
+   const fx=roomRef.child('callFx'),k0=fx.push().key;
+   fxQ=fx.orderByKey().startAt(k0);
+   fxQ.on('child_added',s=>{const v=s.val();if(!v)return;try{s.ref.remove()}catch(e){}
+    if(v.by===S.uid)return;
+    if($('call').classList.contains('on'))burst(+v.x||.5,+v.y||.5)})}
   listenCalls();
  }catch(e){console.warn(e);toast(t('conn'))}
 }
@@ -625,12 +713,14 @@ document.addEventListener('visibilitychange',markSeen);window.addEventListener('
 function logout(){
  stopTyping();
  try{endCall(true)}catch(e){}
- try{if(roomRef){roomRef.child('presence/'+S.uid).remove();['presence','typing','calls','mstream/offer','requests','meta','theme','sharedMusic'].forEach(n=>roomRef.child(n).off());roomRef.child('calls/ice').off()}if(mrq)mrq.off();db.ref('.info/connected').off()}catch(e){}
- mrq=null;roomRef=null;MU.audio=null;MU.currentMusicId=null;ready=false;online=0;PR={};S.room='';S.name='';S.owner=false;RQ=[];RQK={};
- $('rq').classList.remove('on');$('wt').classList.remove('on');$('lo').classList.remove('on');
- $('msgs').textContent='';LD='';for(const k in M2)delete M2[k];for(const k in P)delete P[k];for(const k in SEEN)delete SEEN[k];
+ MU.want=false;MU.userOff=false;
+ try{ambStop();stopShared()}catch(e){}
+ try{if(roomRef){roomRef.child('presence/'+S.uid).remove();['presence','typing','calls','callIce','mstream/offer','requests','meta','theme','sharedMusic'].forEach(n=>roomRef.child(n).off());if(fxQ)fxQ.off()}if(mrq)mrq.off();db.ref('.info/connected').off()}catch(e){}
+ fxQ=null;mrq=null;roomRef=null;ready=false;online=0;PR={};S.room='';S.name='';S.owner=false;RQ=[];RQK={};
+ $('rq').classList.remove('on');$('wt').classList.remove('on');$('lo').classList.remove('on');$('net').classList.remove('on');
+ $('msgs').textContent='';$('hbg').textContent='';LD='';for(const k in M2)delete M2[k];for(const k in P)delete P[k];for(const k in SEEN)delete SEEN[k];for(const k in PL)delete PL[k];
  clearBar();applyMode('normal');store.set('fc_sess','');$('nm').value=store.get('fc_name')||'';$('rid').value='';$('rbd').textContent='';$('tp').textContent='';$('ttl').classList.remove('ty');
- renderSaved();show('s1')}
+ updMu();renderSaved();show('s1')}
 
 async function deleteRoom(){
  if(!S.owner||!S.room||!db)return;
@@ -650,84 +740,69 @@ const prev=m=>m.type==='img'?'📷':m.type==='audio'?'🎤':(m.text||'').slice(0
 const seenByOther=m=>!!(m.seen&&Object.keys(m.seen).some(u=>u!==S.uid));
 
 /* ===== REACTIONS LOGIC ===== */
-const REACTIONS = ['❤️', '👍', '😂', '😮', '😢', '🙏'];
-let pressTimer = null;
+const REACTIONS=['❤️','👍','😂','😮','😢','🙏'];
+let pressTimer=null,rpT=0;
 
-function showReactionPicker(msgId, rect) {
-    const picker = $('react-picker');
-    picker.innerHTML = '';
-    REACTIONS.forEach(emoji => {
-        const span = document.createElement('span');
-        span.textContent = emoji;
-        span.onclick = (e) => {
-            e.stopPropagation();
-            roomRef.child('messages/' + msgId + '/reactions/' + S.uid).get().then(snap => {
-                if (snap.val() === emoji) {
-                    roomRef.child('messages/' + msgId + '/reactions/' + S.uid).remove();
-                } else {
-                    roomRef.child('messages/' + msgId + '/reactions/' + S.uid).set(emoji);
-                }
-            });
-            picker.classList.remove('on');
-        };
-        picker.appendChild(span);
-    });
-    let left = rect.left;
-    if (left + 200 > window.innerWidth) left = window.innerWidth - 220;
-    if (left < 10) left = 10;
-    
-    picker.style.left = left + 'px';
-    picker.style.top = (rect.top - 55) + 'px';
-    picker.classList.add('on');
-}
+function showReactionPicker(msgId,rect){
+ const picker=$('react-picker');
+ picker.textContent='';
+ REACTIONS.forEach(emoji=>{
+  const span=E('span','',emoji);if(((M2[msgId]&&M2[msgId].reactions)||{})[S.uid]===emoji)span.classList.add('sel');
+  span.onclick=e=>{
+   e.stopPropagation();
+   const rf=roomRef.child('messages/'+msgId+'/reactions/'+S.uid);
+   rf.get().then(snap=>{snap.val()===emoji?rf.remove():rf.set(emoji)}).catch(()=>toast(t('conn')));
+   picker.classList.remove('on')};
+  picker.appendChild(span)});
+ let left=rect.left;
+ if(left+260>window.innerWidth)left=window.innerWidth-270;
+ if(left<10)left=10;
+ picker.style.left=left+'px';
+ picker.style.top=Math.max(8,rect.top-55)+'px';
+ rpT=Date.now();
+ picker.classList.add('on')}
 
-document.addEventListener('click', (e) => {
-    if (!$('react-picker').contains(e.target)) $('react-picker').classList.remove('on');
-});
+document.addEventListener('click',e=>{
+ if(Date.now()-rpT<400)return;
+ if(!$('react-picker').contains(e.target))$('react-picker').classList.remove('on')});
 
 function player(src,dur){
  const w=E('div','ply'),p=E('button','pp','▶'),bar=E('div','pb'),fl=E('i'),tt=E('span','pt',fmt(dur||0));
  const a=new Audio();
  a.src=src;
  a.preload='metadata';
- a.onerror=()=>{console.error('Audio load failed');toast('تعذر تشغيل الصوت');};
+ a.onerror=()=>{console.error('Audio load failed');toast(t('noaud'))};
  bar.appendChild(fl);
  p.onclick=()=>{try{a.paused?a.play():a.pause()}catch(e){}};
  a.onplay=()=>p.textContent='⏸';
  a.onpause=()=>p.textContent='▶';
  a.ontimeupdate=()=>{if(a.duration&&isFinite(a.duration))fl.style.width=(a.currentTime/a.duration*100)+'%'};
  a.onended=()=>{p.textContent='▶';fl.style.width='0'};
- w.append(p,bar,tt);return w;
-}
+ w.append(p,bar,tt);return w}
 
 function draw(k,m){
  M2[k]=m;let el=$('m_'+k);
  if(!el){el=E('div','msg');el.id='m_'+k;$('msgs').appendChild(el);bind(el,k)}
- const mine=m.uid===S.uid;el.className='msg '+(mine?'me':'them');el.textContent='';
+ const mine=m.uid===S.uid;el.className='msg '+(mine?'me':'them')+((m.reactions&&Object.keys(m.reactions).length)?' hasr':'');el.textContent='';
  const b=E('div','bub');el.appendChild(b);
 
  if(!mine)b.appendChild(E('div','nm',m.name||''));
  if(m.reply){const q=E('div','qt');q.appendChild(E('b','',m.reply.name));q.appendChild(E('span','',m.reply.text));q.onclick=e=>{e.stopPropagation();jump(m.reply.id)};b.appendChild(q)}
  if(m.type==='img'){const i=new Image();i.src=m.data;i.className='im';i.onclick=()=>zoom(m.data);b.appendChild(i);if(m.text)b.appendChild(E('div','tx',m.text))}
- else if(m.type==='audio')b.appendChild(player(m.data,m.dur));
+ else if(m.type==='audio')b.appendChild(PL[k]||(PL[k]=player(m.data,m.dur)));
  else b.appendChild(E('div','tx',m.text||''));
- 
+
+ /* التفاعل زي واتساب: كبسولة صغيرة على حافة الفقاعة */
  if(m.reactions){
-     const rDiv=E('div','reacts');
-     const counts={};
-     for(const uid in m.reactions){
-         const emo=m.reactions[uid];
-         if(!counts[emo])counts[emo]={count:0, isMe:false};
-         counts[emo].count++;
-         if(uid===S.uid) counts[emo].isMe=true;
-     }
-     for(const emo in counts){
-         const badge=E('div','react-badge'+(counts[emo].isMe?' me':''));
-         badge.innerHTML=`<span>${emo}</span><span class="rname">${counts[emo].count}</span>`;
-         rDiv.appendChild(badge);
-     }
-     b.appendChild(rDiv);
- }
+  const counts={};let tot=0;
+  for(const uid in m.reactions){const emo=m.reactions[uid];if(REACTIONS.indexOf(emo)<0)continue;counts[emo]=(counts[emo]||0)+1;tot++}
+  const ks=Object.keys(counts).sort((a,b)=>counts[b]-counts[a]);
+  if(ks.length){
+   const rDiv=E('div','reacts');
+   ks.forEach(emo=>rDiv.appendChild(E('span','',emo)));
+   if(tot>1)rDiv.appendChild(E('span','rc2',String(tot)));
+   rDiv.onclick=e=>{e.stopPropagation();showReactionPicker(k,b.getBoundingClientRect())};
+   b.appendChild(rDiv)}}
 
  const f=E('div','ft');f.appendChild(E('span','',(m.edited?'('+t('edited')+') ':'')+tm(m.ts)));
  if(mine){const sn=!P[k]&&seenByOther(m);const tk=E('span','tk'+(sn?' sn':''),P[k]?'🕓':(sn?'✓✓':'✓'));f.appendChild(tk)}
@@ -738,48 +813,32 @@ function draw(k,m){
 function jump(id){const e=$('m_'+id);if(!e)return;e.scrollIntoView({behavior:'smooth',block:'center'});e.classList.add('flash');setTimeout(()=>e.classList.remove('flash'),1300)}
 
 function bind(el,k){
- let sx=0, sy=0, dx=0, sw=false;
- 
- const startPress = (e) => {
-     if(e.target.closest('.mb') || e.target.closest('.im') || e.target.closest('.pp') || e.target.closest('.qt')) return;
-     const p = e.touches ? e.touches[0] : e;
-     sx = p.clientX; sy = p.clientY; dx = 0; sw = false;
-     pressTimer = setTimeout(() => {
-         vib(30);
-         const rect = el.querySelector('.bub').getBoundingClientRect();
-         showReactionPicker(k, rect);
-     }, 500);
- };
-
- const endPress = () => {
-     clearTimeout(pressTimer);
- };
-
- const movePress = (e) => {
-     const p = e.touches ? e.touches[0] : e;
-     const mx = p.clientX - sx, my = p.clientY - sy;
-     if(Math.abs(mx)>10 || Math.abs(my)>10) {
-         clearTimeout(pressTimer);
-         if(Math.abs(mx)>12 && Math.abs(my)<24){
-             sw=true; dx=Math.max(-80,Math.min(80,mx));
-             const b=el.firstChild;
-             if(b){b.style.transition='none';b.style.transform='translateX('+dx+'px)'}
-         }
-     }
- };
-
- el.addEventListener('pointerdown', startPress);
- el.addEventListener('pointerup', endPress);
- el.addEventListener('pointerleave', endPress);
- el.addEventListener('pointermove', movePress);
- el.addEventListener('touchend', () => {
-     clearTimeout(pressTimer);
-     const b=el.firstChild;
-     if(b){b.style.transition='transform .25s';b.style.transform=''}
-     if(sw && Math.abs(dx)>=60){vib(20);setReply(k)}
-     sw=false;
- });
- el.addEventListener('dblclick', () => setReply(k));
+ let sx=0,sy=0,dx=0,sw=false,act=false,ic=null;
+ const reset=()=>{const b=el.querySelector('.bub');if(b){b.style.transition='transform .22s cubic-bezier(.2,.9,.3,1.2)';b.style.transform=''}if(ic){ic.remove();ic=null}};
+ el.addEventListener('pointerdown',e=>{
+  if(e.button>0)return;
+  if(e.target.closest('.mb,.im,.pp,.qt,.reacts'))return;
+  act=true;sx=e.clientX;sy=e.clientY;dx=0;sw=false;
+  clearTimeout(pressTimer);
+  pressTimer=setTimeout(()=>{if(sw)return;const bb=el.querySelector('.bub');if(bb){act=false;vib(30);showReactionPicker(k,bb.getBoundingClientRect())}},500)});
+ el.addEventListener('pointermove',e=>{
+  if(!act)return;
+  const mx=e.clientX-sx,my=e.clientY-sy;
+  if(!sw){
+   if(Math.abs(my)>10&&Math.abs(my)>Math.abs(mx)){clearTimeout(pressTimer);act=false;return}
+   if(Math.abs(mx)>10){clearTimeout(pressTimer);sw=true;try{el.setPointerCapture(e.pointerId)}catch(x){}ic=E('span','swi','↩');el.appendChild(ic)}
+   else return}
+  dx=Math.max(-90,Math.min(90,mx));
+  const b=el.querySelector('.bub');if(b){b.style.transition='none';b.style.transform='translateX('+dx+'px)'}
+  if(ic){const q=Math.min(1,Math.abs(dx)/60);ic.style.opacity=q;ic.style.transform='scale('+(.5+q*.5)+')';if(dx>0){ic.style.left='8px';ic.style.right='auto'}else{ic.style.right='8px';ic.style.left='auto'}}});
+ const end=()=>{
+  clearTimeout(pressTimer);
+  if(sw){const go=Math.abs(dx)>=55;reset();if(go){vib(20);setReply(k)}}
+  sw=false;act=false;dx=0};
+ el.addEventListener('pointerup',end);
+ el.addEventListener('pointercancel',end);
+ el.addEventListener('pointerleave',()=>clearTimeout(pressTimer));
+ el.addEventListener('dblclick',()=>setReply(k));
 }
 
 let menuT=0;
@@ -837,16 +896,17 @@ function waveStart(){const w=$('wave');w.textContent='';WV=[];for(let i=0;i<48;i
 $('mic').onclick=async()=>{
  if(mr&&mr.state==='recording'){mr.stop();return}
  try{rstream=await navigator.mediaDevices.getUserMedia({audio:true});
-  const options = { mimeType: 'audio/webm;codecs=opus' };
-  mr = new MediaRecorder(rstream, options);
+  /* اختيار صيغة مدعومة (يعمل على iPhone وAndroid) */
+  const mm=['audio/webm;codecs=opus','audio/mp4','audio/webm','audio/ogg'].find(x=>window.MediaRecorder&&MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(x));
+  mr=mm?new MediaRecorder(rstream,{mimeType:mm}):new MediaRecorder(rstream);
   chunks=[];rcancel=false;
   mr.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
   mr.onstop=()=>{clearInterval(rti);clearInterval(rwi);try{rsrc.disconnect()}catch(e){}recUI(false);stopTyping();rcancel?sfx('del'):sfx('re');try{rstream.getTracks().forEach(x=>x.stop())}catch(e){}if(rcancel)return;const dur=Math.round((Date.now()-rt0)/1000);
    const rd=new FileReader();rd.onload=()=>{
-    if(rd.result.length>600000){toast('التسجيل طويل جداً');return;}
+    if(rd.result.length>600000){toast(t('longrec'));return}
     push({type:'audio',data:rd.result,dur});S.reply=null;setBar(false)
    };
-   const blob = new Blob(chunks, { type: 'audio/webm;codecs=opus' });
+   const blob=new Blob(chunks,{type:(mr&&mr.mimeType)||mm||'audio/webm'});
    rd.readAsDataURL(blob);
   };
   mr.start();sfx('rs');rt0=Date.now();recUI(true);waveStart();$('rt').textContent='0:00';clearTimeout(tpT);tpOn=1;setTyping('r');
@@ -854,19 +914,22 @@ $('mic').onclick=async()=>{
  }catch(e){toast(t('micerr'))}};
 $('rcx').onclick=()=>{rcancel=true;try{if(mr&&mr.state==='recording')mr.stop()}catch(e){}};
 
-/* ---------- WebRTC calls (Updated with ExpressTurn) ---------- */
-let pc=null,lstream=null,pend=[],ctI=null,ctS=0,curCall=null;
+/* ---------- WebRTC calls (يعمل بين شبكات مختلفة: STUN + TURN) ---------- */
+let pc=null,lstream=null,pend=[],ctI=null,ctS=0,curCall=null,callTO=0;
 const cs={swap:false,x:0,y:84,face:'user',spk:true};
 const cref=()=>roomRef.child('calls');
+/* مسار منفصل للـ ICE حتى لا يُمسح عند بدء المكالمة */
+const iceRef=()=>roomRef.child('callIce');
 
-const RTC = {
-    iceServers: [
-        { urls: 'stun:stun.l.google.com:19302' },
-        { urls: 'stun:stun.relay.metered.ca:80' },
-        { urls: 'turn:free.expressturn.com:3478', username: '000000002112708630', credential: 'mioypVFr79OO1sbLuEy+Bi9yCR0=' },
-        { urls: 'turn:free.expressturn.com:3478?transport=tcp', username: '000000002112708630', credential: 'mioypVFr79OO1sbLuEy+Bi9yCR0=' }
-    ],
-    iceCandidatePoolSize: 10
+const RTC={
+ iceServers:[
+  {urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302','stun:stun2.l.google.com:19302']},
+  {urls:'stun:stun.relay.metered.ca:80'},
+  {urls:'turn:free.expressturn.com:3478',username:'000000002112708630',credential:'mioypVFr79OO1sbLuEy+Bi9yCR0='},
+  {urls:'turn:free.expressturn.com:3478?transport=tcp',username:'000000002112708630',credential:'mioypVFr79OO1sbLuEy+Bi9yCR0='},
+  {urls:['turn:openrelay.metered.ca:80','turn:openrelay.metered.ca:443','turn:openrelay.metered.ca:443?transport=tcp','turns:openrelay.metered.ca:443?transport=tcp'],username:'openrelayproject',credential:'openrelayproject'}
+ ],
+ iceCandidatePoolSize:10
 };
 
 function layout(){const rv=$('rv'),lv=$('lv'),big=cs.swap?lv:rv,pip=cs.swap?rv:lv;
@@ -881,7 +944,7 @@ let dr=null;
  v.addEventListener('pointerup',()=>{if(dr&&!dr.m&&v.classList.contains('pip')){cs.swap=!cs.swap;layout()}dr=null});
  v.addEventListener('pointercancel',()=>{dr=null})});
 function mkPC(){pc=new RTCPeerConnection(RTC);
- pc.onicecandidate=e=>{if(e.candidate){try{cref().child('ice').push({from:S.uid,c:e.candidate.toJSON()})}catch(x){}}};
+ pc.onicecandidate=e=>{if(e.candidate){try{iceRef().push({from:S.uid,c:e.candidate.toJSON()})}catch(x){}}};
  pc.ontrack=e=>{try{$('rv').srcObject=e.streams[0]}catch(x){}};
  pc.onconnectionstatechange=()=>{if(pc&&(pc.connectionState==='failed'||pc.connectionState==='closed'))endCall(true)};
  lstream.getTracks().forEach(tr=>pc.addTrack(tr,lstream));$('lv').srcObject=lstream}
@@ -896,10 +959,13 @@ function setCallName(n){if(!n)return;$('cn').textContent=n;$('cav').textContent=
 function startTimer(){clearInterval(ctI);ctS=Date.now();ctI=setInterval(()=>{$('ct').textContent=fmt((Date.now()-ctS)/1000)},500)}
 async function startCall(video){
  if(!db||pc||!roomRef)return;
- try{lstream=await navigator.mediaDevices.getUserMedia({audio:true,video:!!video});pend=[];mkPC();
+ try{lstream=await navigator.mediaDevices.getUserMedia({audio:true,video:!!video});pend=[];
+  await iceRef().remove();
+  mkPC();
   const o=await pc.createOffer();await pc.setLocalDescription(o);
   await cref().set({callerId:S.uid,name:S.name,video:!!video,offer:{type:o.type,sdp:o.sdp},ts:Date.now()});
   showCall(video,otherName()||t(video?'vdl':'vcl'));rbStart();
+  clearTimeout(callTO);callTO=setTimeout(()=>{if(pc&&!pc.remoteDescription){toast(t('noans'));endCall(true)}},60000);
  }catch(e){console.warn(e);toast(t('cerr'));endCall(true)}}
 $('vc').onclick=()=>startCall(false);$('vd').onclick=()=>startCall(true);
 function listenCalls(){
@@ -910,7 +976,7 @@ function listenCalls(){
    if(v.callerId!==S.uid&&!pc&&!v.answer&&!v.declined&&!$('inc').classList.contains('on')&&!S.pc){$('incn').textContent=v.name||'';$('inca').textContent=String(v.name||'?').trim().charAt(0).toUpperCase();$('inck').textContent=t('inc')+' · '+t(v.video?'vdl':'vcl');$('inc').classList.add('on');ringStart()}
    if(v.callerId===S.uid&&v.answer&&pc&&!pc.remoteDescription){try{await pc.setRemoteDescription({type:v.answer.type,sdp:v.answer.sdp});rbStop();sfx('conn');setCallName(v.answer.name);flushIce();startTimer()}catch(e){console.warn(e)}}
    if(v.declined&&v.callerId===S.uid){toast(t('cdec'));endCall(true)}});
-  cref().child('ice').on('child_added',s=>{const v=s.val();if(!v||v.from===S.uid)return;pend.push(v.c);flushIce()});
+  iceRef().on('child_added',s=>{const v=s.val();if(!v||v.from===S.uid)return;pend.push(v.c);flushIce()});
  }catch(e){console.warn(e)}}
 $('ac').onclick=async()=>{const v=curCall;if(!v)return;ringStop();$('inc').classList.remove('on');S.pc=1;
  try{lstream=await navigator.mediaDevices.getUserMedia({audio:true,video:!!v.video});mkPC();
@@ -919,12 +985,13 @@ $('ac').onclick=async()=>{const v=curCall;if(!v)return;ringStop();$('inc').class
  }catch(e){console.warn(e);toast(t('cerr'));endCall(true)}};
 $('dc').onclick=()=>{ringStop();$('inc').classList.remove('on');pend=[];try{cref().update({declined:true})}catch(e){}};
 function endCall(remote){
- const was=!!pc;ringStop();rbStop();clearInterval(ctI);S.pc=0;
+ const was=!!pc;clearTimeout(callTO);ringStop();rbStop();clearInterval(ctI);S.pc=0;
  try{if(pc){pc.onconnectionstatechange=null;pc.close()}}catch(e){}pc=null;
  try{if(lstream)lstream.getTracks().forEach(x=>x.stop())}catch(e){}lstream=null;
  $('call').classList.remove('on');$('inc').classList.remove('on');$('rv').srcObject=null;$('lv').srcObject=null;pend=[];
+ document.querySelectorAll('#call .fh').forEach(x=>x.remove());
  if(was)sfx('end');
- if(remote){try{cref().remove()}catch(e){}}}
+ if(remote){try{cref().remove();iceRef().remove()}catch(e){}}}
 $('ch2').onclick=()=>endCall(true);
 $('cm').onclick=()=>{try{const tr=lstream.getAudioTracks()[0];tr.enabled=!tr.enabled;$('cm').classList.toggle('act',!tr.enabled);$('cm').innerHTML=tr.enabled?IC.mic:IC.micoff}catch(e){}};
 $('cc').onclick=()=>{try{const tr=lstream.getVideoTracks()[0];if(tr){tr.enabled=!tr.enabled;$('cc').classList.toggle('act',!tr.enabled);$('cc').innerHTML=tr.enabled?IC.video:IC.videooff}}catch(e){}};
@@ -937,30 +1004,65 @@ $('cf').onclick=async()=>{
   if(snd)await snd.replaceTrack(nt);
   if(old){lstream.removeTrack(old);old.stop()}lstream.addTrack(nt);cs.face=face;$('lv').srcObject=lstream;layout();
  }catch(e){console.warn(e);toast(t('cerr'))}};
-window.addEventListener('beforeunload',()=>{try{if(pc)cref().remove()}catch(e){}});
+window.addEventListener('beforeunload',()=>{try{if(pc){cref().remove();iceRef().remove()}}catch(e){}});
+
+/* ===== قلوب المكالمة (الغرفة الحمراء): اضغط على الشاشة فتظهر عندك وعند الطرف الآخر ===== */
+function burst(x,y){
+ const c=$('call');if(!c)return;
+ for(let i=0;i<9;i++){
+  const h=E('span','fh'),sz=16+Math.random()*30;
+  h.innerHTML=heartSVG();
+  h.style.width=h.style.height=sz+'px';
+  h.style.left=(x*100)+'%';h.style.top=(y*100)+'%';
+  h.style.marginLeft=((Math.random()-.5)*60-sz/2)+'px';h.style.marginTop=((Math.random()-.5)*40-sz/2)+'px';
+  h.style.setProperty('--dx',((Math.random()-.5)*140)+'px');h.style.setProperty('--r',((Math.random()-.5)*50)+'deg');
+  h.style.animationDelay=(i*55)+'ms';h.style.animationDuration=(1.6+Math.random()*.9)+'s';
+  h.onanimationend=()=>h.remove();c.appendChild(h)}}
+let fxLast=0;
+$('call').addEventListener('pointerdown',e=>{
+ if(!inRed())return;
+ if(e.target.closest('.cbar')||e.target.classList.contains('pip'))return;
+ const x=e.clientX/innerWidth,y=e.clientY/innerHeight;
+ burst(x,y);vib(12);
+ const n=Date.now();if(n-fxLast<140)return;fxLast=n;
+ try{roomRef.child('callFx').push({by:S.uid,x:+x.toFixed(3),y:+y.toFixed(3)})}catch(x2){}});
+
 applyLang();applyMode('normal');updBtns();
 
-/* ---------- Red Room Extras: Toggle, Hearts, Roulette ---------- */
-const tglRl = $('tgl_rl');
-const rlBar = $('rl');
-if(tglRl && rlBar) {
-    tglRl.onclick = () => {
-        const isHidden = rlBar.style.display === 'none';
-        rlBar.style.display = isHidden ? 'flex' : 'none';
-        tglRl.textContent = isHidden ? '👁️' : '🎲';
-    };
-}
+/* ---------- Red Room Extras: Toggle, Hearts (خلفية الشات فقط), Roulette ---------- */
+const tglRl=$('tgl_rl');
+const rlBar=$('rl');
+if(tglRl&&rlBar){
+ tglRl.onclick=()=>{
+  const isHidden=rlBar.style.display==='none';
+  rlBar.style.display=isHidden?'flex':'none';
+  tglRl.textContent=isHidden?'👁️':'🎲'}}
 
+const HP='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z';
+function heartSVG(){
+ const k=Math.random()*5|0,g='url(#hg'+'ABCD'[Math.random()*4|0]+')';
+ const gl='<ellipse cx="8.2" cy="7.4" rx="2.7" ry="1.4" fill="#fff" fill-opacity=".5" transform="rotate(-32 8.2 7.4)"/>';
+ let b;
+ if(k===0)b='<path d="'+HP+'" fill="'+g+'"/>'+gl;
+ else if(k===1)b='<path d="'+HP+'" fill="'+g+'"/>';
+ else if(k===2)b='<path d="'+HP+'" fill="none" stroke="'+g+'" stroke-width="1.7" stroke-linejoin="round"/>';
+ else if(k===3)b='<path d="'+HP+'" fill="'+g+'" fill-opacity=".22" stroke="'+g+'" stroke-width="1.3" stroke-linejoin="round"/><path d="'+HP+'" transform="translate(12 11.6) scale(.42) translate(-12 -12)" fill="'+g+'"/>';
+ else b='<path d="'+HP+'" fill="'+g+'"/>'+gl+'<circle cx="17" cy="6.3" r=".9" fill="#fff" fill-opacity=".7"/>';
+ return '<svg viewBox="0 0 24 24" aria-hidden="true">'+b+'</svg>'}
 function hearts(){
-    if(!document.body.classList.contains('red') || document.hidden || document.querySelectorAll('.ht').length > 22) return;
-    const h = E('span','ht', ['❤','♥','💗','💖','✨'][Math.random()*5|0]);
-    h.style.left = Math.random()*100 + 'vw';
-    h.style.fontSize = (12 + Math.random()*22) + 'px';
-    h.style.animationDuration = (7 + Math.random()*7) + 's';
-    h.onanimationend = () => h.remove();
-    document.body.appendChild(h);
-}
-setInterval(hearts, 650);
+ const bg=$('hbg');
+ if(!bg||!document.body.classList.contains('red')||document.hidden||!$('chat').classList.contains('on')||bg.childNodes.length>20)return;
+ const sz=10+Math.random()*30,far=sz<18,h=E('span','ht');
+ h.innerHTML=heartSVG();
+ h.style.width=h.style.height=sz+'px';
+ h.style.left=Math.random()*96+'%';
+ h.style.setProperty('--o',far?.28:.55);
+ if(far)h.style.filter='blur(1.2px)';
+ h.style.animationDuration=(far?11+Math.random()*6:7+Math.random()*5)+'s';
+ h.firstChild.style.animationDuration=(2.5+Math.random()*3)+'s';
+ h.onanimationend=e=>{if(e.target===h)h.remove()};
+ bg.appendChild(h)}
+setInterval(hearts,650);
 
 /* ===== Red Room: Question Roulette ===== */
 (function(){
