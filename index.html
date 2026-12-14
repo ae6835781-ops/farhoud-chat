@@ -70,10 +70,11 @@ body.red .note{display:block}
 body.red #mbar.show{display:flex}
 #mbar input{flex:1;accent-color:var(--ac)}
 #msgs{flex:1;overflow-y:auto;padding:12px 10px;display:flex;flex-direction:column;gap:6px;overscroll-behavior:contain}
-.msg{display:flex;max-width:84%;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;animation:pop .3s cubic-bezier(.2,1.2,.4,1)}
+.msg{display:flex;max-width:84%;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;animation:pop .3s cubic-bezier(.2,1.2,.4,1);position:relative}
 @keyframes pop{from{opacity:0;transform:scale(.85) translateY(10px)}}
 .msg.me{align-self:flex-end}.msg.them{align-self:flex-start}
-.bub{position:relative;padding:8px 12px 6px;border-radius:16px;background:var(--them);color:var(--tx);box-shadow:0 2px 8px rgba(0,0,0,.15);min-width:70px;word-break:break-word}
+.bub{position:relative;padding:8px 12px 6px;border-radius:16px;background:var(--them);color:var(--tx);box-shadow:0 2px 8px rgba(0,0,0,.15);min-width:70px;word-break:break-word;cursor:pointer;transition:background .2s}
+.bub:active{filter:brightness(0.9)}
 .me .bub{background:var(--me);color:#fff;border-end-end-radius:4px}.them .bub{border-end-start-radius:4px}
 .nm{font-size:11px;font-weight:700;color:var(--ac);margin-bottom:2px}
 .tx{white-space:pre-wrap;font-size:15px;line-height:1.5}
@@ -86,8 +87,8 @@ body.red #mbar.show{display:flex}
 .bub:hover .mb{opacity:.7}
 .im{max-width:100%;max-height:260px;border-radius:12px;display:block;cursor:zoom-in;margin-bottom:4px}
 .flash .bub{animation:fl 1.2s}@keyframes fl{30%{box-shadow:0 0 0 4px var(--ac)}}
-.ply{display:flex;align-items:center;gap:8px;min-width:190px}.pp{width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.2);color:inherit}
-.pb{flex:1;height:5px;border-radius:3px;background:rgba(255,255,255,.25);overflow:hidden}.pb i{display:block;height:100%;width:0;background:#fff}.pt{font-size:11px}
+.ply{display:flex;align-items:center;gap:8px;min-width:190px}.pp{width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.2);color:inherit;display:grid;place-items:center}
+.pb{flex:1;height:5px;border-radius:3px;background:rgba(255,255,255,.25);overflow:hidden}.pb i{display:block;height:100%;width:0;background:#fff;transition:width .1s linear}.pt{font-size:11px;min-width:35px;text-align:center}
 #menu{position:fixed;z-index:50;background:var(--bg2);border:1px solid var(--bd);border-radius:14px;padding:6px;box-shadow:0 12px 40px rgba(0,0,0,.4);display:none;min-width:170px;transform-origin:top;animation:pop .2s}
 #menu.on{display:block}#menu button{display:flex;gap:10px;width:100%;padding:10px 12px;border-radius:10px;text-align:start;color:var(--tx)}#menu button:hover{background:var(--card)}#menu .dg{color:#ff5c7c}
 #sub{display:none;align-items:center;gap:10px;padding:6px 12px;background:var(--bg2);border-top:1px solid var(--bd);font-size:13px;flex:none}
@@ -103,7 +104,6 @@ body.red #mbar.show{display:flex}
 .hang svg{transform:rotate(135deg)}
 .av{width:110px;height:110px;border-radius:50%;background:var(--ac);color:#fff;display:grid;place-items:center;font-size:48px;font-weight:800;animation:ring 2s infinite}
 @keyframes ring{0%{box-shadow:0 0 0 0 rgba(255,255,255,.3)}70%,100%{box-shadow:0 0 0 34px transparent}}
-/* call screen */
 #call{background:#0b141a;padding:0;display:none}
 #call.on{display:block}
 #call video{position:absolute;object-fit:cover;background:#111}
@@ -122,7 +122,6 @@ body.red #mbar.show{display:flex}
 .toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--bg2);color:var(--tx);border:1px solid var(--bd);padding:10px 16px;border-radius:14px;z-index:99;font-size:13px;max-width:90%;text-align:center;animation:pop .3s}
 .ht{position:fixed;bottom:-30px;pointer-events:none;z-index:1;color:var(--ac);opacity:.5;animation:up linear forwards}
 @keyframes up{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
-/* ===== v2: pro look ===== */
 #recbar{background:var(--bg2);border:1px solid var(--bd);border-radius:22px;min-height:42px;padding:0 12px}
 #recbar span{color:var(--tx);font-weight:700}
 #recbar #rt{color:var(--tx);min-width:38px;font-variant-numeric:tabular-nums}
@@ -139,11 +138,9 @@ html[dir=rtl] #send svg{transform:scaleX(-1)}
 #rcx{background:transparent;border:0;color:var(--mu);flex:none}
 #wave{flex:1;display:flex;align-items:center;justify-content:flex-end;gap:2px;height:32px;direction:ltr;overflow:hidden}
 #wave i{display:block;flex:none;width:3px;height:3px;border-radius:2px;background:var(--ac);transition:height .07s}
-/* chat doodle */
 body:not(.red){--doodle:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160' fill='none' stroke='white' stroke-opacity='.05' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='24' cy='28' r='8'/%3E%3Cpath d='M80 18l6 12 13 2-9 9 2 13-12-6-12 6 2-13-9-9 13-2z'/%3E%3Cpath d='M130 30c0-8 12-8 12 0 0 8-12 14-12 14s-12-6-12-14c0-8 12-8 12 0z'/%3E%3Crect x='20' y='90' width='22' height='16' rx='4'/%3E%3Cpath d='M70 100q10-14 20 0t20 0'/%3E%3Ccircle cx='130' cy='100' r='3'/%3E%3Cpath d='M40 140l8-8m0 8l-8-8'/%3E%3Cpath d='M100 140h20m-10-10v20'/%3E%3C/svg%3E")}
 body.light:not(.red){--doodle:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160' fill='none' stroke='black' stroke-opacity='.07' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='24' cy='28' r='8'/%3E%3Cpath d='M80 18l6 12 13 2-9 9 2 13-12-6-12 6 2-13-9-9 13-2z'/%3E%3Cpath d='M130 30c0-8 12-8 12 0 0 8-12 14-12 14s-12-6-12-14c0-8 12-8 12 0z'/%3E%3Crect x='20' y='90' width='22' height='16' rx='4'/%3E%3Cpath d='M70 100q10-14 20 0t20 0'/%3E%3Ccircle cx='130' cy='100' r='3'/%3E%3Cpath d='M40 140l8-8m0 8l-8-8'/%3E%3Cpath d='M100 140h20m-10-10v20'/%3E%3C/svg%3E")}
 body:not(.red) #msgs{background-image:var(--doodle)}
-/* ===== v3: layout fixes + security UI ===== */
 #s1,#s2{justify-content:flex-start;padding-top:56px;padding-bottom:16px;gap:10px}
 #s1>.glass,#s2>.glass{margin-top:auto}
 #s1>.cr,#s2>.cr{margin-bottom:auto}
@@ -160,7 +157,6 @@ body:not(.red) #msgs{background-image:var(--doodle)}
 #ld{color:#ff5c7c;border-color:#ff5c7c}
 #wt .av,#rq .av,#ins .av{width:84px;height:84px;font-size:34px;margin:0 auto 12px}
 #wt h3,#rq h3,#ins h3{margin:0 0 6px}
-/* ===== v4: compact login screen (phone friendly) ===== */
 #s1 .glass{max-width:360px;padding:16px;border-radius:20px}
 #s1 .brand{font-size:26px}
 #s1 .sub{margin:0 0 6px;font-size:13px}
@@ -176,7 +172,6 @@ body:not(.red) #msgs{background-image:var(--doodle)}
 #s1 .svm small{font-size:11px}
 #s1 .svx{width:26px;height:26px}
 #ins{z-index:80}
-/* ===== v5: pro UI + animated brand ===== */
 #app{z-index:1}
 body::before,body::after{content:'';position:fixed;z-index:0;pointer-events:none;border-radius:50%;width:90vmax;height:90vmax;opacity:.22;will-change:transform}
 body::before{top:-45vmax;left:-35vmax;background:radial-gradient(circle,var(--ac) 0,transparent 62%);animation:drift1 22s ease-in-out infinite alternate}
@@ -223,6 +218,35 @@ input[type=text]:focus,input[type=number]:focus{border-color:var(--ac);box-shado
 #s1 .glass>:nth-child(9){animation-delay:.35s}
 #s1 .glass>:nth-child(10){animation-delay:.4s}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ===== Reactions UI ===== */
+#react-picker{position:fixed;z-index:100;background:var(--bg2);border:1px solid var(--bd);border-radius:24px;padding:6px 10px;display:none;gap:12px;box-shadow:0 8px 30px rgba(0,0,0,0.4);backdrop-filter:blur(10px);animation:pop .2s cubic-bezier(.2,1.2,.4,1)}
+#react-picker.on{display:flex}
+#react-picker span{font-size:26px;cursor:pointer;transition:transform .2s cubic-bezier(.2,1.4,.4,1);line-height:1}
+#react-picker span:hover,#react-picker span:active{transform:scale(1.4) translateY(-4px)}
+.reacts{display:flex;gap:4px;margin-top:4px;flex-wrap:wrap;justify-content:flex-end}
+.msg.them .reacts{justify-content:flex-start}
+.react-badge{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:2px 6px;font-size:12px;display:flex;align-items:center;gap:4px;animation:pop .2s}
+.react-badge.me{background:var(--ac);color:#fff;border-color:var(--ac)}
+.react-badge .rname{font-size:10px;opacity:.8;max-width:60px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* ===== Red Room Extras (Hearts & Roulette) ===== */
+#tgl_rl{display:none}
+body.red #tgl_rl{display:grid}
+#rl{display:none;align-items:center;gap:8px;margin-top:4px;transition:all .3s ease}
+body.red #rl{display:flex}
+#rl.hide{display:none!important}
+#rlb{flex:none;width:44px;height:44px;border-radius:14px;font-size:20px;background:linear-gradient(135deg,var(--ac),var(--ac2));border:0;color:#fff}
+#rlw{flex:1;min-width:0;min-height:48px;border-radius:14px;border:1px solid var(--bd);background:var(--bg2);display:flex;align-items:center;justify-content:center;padding:6px 12px;cursor:pointer;overflow:hidden;box-shadow:inset 0 0 14px color-mix(in srgb,var(--ac) 25%,transparent);transition:border-color .2s,box-shadow .3s}
+#rlt{width:100%;text-align:center;font-size:13px;font-weight:700;line-height:1.35;color:var(--tx)}
+#rlt .it{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;animation:rlin .12s ease-out}
+#rlt.fin .it{display:block;-webkit-line-clamp:unset;color:var(--ac);animation:rlfin .5s cubic-bezier(.2,1.4,.4,1)}
+#rlt.idle .it{color:var(--mu);font-weight:600}
+@keyframes rlin{from{opacity:0;transform:translateY(-14px)}}
+@keyframes rlfin{from{opacity:0;transform:scale(.8)}}
+@keyframes rlsp{to{transform:rotate(360deg)}}
+#rl.spin #rlw{border-color:var(--ac);box-shadow:0 0 18px var(--ac)}
+#rl.spin #rlb{animation:rlsp .5s linear infinite}
 </style>
 </head>
 <body>
@@ -272,7 +296,13 @@ input[type=text]:focus,input[type=number]:focus{border-color:var(--ac);box-shado
   <div class="r2">
    <button class="ic" id="vc" aria-label="voice call"></button><button class="ic" id="vd" aria-label="video call"></button>
    <button class="ic" id="snd" aria-label="sound">🔔</button><button class="ic" id="mus" style="display:none" aria-label="music">🎵</button>
+   <button class="ic" id="tgl_rl" aria-label="toggle roulette" title="إظهار/إخفاء اللعبة">🎲</button>
    <button class="ic lg" data-lang>EN</button><button class="ic sw" data-theme></button>
+  </div>
+  <!-- Roulette Bar (Visible only in Red Room) -->
+  <div id="rl">
+   <button class="ic" id="rlb" aria-label="roulette">🎲</button>
+   <div id="rlw"><div id="rlt" class="idle"></div></div>
   </div>
   <div id="mbar"><button class="ic" id="mp">⏸</button><input type="range" id="mv" min="0" max="1" step=".05" value=".5"><button class="ic" id="mt" data-t="trk">🎼1</button><button class="ic" id="mu" data-t="loc">📁</button><input type="file" id="mf" accept="audio/*" hidden></div>
  </header>
@@ -288,6 +318,7 @@ input[type=text]:focus,input[type=number]:focus{border-color:var(--ac);box-shado
 </section>
 
 <div id="menu"></div>
+<div id="react-picker"></div>
 <audio id="ra" autoplay playsinline></audio>
 <div class="ov" id="zoom"><img id="zi" alt=""><a class="btn" id="zd" download="farhoud-chat.jpg" style="width:auto;padding:10px 26px;text-decoration:none" data-i="dlb"></a></div>
 <div class="ov" id="lo"><div class="glass" style="text-align:center;max-width:320px"><h3 style="margin:0 0 6px" id="lqt"></h3><div style="display:flex;gap:10px"><button class="btn" id="ly" data-i="yes"></button><button class="btn ghost" id="ln" data-i="no"></button></div><button class="btn ghost" id="ld" data-i="dr" style="display:none"></button></div></div>
@@ -313,7 +344,6 @@ input[type=text]:focus,input[type=number]:focus{border-color:var(--ac);box-shado
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script>
-// ===== FIREBASE KEYS =====
 const firebaseConfig = {
   apiKey: "AIzaSyACokfeCCP_MVLSHWWbSiyPldI8EYlxiPM",
   authDomain: "farhoud-chat.firebaseapp.com",
@@ -324,14 +354,12 @@ const firebaseConfig = {
   appId: "1:1026531075382:web:b03b6d901768bf8adc7f97",
   measurementId: "G-0WFK2T97SB"
 };
-// =========================
 const $=id=>document.getElementById(id);
 const E=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 const vib=n=>{try{navigator.vibrate&&navigator.vibrate(n)}catch(e){}};
 const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
 const first=n=>String(n||'').trim().split(' ')[0];
-/* WhatsApp-style SVG icons */
 const svg=(d,sl)=>'<svg viewBox="0 0 24 24" fill="currentColor"><path d="'+d+'"/>'+(sl?'<path d="M4 4l16 16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/>':'')+'</svg>';
 const PD={mic:'M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11z',video:'M17 10.5V7a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3.5l4 4v-11l-4 4z',phone:'M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z',spk:'M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z',flip:'M12 6v3l4-4-4-4v3a8 8 0 0 0-8 8c0 1.57.46 3.03 1.24 4.26L6.7 14.8A5.87 5.87 0 0 1 6 12a6 6 0 0 1 6-6zm6.76 1.74L17.3 9.2c.44.84.7 1.79.7 2.8a6 6 0 0 1-6 6v-3l-4 4 4 4v-3a8 8 0 0 0 8-8c0-1.57-.46-3.03-1.24-4.26z',send:'M2 21l21-9L2 3v7l15 2-15 2z',clip:'M16.5 6v11.5a4 4 0 0 1-8 0V5a2.5 2.5 0 0 1 5 0v10.5a1 1 0 0 1-2 0V6H10v9.5a2.5 2.5 0 0 0 5 0V5a4 4 0 0 0-8 0v12.5a5.5 5.5 0 0 0 11 0V6h-1.5z',stop:'M6 6h12v12H6z',trash:'M6 19a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z'};
 const IC={mic:svg(PD.mic),micoff:svg(PD.mic,1),video:svg(PD.video),videooff:svg(PD.video,1),phone:svg(PD.phone),spk:svg(PD.spk),flip:svg(PD.flip),send:svg(PD.send),clip:svg(PD.clip),stop:svg(PD.stop),trash:svg(PD.trash)};
@@ -346,14 +374,14 @@ async function ensureDB(){if(db)return true;if(initDB())return true;
 initDB();
 
 const T={
-ar:{sv:'الغرف المحفوظة',rd:'حمراء',nd:'عادية',ch2:'إعدادات الغرفة',sub:'دردشة فورية وخاصة',nm:'الاسم الكامل (ثلاثي)',nmp:'اكتب اسمك الثلاثي',rm:'رقم الغرفة',rmp:'اكتب ID الخاص بالغرفة (لا يقل عن 6 أرقام)',go:'متابعة',e3:'يرجى إدخال اسمك الثلاثي (3 كلمات على الأقل).',er:'أدخل رقم الغرفة.',ch:'اختر نوع الغرفة',nr:'الغرفة العادية',rr:'الغرفة الحمراء',cp:'عدد الأشخاص',cu:'مخصص',cup:'العدد الأقصى',rn:'الغرفة الحمراء لشخصين فقط',en:'دخول الغرفة',bk:'رجوع',lock:'الغرفة مقفلة / ممتلئة (2/2)',full:'الغرفة ممتلئة',on:'متصل',reply:'رد',edit:'تعديل الرسالة',del:'مسح من عند الجميع',edited:'معدّلة',mp2:'اكتب رسالة...',rpl:'الرد على',edi:'تعديل الرسالة',inc:'مكالمة واردة',vcl:'مكالمة صوتية',vdl:'مكالمة فيديو',calling:'جاري الاتصال...',cerr:'تعذر بدء المكالمة. تحقق من أذونات الميكروفون والكاميرا.',cdec:'تم رفض المكالمة',big:'حجم الملف كبير جدًا',nodb:'تعذر تحميل Firebase. تأكد من الإنترنت وافتح التطبيق من رابط https (وليس من ملف على الجهاز).',rec:'جاري التسجيل',micerr:'الميكروفون غير متاح',dlb:'تحميل',loc:'اختر أغنية من جهازك (تُشغَّل عند الطرفين فورًا)',trk:'تغيير الموسيقى',conn:'تعذر الاتصال بالغرفة',room:'غرفة',typing:'يكتب الآن...',recing:'يسجل رسالة صوتية...',deleted:'مسح رسالة',lq:'هل تريد الخروج؟',yes:'نعم',no:'لا',today:'اليوم',yday:'أمس',
+ar:{sv:'الغرف المحفوظة',rd:'حمراء',nd:'عادية',ch2:'إعدادات الغرفة',sub:'دردشة فورية وخاصة',nm:'الاسم الكامل (ثلاثي)',nmp:'اكتب اسمك الثلاثي',rm:'رقم الغرفة',rmp:'اكتب ID الخاص بالغرفة (لا يقل عن 6 أرقام)',go:'متابعة',e3:'يرجى إدخال اسمك الثلاثي (3 كلمات على الأقل).',er:'أدخل رقم الغرفة.',ch:'اختر نوع الغرفة',nr:'الغرفة العادية',rr:'الغرفة الحمراء',cp:'عدد الأشخاص',cu:'مخصص',cup:'العدد الأقصى',rn:'الغرفة الحمراء لشخصين فقط',en:'دخول الغرفة',bk:'رجوع',lock:'الغرفة مقفلة / ممتلئة (2/2)',full:'الغرفة ممتلئة',on:'متصل',reply:'رد',edit:'تعديل الرسالة',del:'مسح من عند الجميع',edited:'معدّلة',mp2:'اكتب رسالة...',rpl:'الرد على',edi:'تعديل الرسالة',inc:'مكالمة واردة',vcl:'مكالمة صوتية',vdl:'مكالمة فيديو',calling:'جاري الاتصال...',cerr:'تعذر بدء المكالمة. تحقق من أذونات الميكروفون والكاميرا.',cdec:'تم رفض المكالمة',big:'حجم الملف كبير جداً (الحد الأقصى 3 ميجابايت)',nodb:'تعذر تحميل Firebase. تأكد من الإنترنت وافتح التطبيق من رابط https.',rec:'جاري التسجيل',micerr:'الميكروفون غير متاح',dlb:'تحميل',loc:'اختر أغنية (تُشغَّل عند الطرفين فوراً عبر أي شبكة)',trk:'تغيير الموسيقى',conn:'تعذر الاتصال بالغرفة',room:'غرفة',typing:'يكتب الآن...',recing:'يسجل رسالة صوتية...',deleted:'مسح رسالة',lq:'هل تريد الخروج؟',yes:'نعم',no:'لا',today:'اليوم',yday:'أمس',
  e6:'يجب أن يتكون ID الغرفة من 6 أرقام على الأقل.',gone:'تم حذف هذه الغرفة.',wait:'في انتظار الموافقة',waitx:'تم إرسال طلب دخول لصاحب الغرفة. انتظر حتى يوافق.',cancel:'إلغاء',deny:'تم رفض طلبك لدخول الغرفة.',blk:'أنت محظور من هذه الغرفة.',rq:'يريد دخول الغرفة',acc:'قبول',rej:'رفض',dq:'حذف الغرفة نهائيًا من عند الجميع؟',dr:'حذف الغرفة نهائيًا',rdel:'تم حذف الغرفة',
- sure:'نعم، أنا متأكد',dsq:'هل أنت متأكد من حذف الغرفة؟',notown:'تمت إزالتها من قائمتك فقط (الحذف النهائي لصاحب الغرفة فقط).',left:'المحاولات المتبقية:',blk3:'تم رفض طلبك 3 مرات وتم حظرك من هذه الغرفة.',
- intt:'تثبيت التطبيق',inx:'ثبّت التطبيق على شاشتك الرئيسية لفتحه بسرعة مثل أي تطبيق.',inxi:'لتثبيت التطبيق: اضغط زر المشاركة في المتصفح ثم اختر "إضافة إلى الشاشة الرئيسية".',inst:'تثبيت',later:'ليس الآن',ok:'حسنًا'},
-en:{sv:'Saved rooms',rd:'Red',nd:'Normal',ch2:'Room settings',sub:'Private, real-time chat',nm:'Full name (3 words)',nmp:'Enter your full name',rm:'Room ID',rmp:'Enter the room ID (at least 6 digits)',go:'Continue',e3:'Please enter your full name (at least 3 words).',er:'Enter a room ID.',ch:'Choose room type',nr:'Normal Room',rr:'Red Room',cp:'Capacity',cu:'Custom',cup:'Max users',rn:'Red Room is strictly for 2 people',en:'Enter room',bk:'Back',lock:'Room is locked / full (2/2)',full:'Room is full',on:'online',reply:'Reply',edit:'Edit message',del:'Delete for everyone',edited:'edited',mp2:'Type a message...',rpl:'Replying to',edi:'Editing message',inc:'Incoming call',vcl:'Voice call',vdl:'Video call',calling:'Calling...',cerr:'Couldn\'t start the call. Check mic and camera permissions.',cdec:'Call declined',big:'File is too large',nodb:'Could not load Firebase. Check your internet and open the app from an https link (not a local file).',rec:'Recording',micerr:'Microphone unavailable',dlb:'Download',loc:'Pick a song (plays for both instantly)',trk:'Change track',conn:'Could not connect to the room',room:'Room',typing:'is typing...',recing:'is recording a voice note...',deleted:'deleted a message',lq:'Do you want to log out?',yes:'Yes',no:'No',today:'Today',yday:'Yesterday',
- e6:'Room ID must be at least 6 characters.',gone:'This room was deleted.',wait:'Waiting for approval',waitx:'A join request was sent to the room owner. Please wait for approval.',cancel:'Cancel',deny:'Your request to join was declined.',blk:'You are blocked from this room.',rq:'wants to join the room',acc:'Accept',rej:'Decline',dq:'Permanently delete the room for everyone?',dr:'Delete room permanently',rdel:'The room was deleted',
- sure:'I\'m sure',dsq:'Are you sure you want to delete this room?',notown:'Removed from your list only (permanent deletion is for the room owner).',left:'Attempts left:',blk3:'Your request was declined 3 times. You are now blocked from this room.',
- intt:'Install the app',inx:'Install the app on your home screen to open it quickly like any other app.',inxi:'To install: tap the Share button in your browser, then choose "Add to Home Screen".',inst:'Install',later:'Not now',ok:'OK'}};
+ sure:'نعم، أنا متأكد',dsq:'هل أنت متأكد من حذف الغرفة؟',notown:'تمت إزالتها من قائمتك فقط.',left:'المحاولات المتبقية:',blk3:'تم رفض طلبك 3 مرات وتم حظرك من هذه الغرفة.',
+ intt:'تثبيت التطبيق',inx:'ثبّت التطبيق على شاشتك الرئيسية.',inxi:'لتثبيت التطبيق: اضغط زر المشاركة ثم "إضافة إلى الشاشة الرئيسية".',inst:'تثبيت',later:'ليس الآن',ok:'حسنًا'},
+en:{sv:'Saved rooms',rd:'Red',nd:'Normal',ch2:'Room settings',sub:'Private, real-time chat',nm:'Full name (3 words)',nmp:'Enter your full name',rm:'Room ID',rmp:'Enter the room ID (at least 6 digits)',go:'Continue',e3:'Please enter your full name (at least 3 words).',er:'Enter a room ID.',ch:'Choose room type',nr:'Normal Room',rr:'Red Room',cp:'Capacity',cu:'Custom',cup:'Max users',rn:'Red Room is strictly for 2 people',en:'Enter room',bk:'Back',lock:'Room is locked / full (2/2)',full:'Room is full',on:'online',reply:'Reply',edit:'Edit message',del:'Delete for everyone',edited:'edited',mp2:'Type a message...',rpl:'Replying to',edi:'Editing message',inc:'Incoming call',vcl:'Voice call',vdl:'Video call',calling:'Calling...',cerr:'Couldn\'t start the call. Check mic and camera permissions.',cdec:'Call declined',big:'File is too large (max 3MB)',nodb:'Could not load Firebase. Check your internet.',rec:'Recording',micerr:'Microphone unavailable',dlb:'Download',loc:'Pick a song (plays for both instantly)',trk:'Change track',conn:'Could not connect to the room',room:'Room',typing:'is typing...',recing:'is recording a voice note...',deleted:'deleted a message',lq:'Do you want to log out?',yes:'Yes',no:'No',today:'Today',yday:'Yesterday',
+ e6:'Room ID must be at least 6 characters.',gone:'This room was deleted.',wait:'Waiting for approval',waitx:'A join request was sent to the room owner.',cancel:'Cancel',deny:'Your request to join was declined.',blk:'You are blocked from this room.',rq:'wants to join the room',acc:'Accept',rej:'Decline',dq:'Permanently delete the room for everyone?',dr:'Delete room permanently',rdel:'The room was deleted',
+ sure:'I\'m sure',dsq:'Are you sure you want to delete this room?',notown:'Removed from your list only.',left:'Attempts left:',blk3:'Your request was declined 3 times. You are now blocked.',
+ intt:'Install the app',inx:'Install the app on your home screen.',inxi:'To install: tap Share then "Add to Home Screen".',inst:'Install',later:'Not now',ok:'OK'}};
 let L=store.get('fc_lang')||'ar';
 const t=k=>(T[L]&&T[L][k])||T.en[k]||k;
 const S={uid:store.get('fc_uid')||('u'+Math.random().toString(36).slice(2,10)+Date.now().toString(36)),name:'',room:'',type:'normal',max:2,reply:null,edit:null,img:null,sound:true,pc:0,owner:false};
@@ -377,7 +405,6 @@ function fit(){try{const h=(window.visualViewport&&visualViewport.height)||inner
 try{visualViewport.addEventListener('resize',fit);visualViewport.addEventListener('scroll',()=>window.scrollTo(0,0))}catch(e){}
 window.addEventListener('resize',fit);fit();
 
-/* ---------- audio: WhatsApp-like sounds ---------- */
 let AC=null;
 function ac(){try{if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();return AC}catch(e){return null}}
 document.addEventListener('pointerdown',()=>{ac();try{const a=$('ra');if(a.srcObject&&a.paused)a.play()}catch(e){}});
@@ -391,66 +418,66 @@ function ringStart(){ringStop();const r=()=>{vib([400,200,400]);const c=ac();if(
 function ringStop(){clearInterval(ringI);ringI=null}
 function rbStart(){rbStop();const r=()=>{const c=ac();if(!c||!S.sound)return;const n=c.currentTime;tone(440,n,1.2,'sine',.08);tone(480,n,1.2,'sine',.08)};r();rbI=setInterval(r,3500)}
 function rbStop(){clearInterval(rbI);rbI=null}
-const MU={on:false,i:0,timer:null,g:null,vol:.5,audio:null,local:false,track:0};
-const CH=[
- [[220,261.63,329.63],[174.61,220,261.63],[261.63,329.63,392],[196,246.94,293.66]],
- [[261.63,329.63,392],[196,246.94,293.66],[220,261.63,329.63],[174.61,220,261.63]],
- [[146.83,174.61,220],[233.08,293.66,349.23],[174.61,220,261.63],[261.63,329.63,392]]];
-function mstep(){const c=ac();if(!c||!MU.on||!MU.g)return;const ch=CH[MU.track%3][MU.i++%4],n=c.currentTime+.05;ch.forEach(f=>{tone(f/2,n,4,'sine',.07,MU.g,.8);tone(f,n,3.6,'sine',.05,MU.g,.6)});ch.concat([ch[1]*2]).forEach((f,i)=>tone(f*2,n+.4+i*.7,1.8,'triangle',.05,MU.g,.02))}
-function musicStart(){if(MU.on)return;MU.on=true;try{const c=ac();if(!c)return;MU.g=c.createGain();MU.g.gain.value=MU.vol;MU.g.connect(c.destination);mstep();MU.timer=setInterval(mstep,3200)}catch(e){}uiMusic()}
-function musicStop(){MU.on=false;clearInterval(MU.timer);try{if(MU.g){MU.g.gain.setTargetAtTime(0,AC.currentTime,.08);MU.g=null}}catch(e){}uiMusic()}
-let MV=null,sp=null,rp=null,rlast=0;
-function uiMusic(){const on=MV?MV.on:MU.on;const p=$('mp');if(p)p.textContent=on?'⏸':'▶';const m=$('mt');if(m)m.textContent=(MV&&MV.src==='file')?'🎵':'🎼'+(MU.track+1)}
+const MU={on:false,i:0,timer:null,g:null,vol:.5,audio:null,local:false,track:0,currentMusicId:null};
 const inRed=()=>S.type==='red'&&roomRef;
 
-/* ===== ICE servers: STUN + TURN (needed for calls between different networks) =====
-   Get free TURN credentials from https://www.metered.ca (or Cloudflare Calls TURN)
-   and replace every YOUR_... value below. */
-const RTC={
- iceServers:[
-  {urls:'stun:stun.l.google.com:19302'},
-  {urls:'stun:stun.relay.metered.ca:80'},
-  {urls:'turn:YOUR_APP.relay.metered.ca:80',username:'YOUR_USERNAME',credential:'YOUR_PASSWORD'},
-  {urls:'turn:YOUR_APP.relay.metered.ca:80?transport=tcp',username:'YOUR_USERNAME',credential:'YOUR_PASSWORD'},
-  {urls:'turn:YOUR_APP.relay.metered.ca:443',username:'YOUR_USERNAME',credential:'YOUR_PASSWORD'},
-  {urls:'turns:YOUR_APP.relay.metered.ca:443?transport=tcp',username:'YOUR_USERNAME',credential:'YOUR_PASSWORD'}
- ],
- iceCandidatePoolSize:4
-};
-const gathered=pc=>new Promise(r=>{if(pc.iceGatheringState==='complete')return r();const f=()=>{if(pc.iceGatheringState==='complete'){pc.removeEventListener('icegatheringstatechange',f);r()}};pc.addEventListener('icegatheringstatechange',f);setTimeout(r,3500)});
-function fileLoad(f){try{if(MU.audio)MU.audio.pause()}catch(e){}shareStop(true);MU.node=null;MU.audio=new Audio(URL.createObjectURL(f));MU.audio.loop=true}
-async function filePlay(){ac();if(!MU.audio)return;try{await MU.audio.play()}catch(e){}if(!sp)shareStart()}
-function fileStop(){try{if(MU.audio)MU.audio.pause()}catch(e){}if(sp)shareStop(true);remoteStop()}
-async function shareStart(){
- const c=ac();if(!c||!MU.audio||!roomRef)return;shareStop(true);
- try{if(!MU.node){MU.node=c.createMediaElementSource(MU.audio);MU.dest=c.createMediaStreamDestination();MU.gn=c.createGain();MU.gn.gain.value=MU.vol;MU.node.connect(MU.gn);MU.gn.connect(c.destination);MU.node.connect(MU.dest)}
-  const pc=new RTCPeerConnection(RTC);sp=pc;MU.dest.stream.getTracks().forEach(tr=>pc.addTrack(tr,MU.dest.stream));
-  const m=roomRef.child('mstream');
-  await pc.setLocalDescription(await pc.createOffer());await gathered(pc);if(sp!==pc)return;
-  m.child('answer').on('value',async s=>{const a=s.val();if(a&&sp===pc&&!pc.remoteDescription){try{await pc.setRemoteDescription(a)}catch(e){}}});
-  await m.child('offer').set({type:pc.localDescription.type,sdp:pc.localDescription.sdp,id:Date.now(),by:S.uid});
- }catch(e){console.warn(e)}}
-function shareStop(rm){try{if(sp)sp.close()}catch(e){}sp=null;try{if(roomRef){roomRef.child('mstream/answer').off();if(rm)roomRef.child('mstream').remove()}}catch(e){}}
-function remoteStop(){try{if(rp)rp.close()}catch(e){}rp=null;try{$('ra').srcObject=null}catch(e){}}
-function listenStream(){
- roomRef.child('mstream/offer').on('value',async s=>{const o=s.val();if(!o){remoteStop();rlast=0;return}if(sp||o.by===S.uid||o.id===rlast)return;rlast=o.id;
-  try{remoteStop();const pc=new RTCPeerConnection(RTC);rp=pc;
-   pc.ontrack=e=>{const a=$('ra');a.srcObject=e.streams[0];a.volume=MU.vol;a.muted=!(MV&&MV.on);a.play().catch(()=>{})};
-   await pc.setRemoteDescription({type:o.type,sdp:o.sdp});await pc.setLocalDescription(await pc.createAnswer());await gathered(pc);
-   if(rp!==pc)return;await roomRef.child('mstream/answer').set({type:pc.localDescription.type,sdp:pc.localDescription.sdp});
-  }catch(e){console.warn(e)}})}
-$('mp').onclick=()=>{const want=!(MV?MV.on:MU.on);if(inRed()){try{roomRef.child('music').update({on:want,ts:Date.now()})}catch(e){}}else want?musicStart():musicStop()};
-$('mt').onclick=()=>{const n=(MU.track+1)%3;if(inRed()){try{roomRef.child('music').update({on:true,track:n,src:'gen',by:null,ts:Date.now()})}catch(e){}}else{MU.track=n;uiMusic()}};
-$('mv').oninput=e=>{MU.vol=+e.target.value;try{if(MU.g)MU.g.gain.value=MU.vol;if(MU.gn)MU.gn.gain.value=MU.vol;$('ra').volume=MU.vol}catch(x){}};
+/* ---------- Music via Firebase (Cross-Network Reliable) ---------- */
 $('mu').onclick=()=>$('mf').click();
-$('mf').onchange=e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f||!inRed())return;fileLoad(f);try{roomRef.child('music').update({on:true,src:'file',by:S.uid,ts:Date.now()})}catch(x){}};
-$('mus').onclick=()=>$('mbar').classList.toggle('show');
-$('snd').onclick=()=>{S.sound=!S.sound;$('snd').textContent=S.sound?'🔔':'🔕';$('snd').classList.toggle('off',!S.sound);chime(true)};
-function hearts(){if(!document.body.classList.contains('red')||document.hidden||document.querySelectorAll('.ht').length>22)return;const h=E('span','ht',['❤','♥','💗','✦'][Math.random()*4|0]);h.style.left=Math.random()*100+'vw';h.style.fontSize=(12+Math.random()*22)+'px';h.style.animationDuration=(7+Math.random()*7)+'s';h.onanimationend=()=>h.remove();document.body.appendChild(h)}
-setInterval(hearts,650);
-function notify(m){if(!document.hidden||!('Notification' in window)||Notification.permission!=='granted')return;try{navigator.serviceWorker.ready.then(r=>r.showNotification(m.name||'Farhoud Chat',{body:prev(m),icon:'icon-192.png',tag:'fc-msg',renotify:true}))}catch(e){}}
+$('mf').onchange=e=>{
+ const f=e.target.files&&e.target.files[0];e.target.value='';
+ if(!f||!inRed())return;
+ if(f.size>3*1024*1024){toast(t('big'));return;}
+ const reader=new FileReader();
+ reader.onload=()=>{
+  try{
+   roomRef.child('sharedMusic').set({
+    data:reader.result, name:f.name, by:S.uid, ts:Date.now(), playing:true
+   });
+   toast('تم رفع الموسيقى بنجاح');
+  }catch(x){toast('خطأ في رفع الملف')}
+ };
+ reader.readAsDataURL(f);
+};
 
-/* ---------- saved rooms + session ---------- */
+function listenMusic(){
+ if(!roomRef)return;
+ roomRef.child('sharedMusic').on('value',s=>{
+  const v=s.val();
+  if(!v){if(MU.audio){MU.audio.pause();MU.audio=null;}return;}
+  if(v.by===S.uid)return; 
+  
+  if(!MU.audio||MU.currentMusicId!==v.ts){
+   if(MU.audio)MU.audio.pause();
+   MU.audio=new Audio(v.data);
+   MU.currentMusicId=v.ts;
+   MU.audio.loop=true;
+   MU.audio.volume=MU.vol;
+  }
+  if(v.playing&&MU.audio.paused){
+   MU.audio.play().catch(()=>{});
+  }else if(!v.playing&&!MU.audio.paused){
+   MU.audio.pause();
+  }
+ });
+}
+
+$('mp').onclick=()=>{
+ if(!inRed()||!MU.audio)return;
+ const isPlaying=!MU.audio.paused;
+ roomRef.child('sharedMusic/playing').set(!isPlaying);
+};
+$('mt').onclick=()=>{
+ if(!inRed())return;
+ const n=(MU.track+1)%3;
+ roomRef.child('sharedMusic').update({track:n, ts:Date.now()});
+};
+$('mv').oninput=e=>{
+ MU.vol=+e.target.value;
+ if(MU.audio)MU.audio.volume=MU.vol;
+};
+$('mus').onclick=()=>$('mbar').classList.toggle('show');
+
+/* ---------- Saved rooms ---------- */
 const okRoom=r=>String(r||'').length>=6;
 function getRooms(){try{return JSON.parse(store.get('fc_rooms')||'[]')}catch(e){return[]}}
 function saveRoom(){const a=getRooms().filter(r=>r.room!==S.room);a.unshift({room:S.room,name:S.name,type:S.type,max:S.max,ts:Date.now()});store.set('fc_rooms',JSON.stringify(a.slice(0,15)));store.set('fc_sess',JSON.stringify({room:S.room,name:S.name,type:S.type,max:S.max}))}
@@ -462,7 +489,6 @@ function renderSaved(){const box=$('saved');if(!box)return;box.textContent='';co
   mid.append(E('b','',r.room),sm);
   row.onclick=()=>quickJoin(r);x.onclick=e=>{e.stopPropagation();askDel(r.room)};
   row.append(ic,mid,x);box.appendChild(row)})}
-/* delete a saved room from the list (permanent for everyone if you are the owner) */
 let loMode='out',loRoom='';
 function askDel(room){loMode='x';loRoom=room;$('lqt').textContent=t('dsq')+' ('+room+')';$('ld').style.display='none';$('ly').textContent=t('sure');$('ln').textContent=t('cancel');$('lo').classList.add('on')}
 async function delSaved(room){
@@ -474,11 +500,9 @@ async function delSaved(room){
   removeSaved(room)
  }catch(e){console.warn(e);toast(t('conn'))}}
 
-/* ---------- screen 1 & 2 ---------- */
 function applyMode(type,noMusic){const red=type==='red';document.body.classList.toggle('red',red);$('cR').classList.toggle('sel',red);$('cN').classList.toggle('sel',!red);$('mus').style.display=red?'':'none';$('mbar').classList.toggle('show',red);
  document.querySelectorAll('.cp').forEach(b=>{b.disabled=red&&b.dataset.n!=='2'});
  if(red)pickCap('2');
- if(!noMusic){if(red)musicStart();else musicStop()}
  S.type=type}
 function pickCap(n){document.querySelectorAll('.cp').forEach(b=>b.classList.toggle('sel',b.dataset.n===n));$('cu').style.display=n==='0'?'block':'none';S.max=n==='0'?Math.min(50,Math.max(2,+$('cu').value||2)):+n}
 document.querySelectorAll('.cp').forEach(b=>b.onclick=()=>{if(!b.disabled)pickCap(b.dataset.n)});
@@ -501,7 +525,7 @@ async function proceed(meta){
   const ps=await db.ref('rooms/'+S.room+'/presence').once('value');const v=ps.val()||{};
   const others=Object.keys(v).filter(k=>k!==S.uid).length;
   if(others>=S.max){$('e2').textContent=t('full');toast(t('full'));sfx('err');vib(120);return false}}
- applyMode(S.type,true);if(S.type==='normal')musicStop();
+ applyMode(S.type,true);
  saveRoom();
  enterChat();return true}
 async function requestAccess(meta){
@@ -545,7 +569,7 @@ const M2={},P={},SEEN={};let ready=false,online=0,roomRef=null,mrq=null,PR={},LD
 function updCount(){const c=$('oc');if(c)c.textContent=online+'/'+(S.max||2)+' '+t('on')}
 function otherName(){const k=Object.keys(PR).filter(x=>x!==S.uid)[0];return k?(PR[k]&&PR[k].name)||'':''}
 const dayLbl=ts=>{const d=new Date(ts||Date.now()),n=new Date(),df=Math.round((new Date(n.toDateString())-new Date(d.toDateString()))/864e5);return df===0?t('today'):df===1?t('yday'):d.toLocaleDateString(L==='ar'?'ar-EG':'en',{day:'numeric',month:'long',year:'numeric'})};
-/* owner: approve / reject join requests (3 rejected attempts = blocked) */
+
 function showRq(){const o=$('rq');if(!RQ.length){o.classList.remove('on');return}const r=RQ[0];$('rqa').textContent=String(r.name||'?').trim().charAt(0).toUpperCase();$('rqt').textContent=r.name||'';$('rqx').textContent=t('rq')+(RQ.length>1?'  (+'+(RQ.length-1)+')':'');o.classList.add('on')}
 function approve(r){
  if(!db||!roomRef)return;
@@ -565,6 +589,7 @@ function reject(r){
  }catch(e){}}
 $('rqy').onclick=()=>{const r=RQ[0];if(r)approve(r)};
 $('rqno').onclick=()=>{const r=RQ[0];if(r)reject(r)};
+
 function enterChat(){
  roomRef=db.ref('rooms/'+S.room);ready=false;$('rbd').textContent=t('room')+' '+S.room;show('chat');
  try{if('Notification' in window&&Notification.permission==='default')Notification.requestPermission()}catch(e){}
@@ -574,46 +599,39 @@ function enterChat(){
    const nw=q.some(x=>!RQK[x.uid]);RQK={};q.forEach(x=>RQK[x.uid]=1);RQ=q;if(nw){sfx('join');vib([120,60,120])}showRq()})}
   const pr=roomRef.child('presence/'+S.uid);
   db.ref('.info/connected').on('value',s=>{if(s.val()){pr.onDisconnect().remove();pr.set({name:S.name,ts:Date.now()})}});
-  roomRef.child('presence').on('value',s=>{const o=online;PR=s.val()||{};online=Object.keys(PR).length;updCount();if(ready&&online>o&&o>0)sfx('join');if(ready&&online>o&&MV&&MV.src==='file'&&MV.by===S.uid&&MU.audio)shareStart()});
+  roomRef.child('presence').on('value',s=>{const o=online;PR=s.val()||{};online=Object.keys(PR).length;updCount();if(ready&&online>o&&o>0)sfx('join')});
   roomRef.child('typing').on('value',s=>{const v=s.val()||{};const o=Object.keys(v).filter(k=>k!==S.uid).map(k=>v[k])[0];
    $('tp').textContent=o?first(o.name)+' '+t(o.s==='r'?'recing':'typing'):'';$('ttl').classList.toggle('ty',!!o)});
   mrq=roomRef.child('messages').orderByChild('ts').limitToLast(200);
   mrq.on('child_added',s=>{const m=s.val();if(!m)return;
    if(!$('m_'+s.key)){const dk=new Date(m.ts||Date.now()).toDateString();if(dk!==LD){LD=dk;$('msgs').appendChild(E('div','dsep',dayLbl(m.ts)))}}
-   draw(s.key,m);scrollEnd();if(ready&&m.uid!==S.uid){chime(false);vib(40);notify(m)}markSeen()});
+   draw(s.key,m);scrollEnd();if(ready&&m.uid!==S.uid){chime(false);vib(40)}markSeen()});
   mrq.on('child_changed',s=>{const m=s.val();if(m)draw(s.key,m)});
   mrq.on('child_removed',s=>{const old=M2[s.key];const e=$('m_'+s.key);if(e)e.remove();delete M2[s.key];if(ready&&old&&old.uid!==S.uid){sfx('del');toast(first(old.name)+' '+t('deleted'))}});
   roomRef.child('messages').once('value').then(()=>{ready=true;scrollEnd();markSeen()});
+  
   if(S.type==='red'){
-   roomRef.child('music').once('value').then(s=>{if(!s.exists())roomRef.child('music').set({on:true,track:0,src:'gen',ts:Date.now()})});
-   roomRef.child('music').on('value',s=>{const v=s.val();if(!v)return;MV=v;if(typeof v.track==='number')MU.track=v.track;
-    if(v.src==='file'){if(MU.on)musicStop();
-     if(v.by===S.uid){if(!MU.audio){roomRef.child('music').update({on:false,src:'gen',by:null});return}if(v.on)filePlay();else MU.audio.pause()}
-     else{try{$('ra').muted=!v.on}catch(e){}}}
-    else{fileStop();if(v.on&&!MU.on)musicStart();else if(!v.on&&MU.on)musicStop()}
-    uiMusic()});
-   listenStream();
+   listenMusic();
    roomRef.child('theme').on('value',s=>{const v=s.val();if(v&&typeof v.light==='boolean'&&v.light!==document.body.classList.contains('light'))setTheme(v.light)})}
   listenCalls();
  }catch(e){console.warn(e);toast(t('conn'))}
 }
-/* seen receipts */
+
 function markSeen(){
  if(!roomRef||document.hidden||!$('chat').classList.contains('on'))return;
  for(const k in M2){const m=M2[k];if(m.uid!==S.uid&&!SEEN[k]&&!(m.seen&&m.seen[S.uid])){SEEN[k]=1;try{roomRef.child('messages/'+k+'/seen/'+S.uid).set(true)}catch(e){}}}}
 document.addEventListener('visibilitychange',markSeen);window.addEventListener('focus',markSeen);
-/* logout: long-press on room title */
+
 function logout(){
  stopTyping();
  try{endCall(true)}catch(e){}
- try{if(roomRef&&MV&&MV.src==='file'&&MV.by===S.uid)roomRef.child('music').update({on:false,src:'gen',by:null});fileStop()}catch(e){}
- try{if(roomRef){roomRef.child('presence/'+S.uid).remove();['presence','typing','music','calls','mstream/offer','requests','meta','theme'].forEach(n=>roomRef.child(n).off());roomRef.child('calls/ice').off()}if(mrq)mrq.off();db.ref('.info/connected').off()}catch(e){}
- mrq=null;roomRef=null;MV=null;MU.audio=null;MU.node=null;ready=false;online=0;PR={};S.room='';S.name='';S.owner=false;RQ=[];RQK={};
+ try{if(roomRef){roomRef.child('presence/'+S.uid).remove();['presence','typing','calls','mstream/offer','requests','meta','theme','sharedMusic'].forEach(n=>roomRef.child(n).off());roomRef.child('calls/ice').off()}if(mrq)mrq.off();db.ref('.info/connected').off()}catch(e){}
+ mrq=null;roomRef=null;MU.audio=null;MU.currentMusicId=null;ready=false;online=0;PR={};S.room='';S.name='';S.owner=false;RQ=[];RQK={};
  $('rq').classList.remove('on');$('wt').classList.remove('on');$('lo').classList.remove('on');
  $('msgs').textContent='';LD='';for(const k in M2)delete M2[k];for(const k in P)delete P[k];for(const k in SEEN)delete SEEN[k];
  clearBar();applyMode('normal');store.set('fc_sess','');$('nm').value=store.get('fc_name')||'';$('rid').value='';$('rbd').textContent='';$('tp').textContent='';$('ttl').classList.remove('ty');
  renderSaved();show('s1')}
-/* delete room permanently for everyone (owner only) */
+
 async function deleteRoom(){
  if(!S.owner||!S.room||!db)return;
  const r=S.room;
@@ -630,34 +648,140 @@ function scrollEnd(){try{const m=$('msgs');m.scrollTop=m.scrollHeight}catch(e){}
 const tm=ts=>{try{return new Date(ts||Date.now()).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}catch(e){return''}};
 const prev=m=>m.type==='img'?'📷':m.type==='audio'?'🎤':(m.text||'').slice(0,80);
 const seenByOther=m=>!!(m.seen&&Object.keys(m.seen).some(u=>u!==S.uid));
-function player(src,dur){const w=E('div','ply'),p=E('button','pp','▶'),bar=E('div','pb'),fl=E('i'),tt=E('span','pt',fmt(dur||0)),a=new Audio(src);bar.appendChild(fl);
- p.onclick=()=>{try{a.paused?a.play():a.pause()}catch(e){}};a.onplay=()=>p.textContent='⏸';a.onpause=()=>p.textContent='▶';a.ontimeupdate=()=>{if(a.duration&&isFinite(a.duration))fl.style.width=a.currentTime/a.duration*100+'%'};a.onended=()=>{p.textContent='▶';fl.style.width='0'};
- w.append(p,bar,tt);return w}
+
+/* ===== REACTIONS LOGIC ===== */
+const REACTIONS = ['❤️', '👍', '😂', '😮', '😢', '🙏'];
+let pressTimer = null;
+
+function showReactionPicker(msgId, rect) {
+    const picker = $('react-picker');
+    picker.innerHTML = '';
+    REACTIONS.forEach(emoji => {
+        const span = document.createElement('span');
+        span.textContent = emoji;
+        span.onclick = (e) => {
+            e.stopPropagation();
+            roomRef.child('messages/' + msgId + '/reactions/' + S.uid).get().then(snap => {
+                if (snap.val() === emoji) {
+                    roomRef.child('messages/' + msgId + '/reactions/' + S.uid).remove();
+                } else {
+                    roomRef.child('messages/' + msgId + '/reactions/' + S.uid).set(emoji);
+                }
+            });
+            picker.classList.remove('on');
+        };
+        picker.appendChild(span);
+    });
+    let left = rect.left;
+    if (left + 200 > window.innerWidth) left = window.innerWidth - 220;
+    if (left < 10) left = 10;
+    
+    picker.style.left = left + 'px';
+    picker.style.top = (rect.top - 55) + 'px';
+    picker.classList.add('on');
+}
+
+document.addEventListener('click', (e) => {
+    if (!$('react-picker').contains(e.target)) $('react-picker').classList.remove('on');
+});
+
+function player(src,dur){
+ const w=E('div','ply'),p=E('button','pp','▶'),bar=E('div','pb'),fl=E('i'),tt=E('span','pt',fmt(dur||0));
+ const a=new Audio();
+ a.src=src;
+ a.preload='metadata';
+ a.onerror=()=>{console.error('Audio load failed');toast('تعذر تشغيل الصوت');};
+ bar.appendChild(fl);
+ p.onclick=()=>{try{a.paused?a.play():a.pause()}catch(e){}};
+ a.onplay=()=>p.textContent='⏸';
+ a.onpause=()=>p.textContent='▶';
+ a.ontimeupdate=()=>{if(a.duration&&isFinite(a.duration))fl.style.width=(a.currentTime/a.duration*100)+'%'};
+ a.onended=()=>{p.textContent='▶';fl.style.width='0'};
+ w.append(p,bar,tt);return w;
+}
+
 function draw(k,m){
  M2[k]=m;let el=$('m_'+k);
  if(!el){el=E('div','msg');el.id='m_'+k;$('msgs').appendChild(el);bind(el,k)}
  const mine=m.uid===S.uid;el.className='msg '+(mine?'me':'them');el.textContent='';
  const b=E('div','bub');el.appendChild(b);
+
  if(!mine)b.appendChild(E('div','nm',m.name||''));
  if(m.reply){const q=E('div','qt');q.appendChild(E('b','',m.reply.name));q.appendChild(E('span','',m.reply.text));q.onclick=e=>{e.stopPropagation();jump(m.reply.id)};b.appendChild(q)}
  if(m.type==='img'){const i=new Image();i.src=m.data;i.className='im';i.onclick=()=>zoom(m.data);b.appendChild(i);if(m.text)b.appendChild(E('div','tx',m.text))}
  else if(m.type==='audio')b.appendChild(player(m.data,m.dur));
  else b.appendChild(E('div','tx',m.text||''));
+ 
+ if(m.reactions){
+     const rDiv=E('div','reacts');
+     const counts={};
+     for(const uid in m.reactions){
+         const emo=m.reactions[uid];
+         if(!counts[emo])counts[emo]={count:0, isMe:false};
+         counts[emo].count++;
+         if(uid===S.uid) counts[emo].isMe=true;
+     }
+     for(const emo in counts){
+         const badge=E('div','react-badge'+(counts[emo].isMe?' me':''));
+         badge.innerHTML=`<span>${emo}</span><span class="rname">${counts[emo].count}</span>`;
+         rDiv.appendChild(badge);
+     }
+     b.appendChild(rDiv);
+ }
+
  const f=E('div','ft');f.appendChild(E('span','',(m.edited?'('+t('edited')+') ':'')+tm(m.ts)));
  if(mine){const sn=!P[k]&&seenByOther(m);const tk=E('span','tk'+(sn?' sn':''),P[k]?'🕓':(sn?'✓✓':'✓'));f.appendChild(tk)}
  b.appendChild(f);
- const mb=E('button','mb','⋯');mb.onclick=e=>{e.stopPropagation();const r=mb.getBoundingClientRect();menu(k,r.left,r.bottom)};b.appendChild(mb);
+ const mb=E('button','mb','⋯');mb.onclick=e=>{e.stopPropagation();const r=b.getBoundingClientRect();menu(k,r.left,r.bottom)};b.appendChild(mb);
 }
+
 function jump(id){const e=$('m_'+id);if(!e)return;e.scrollIntoView({behavior:'smooth',block:'center'});e.classList.add('flash');setTimeout(()=>e.classList.remove('flash'),1300)}
+
 function bind(el,k){
- let sx=0,sy=0,dx=0,lp=0,sw=false;
- el.addEventListener('touchstart',e=>{const p=e.touches[0];sx=p.clientX;sy=p.clientY;dx=0;sw=false;clearTimeout(lp);lp=setTimeout(()=>{lp=0;vib(15);menu(k,sx,sy)},480)},{passive:true});
- el.addEventListener('touchmove',e=>{const p=e.touches[0],mx=p.clientX-sx,my=p.clientY-sy;if(Math.abs(mx)>10||Math.abs(my)>10)clearTimeout(lp);
-  if(Math.abs(mx)>12&&Math.abs(my)<24){sw=true;dx=Math.max(-80,Math.min(80,mx));const b=el.firstChild;if(b){b.style.transition='none';b.style.transform='translateX('+dx+'px)'}}},{passive:true});
- el.addEventListener('touchend',()=>{clearTimeout(lp);const b=el.firstChild;if(b){b.style.transition='transform .25s';b.style.transform=''}if(sw&&Math.abs(dx)>=60){vib(20);setReply(k)}sw=false});
- el.addEventListener('contextmenu',e=>{e.preventDefault();menu(k,e.clientX,e.clientY)});
- el.addEventListener('dblclick',()=>setReply(k));
+ let sx=0, sy=0, dx=0, sw=false;
+ 
+ const startPress = (e) => {
+     if(e.target.closest('.mb') || e.target.closest('.im') || e.target.closest('.pp') || e.target.closest('.qt')) return;
+     const p = e.touches ? e.touches[0] : e;
+     sx = p.clientX; sy = p.clientY; dx = 0; sw = false;
+     pressTimer = setTimeout(() => {
+         vib(30);
+         const rect = el.querySelector('.bub').getBoundingClientRect();
+         showReactionPicker(k, rect);
+     }, 500);
+ };
+
+ const endPress = () => {
+     clearTimeout(pressTimer);
+ };
+
+ const movePress = (e) => {
+     const p = e.touches ? e.touches[0] : e;
+     const mx = p.clientX - sx, my = p.clientY - sy;
+     if(Math.abs(mx)>10 || Math.abs(my)>10) {
+         clearTimeout(pressTimer);
+         if(Math.abs(mx)>12 && Math.abs(my)<24){
+             sw=true; dx=Math.max(-80,Math.min(80,mx));
+             const b=el.firstChild;
+             if(b){b.style.transition='none';b.style.transform='translateX('+dx+'px)'}
+         }
+     }
+ };
+
+ el.addEventListener('pointerdown', startPress);
+ el.addEventListener('pointerup', endPress);
+ el.addEventListener('pointerleave', endPress);
+ el.addEventListener('pointermove', movePress);
+ el.addEventListener('touchend', () => {
+     clearTimeout(pressTimer);
+     const b=el.firstChild;
+     if(b){b.style.transition='transform .25s';b.style.transform=''}
+     if(sw && Math.abs(dx)>=60){vib(20);setReply(k)}
+     sw=false;
+ });
+ el.addEventListener('dblclick', () => setReply(k));
 }
+
 let menuT=0;
 function menu(k,x,y){const m=M2[k];if(!m)return;const mn=$('menu');mn.textContent='';const mine=m.uid===S.uid;
  const add=(ic,tx,fn,dg)=>{const b=E('button',dg?'dg':'');b.append(E('span','',ic),E('span','',tx));b.onclick=()=>{closeMenu();fn()};mn.appendChild(b)};
@@ -676,7 +800,6 @@ function startEdit(k){const m=M2[k];if(!m)return;S.reply=null;S.edit=k;setBar(tr
 function delMsg(k){sfx('del');try{roomRef.child('messages/'+k).remove()}catch(e){}}
 $('subc').onclick=clearBar;
 function grow(){const i=$('ti');i.style.height='auto';i.style.height=Math.min(110,i.scrollHeight)+'px';updBtns()}
-/* typing / recording status */
 let tpT=0,tpOn=0;
 function setTyping(st){if(!roomRef)return;try{const r=roomRef.child('typing/'+S.uid);if(st){r.onDisconnect().remove();r.set({name:S.name,s:st})}else r.remove()}catch(e){}}
 function stopTyping(){clearTimeout(tpT);if(tpOn){tpOn=0;setTyping(0)}}
@@ -696,13 +819,13 @@ function sendText(){if(mr&&mr.state==='recording'){mr.stop();return}
  if(S.img){push({type:'img',data:S.img,text:v});clearBar();return}
  if(!v)return;push({type:'text',text:v});clearBar();$('ti').focus();
 }
-/* image */
 $('at').onclick=()=>$('af').click();
 $('af').onchange=e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
  const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{try{const s=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);const d=c.toDataURL('image/jpeg',.75);
   if(d.length>700000){toast(t('big'));return}S.img=d;S.edit=null;setBar(true,'📷',S.reply?S.reply.text:'',d)}catch(x){toast(t('big'))}};im.src=r.result};r.readAsDataURL(f)};
 function zoom(src){$('zi').src=src;$('zd').href=src;$('zoom').classList.add('on')}
 $('zoom').onclick=e=>{if(e.target.id!=='zd')$('zoom').classList.remove('on')};
+
 /* voice note */
 let mr=null,chunks=[],rt0=0,rti=null,rcancel=false,rstream=null;
 function updBtns(){if(mr&&mr.state==='recording')return;const has=$('ti').value.trim()||S.img||S.edit;$('send').style.display=has?'':'none';$('mic').style.display=has?'none':''}
@@ -713,19 +836,39 @@ function waveStart(){const w=$('wave');w.textContent='';WV=[];for(let i=0;i<48;i
  const d=new Uint8Array(256);clearInterval(rwi);rwi=setInterval(()=>{let m=0;if(ran){ran.getByteTimeDomainData(d);for(let i=0;i<d.length;i++)m=Math.max(m,Math.abs(d[i]-128))}WV.push(Math.min(1,m/70));if(WV.length>48)WV.shift();const k=w.children,off=48-WV.length;for(let i=0;i<48;i++){k[i].style.height=(3+(i<off?0:WV[i-off])*26)+'px'}},70)}
 $('mic').onclick=async()=>{
  if(mr&&mr.state==='recording'){mr.stop();return}
- try{rstream=await navigator.mediaDevices.getUserMedia({audio:true});mr=new MediaRecorder(rstream);chunks=[];rcancel=false;
+ try{rstream=await navigator.mediaDevices.getUserMedia({audio:true});
+  const options = { mimeType: 'audio/webm;codecs=opus' };
+  mr = new MediaRecorder(rstream, options);
+  chunks=[];rcancel=false;
   mr.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
   mr.onstop=()=>{clearInterval(rti);clearInterval(rwi);try{rsrc.disconnect()}catch(e){}recUI(false);stopTyping();rcancel?sfx('del'):sfx('re');try{rstream.getTracks().forEach(x=>x.stop())}catch(e){}if(rcancel)return;const dur=Math.round((Date.now()-rt0)/1000);
-   const rd=new FileReader();rd.onload=()=>{if(rd.result.length>450000){toast(t('big'));return}push({type:'audio',data:rd.result,dur});S.reply=null;setBar(false)};rd.readAsDataURL(new Blob(chunks,{type:mr.mimeType||'audio/webm'}))};
+   const rd=new FileReader();rd.onload=()=>{
+    if(rd.result.length>600000){toast('التسجيل طويل جداً');return;}
+    push({type:'audio',data:rd.result,dur});S.reply=null;setBar(false)
+   };
+   const blob = new Blob(chunks, { type: 'audio/webm;codecs=opus' });
+   rd.readAsDataURL(blob);
+  };
   mr.start();sfx('rs');rt0=Date.now();recUI(true);waveStart();$('rt').textContent='0:00';clearTimeout(tpT);tpOn=1;setTyping('r');
   rti=setInterval(()=>{const s=(Date.now()-rt0)/1000;$('rt').textContent=fmt(s);if(s>=45&&mr.state==='recording')mr.stop()},250)
  }catch(e){toast(t('micerr'))}};
 $('rcx').onclick=()=>{rcancel=true;try{if(mr&&mr.state==='recording')mr.stop()}catch(e){}};
 
-/* ---------- WebRTC calls (1-on-1, Firebase signaling) ---------- */
+/* ---------- WebRTC calls (Updated with ExpressTurn) ---------- */
 let pc=null,lstream=null,pend=[],ctI=null,ctS=0,curCall=null;
 const cs={swap:false,x:0,y:84,face:'user',spk:true};
 const cref=()=>roomRef.child('calls');
+
+const RTC = {
+    iceServers: [
+        { urls: 'stun:stun.l.google.com:19302' },
+        { urls: 'stun:stun.relay.metered.ca:80' },
+        { urls: 'turn:free.expressturn.com:3478', username: '000000002112708630', credential: 'mioypVFr79OO1sbLuEy+Bi9yCR0=' },
+        { urls: 'turn:free.expressturn.com:3478?transport=tcp', username: '000000002112708630', credential: 'mioypVFr79OO1sbLuEy+Bi9yCR0=' }
+    ],
+    iceCandidatePoolSize: 10
+};
+
 function layout(){const rv=$('rv'),lv=$('lv'),big=cs.swap?lv:rv,pip=cs.swap?rv:lv;
  big.className='big';pip.className='pip';big.style.left=big.style.top=big.style.right='';
  pip.style.right='auto';pip.style.left=cs.x+'px';pip.style.top=cs.y+'px';
@@ -737,7 +880,6 @@ let dr=null;
   cs.x=Math.min(Math.max(4,dr.ox+dx),innerWidth-v.offsetWidth-4);cs.y=Math.min(Math.max(4,dr.oy+dy),innerHeight-v.offsetHeight-4);v.style.left=cs.x+'px';v.style.top=cs.y+'px'});
  v.addEventListener('pointerup',()=>{if(dr&&!dr.m&&v.classList.contains('pip')){cs.swap=!cs.swap;layout()}dr=null});
  v.addEventListener('pointercancel',()=>{dr=null})});
-/* NOTE: mkPC no longer clears `pend`, so ICE candidates that arrive before the callee presses "accept" are kept */
 function mkPC(){pc=new RTCPeerConnection(RTC);
  pc.onicecandidate=e=>{if(e.candidate){try{cref().child('ice').push({from:S.uid,c:e.candidate.toJSON()})}catch(x){}}};
  pc.ontrack=e=>{try{$('rv').srcObject=e.streams[0]}catch(x){}};
@@ -797,27 +939,30 @@ $('cf').onclick=async()=>{
  }catch(e){console.warn(e);toast(t('cerr'))}};
 window.addEventListener('beforeunload',()=>{try{if(pc)cref().remove()}catch(e){}});
 applyLang();applyMode('normal');updBtns();
-/* install-app message (first time only) */
-let dip=null,insShown=false;
-const standalone=()=>{try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}};
-function showInstall(ios){if(insShown||store.get('fc_inst')||standalone())return;insShown=true;
- $('inx').textContent=t(ios?'inxi':'inx');$('iny').style.display=ios?'none':'';$('inn').textContent=t(ios?'ok':'later');$('ins').classList.add('on')}
-function closeInstall(){store.set('fc_inst','1');$('ins').classList.remove('on')}
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();dip=e;showInstall(false)});
-window.addEventListener('appinstalled',closeInstall);
-$('iny').onclick=async()=>{closeInstall();if(dip){try{dip.prompt();await dip.userChoice}catch(e){}dip=null}};
-$('inn').onclick=closeInstall;
-if(/iphone|ipad|ipod/i.test(navigator.userAgent))setTimeout(()=>showInstall(true),1200);
-/* PWA (auto-updates to the newest version) + auto-resume last session */
-if('serviceWorker' in navigator){
- const hadCtl=!!navigator.serviceWorker.controller;let rl=false;
- navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!hadCtl||rl||S.room)return;rl=true;location.reload()});
- addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{try{r.update()}catch(e){}}).catch(()=>{}))}
-try{const ss=JSON.parse(store.get('fc_sess')||'null');if(ss&&ss.room&&ss.name&&okRoom(ss.room))setTimeout(()=>quickJoin(ss),250)}catch(e){}
-</script>
 
-<script>
-/* ===== Red Room: Question Roulette (synced for both users via Firebase) ===== */
+/* ---------- Red Room Extras: Toggle, Hearts, Roulette ---------- */
+const tglRl = $('tgl_rl');
+const rlBar = $('rl');
+if(tglRl && rlBar) {
+    tglRl.onclick = () => {
+        const isHidden = rlBar.style.display === 'none';
+        rlBar.style.display = isHidden ? 'flex' : 'none';
+        tglRl.textContent = isHidden ? '👁️' : '🎲';
+    };
+}
+
+function hearts(){
+    if(!document.body.classList.contains('red') || document.hidden || document.querySelectorAll('.ht').length > 22) return;
+    const h = E('span','ht', ['❤','♥','💗','💖','✨'][Math.random()*5|0]);
+    h.style.left = Math.random()*100 + 'vw';
+    h.style.fontSize = (12 + Math.random()*22) + 'px';
+    h.style.animationDuration = (7 + Math.random()*7) + 's';
+    h.onanimationend = () => h.remove();
+    document.body.appendChild(h);
+}
+setInterval(hearts, 650);
+
+/* ===== Red Room: Question Roulette ===== */
 (function(){
 const Q=`إيه أول حاجة لفتت انتباهك فيا فعلياً؟
 إمتى بالضبط حسيت إنك "وقعت" فيا؟
@@ -1012,29 +1157,6 @@ const Q=`إيه أول حاجة لفتت انتباهك فيا فعلياً؟
 لو خيروك: نعيش في عالم خيالي، أو نغير العالم الحقيقي مع بعض؟
 لو خيروك: أكون آخر شخص في حياتك، أو أول شخص في حياتي؟`.split('\n').map(s=>s.trim()).filter(Boolean);
 
-/* ---------- styles ---------- */
-const st=document.createElement('style');
-st.textContent=`
-#rl{display:none;align-items:center;gap:8px}
-body.red #rl{display:flex}
-#rlb{flex:none;width:44px;height:44px;border-radius:14px;font-size:20px;background:linear-gradient(135deg,var(--ac),var(--ac2));border:0;color:#fff}
-#rlw{flex:1;min-width:0;min-height:48px;border-radius:14px;border:1px solid var(--bd);background:var(--bg2);display:flex;align-items:center;justify-content:center;padding:6px 12px;cursor:pointer;overflow:hidden;box-shadow:inset 0 0 14px color-mix(in srgb,var(--ac) 25%,transparent);transition:border-color .2s,box-shadow .3s}
-#rlt{width:100%;text-align:center;font-size:13px;font-weight:700;line-height:1.35;color:var(--tx)}
-#rlt .it{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;animation:rlin .12s ease-out}
-#rlt.fin .it{display:block;-webkit-line-clamp:unset;color:var(--ac);animation:rlfin .5s cubic-bezier(.2,1.4,.4,1)}
-#rlt.idle .it{color:var(--mu);font-weight:600}
-@keyframes rlin{from{opacity:0;transform:translateY(-14px)}}
-@keyframes rlfin{from{opacity:0;transform:scale(.8)}}
-@keyframes rlsp{to{transform:rotate(360deg)}}
-#rl.spin #rlw{border-color:var(--ac);box-shadow:0 0 18px var(--ac)}
-#rl.spin #rlb{animation:rlsp .5s linear infinite}
-`;
-document.head.appendChild(st);
-
-/* ---------- DOM (inside the chat header, visible only in the red room) ---------- */
-const bar=document.createElement('div');bar.id='rl';
-bar.innerHTML='<button class="ic" id="rlb" aria-label="roulette">🎲</button><div id="rlw"><div id="rlt" class="idle"></div></div>';
-document.getElementById('hd').appendChild(bar);
 const rlt=document.getElementById('rlt');
 const IDLE='🎲 اضغط عشان نلف السؤال';
 
@@ -1042,15 +1164,14 @@ function show(txt,cls){rlt.className=cls||'';rlt.textContent='';const s=document
 function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function beep(i,n){try{if(typeof S!=='undefined'&&!S.sound)return;const c=ac();if(!c)return;tone(420+(i/n)*520,c.currentTime,.06,'triangle',.05)}catch(e){}}
 
-/* ---------- spin animation (same seed => identical on both phones) ---------- */
 let ref=null,rf=null,first=true,busy=false,lastId=0,timer=null;
 function animate(v){
- busy=true;bar.classList.add('spin');
+ busy=true;rlBar.classList.add('spin');
  const r=rng(v.seed),n=Q.length,steps=26+(r()*8|0);let i=0;
  const mine=v.by===S.uid;
  const tick=()=>{
   if(i>=steps){
-   show(Q[v.idx%n],'fin');bar.classList.remove('spin');busy=false;
+   show(Q[v.idx%n],'fin');rlBar.classList.remove('spin');busy=false;
    try{vib([30,40,30]);sfx('conn')}catch(e){}
    if(mine){try{push({type:'text',text:'🎲 '+Q[v.idx%n],noReply:true})}catch(e){}}
    return}
@@ -1065,7 +1186,7 @@ function attach(){
   if(!v)return;
   if(f){lastId=v.id;show(Q[v.idx%Q.length],'fin');return}
   if(v.id===lastId)return;lastId=v.id;animate(v)})}
-function detach(){try{if(ref)ref.off()}catch(e){}ref=null;clearTimeout(timer);busy=false;bar.classList.remove('spin');lastId=0;show(IDLE,'idle')}
+function detach(){try{if(ref)ref.off()}catch(e){}ref=null;clearTimeout(timer);busy=false;rlBar.classList.remove('spin');lastId=0;show(IDLE,'idle')}
 
 function spin(){
  if(busy||!ref)return;
@@ -1075,13 +1196,28 @@ document.getElementById('rlb').onclick=spin;
 document.getElementById('rlw').onclick=spin;
 show(IDLE,'idle');
 
-/* watch room changes (enter / leave red room) */
 setInterval(()=>{
  const on=!!(roomRef&&S.type==='red');
  if(on&&roomRef!==rf){detach();rf=roomRef;attach()}
  else if(!on&&rf){detach();rf=null}
 },500);
 })();
+
+let dip=null,insShown=false;
+const standalone=()=>{try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}};
+function showInstall(ios){if(insShown||store.get('fc_inst')||standalone())return;insShown=true;
+ $('inx').textContent=t(ios?'inxi':'inx');$('iny').style.display=ios?'none':'';$('inn').textContent=t(ios?'ok':'later');$('ins').classList.add('on')}
+function closeInstall(){store.set('fc_inst','1');$('ins').classList.remove('on')}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();dip=e;showInstall(false)});
+window.addEventListener('appinstalled',closeInstall);
+$('iny').onclick=async()=>{closeInstall();if(dip){try{dip.prompt();await dip.userChoice}catch(e){}dip=null}};
+$('inn').onclick=closeInstall;
+if(/iphone|ipad|ipod/i.test(navigator.userAgent))setTimeout(()=>showInstall(true),1200);
+if('serviceWorker' in navigator){
+ const hadCtl=!!navigator.serviceWorker.controller;let rl=false;
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!hadCtl||rl||S.room)return;rl=true;location.reload()});
+ addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{try{r.update()}catch(e){}}).catch(()=>{}))}
+try{const ss=JSON.parse(store.get('fc_sess')||'null');if(ss&&ss.room&&ss.name&&okRoom(ss.room))setTimeout(()=>quickJoin(ss),250)}catch(e){}
 </script>
 </body>
 </html>
