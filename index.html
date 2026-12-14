@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <title>Farhoud Chat</title>
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0e1322">
-<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Farhoud Chat">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="apple-touch-icon" href="icon-192.png">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0e1322">
+<meta name="mobile-web-app-capable" content="yes">
 <link rel="icon" href="icon-192.png">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -410,10 +410,10 @@ const RTC={
  iceServers:[
   {urls:'stun:stun.l.google.com:19302'},
   {urls:'stun:stun.relay.metered.ca:80'},
-  {urls:'turn:YOUR_APP.relay.metered.ca:80',username:'YOUR_USERNAME',credential:'YOUR_CREDENTIAL'},
-  {urls:'turn:YOUR_APP.relay.metered.ca:80?transport=tcp',username:'YOUR_USERNAME',credential:'YOUR_CREDENTIAL'},
-  {urls:'turn:YOUR_APP.relay.metered.ca:443',username:'YOUR_USERNAME',credential:'YOUR_CREDENTIAL'},
-  {urls:'turns:YOUR_APP.relay.metered.ca:443?transport=tcp',username:'YOUR_USERNAME',credential:'YOUR_CREDENTIAL'}
+  {urls:'turn:YOUR_APP.relay.metered.ca:80',username:'YOUR_USERNAME',credential:'YOUR_PASSWORD'},
+  {urls:'turn:YOUR_APP.relay.metered.ca:80?transport=tcp',username:'YOUR_USERNAME',credential:'YOUR_PASSWORD'},
+  {urls:'turn:YOUR_APP.relay.metered.ca:443',username:'YOUR_USERNAME',credential:'YOUR_PASSWORD'},
+  {urls:'turns:YOUR_APP.relay.metered.ca:443?transport=tcp',username:'YOUR_USERNAME',credential:'YOUR_PASSWORD'}
  ],
  iceCandidatePoolSize:4
 };
@@ -814,6 +814,274 @@ if('serviceWorker' in navigator){
  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!hadCtl||rl||S.room)return;rl=true;location.reload()});
  addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{try{r.update()}catch(e){}}).catch(()=>{}))}
 try{const ss=JSON.parse(store.get('fc_sess')||'null');if(ss&&ss.room&&ss.name&&okRoom(ss.room))setTimeout(()=>quickJoin(ss),250)}catch(e){}
+</script>
+
+<script>
+/* ===== Red Room: Question Roulette (synced for both users via Firebase) ===== */
+(function(){
+const Q=`إيه أول حاجة لفتت انتباهك فيا فعلياً؟
+إمتى بالضبط حسيت إنك "وقعت" فيا؟
+إيه أكتر موقف محرج حصلك معايا في بداية تعارفنا؟
+لو تقدر ترجع لأول يوم عرفتنا، هتغير إيه؟
+هل كان في سر مخبيه عني في أول شهور علاقتنا؟
+إيه أول حاجة فكرت فيها لما شفتني لأول مرة؟
+هل ندمت على أي خطوة عملتها في البداية؟
+إيه اللقطة اللي بتفضل ترجع لها في خيالك من ذكرياتنا؟
+مين فينا كان بيخبي مشاعره أكتر في الأول؟
+إيه الحاجة اللي كنت فاكرها عني وطلعت عكسها تماماً؟
+لو شفنا بعض لأول مرة النهاردة، هتتعرف عليا بنفس الطريقة؟
+إيه أكتر حاجة كنت بتخاف منها لما كنا بنتعرف؟
+هل في مرة فكرت تبطل العلاقة ورجعت في آخر لحظة؟
+إيه أول هدية عملتهالي وحسيت إني ما قدّرتهاش؟
+إمتى حسيت لأول مرة إن العلاقة دي "جدية"؟
+هل في كلمة قلتها ليا في الأول لسه فاكرها؟
+إيه أكتر حاجة جننتك فيا في أول شهر؟
+لو كان عندك آلة زمن، هتغير إيه في قصة حبنا؟
+هل كنت بتراقبني من غير ما أحس في البداية؟
+إيه الذكرى اللي لو ضاعت، هتحس إن جزء من حبنا ضاع؟
+إيه أكتر حاجة في شكلي بتجننك وتفقدك تركيزك؟
+إيه اللبس اللي بتحب تشوفني بيه أكتر من أي حاجة تانية؟
+لو هتوصفني في 3 كلمات بس، هتقول إيه؟
+إيه الحركة البسيطة اللي بعملها وبتخليك تقع فيا تاني؟
+ريحتي المفضلة عندك إيه؟
+هل في حاجة في شكلي تتمنى أغيرها؟ (بصراحة تامة)
+إمتى شوفتني فيه وحسيت إني أجمل حاجة في الدنيا؟
+إيه أكتر حاجة بتغير في نظرتك ليا لما أكون متحمس/ة؟
+لو كان لازم تختار صفة واحدة فيا تعيش بيها للأبد، هتكون إيه؟
+إيه اللقطة اللي بتصورني فيها وبتحفظها في هاتفك سراً؟
+هل بتفضلني طبيعي من غير مكياج/ترتيب، ولا متأنق/ة؟
+إيه أكتر حاجة بتعملها وبتحس إنها بتزيد من جاذبيتك؟
+لو غيرت تسريحة شعري، هتلاحظ؟
+إيه النظرة اللي بتبصها ليا وبتخلي قلبي يدق بسرعة؟
+هل في مرة شوفتني فيها وحسيت إنك محظوظ/ة بيّا؟
+إيه أكتر حاجة بتعجبك في صوتي؟
+لو كان في مسابقة لأجمل ابتسامة، هتقيم ابتسامتي بكام؟
+إيه الحاجة اللي بتعملها وبتحس إنها "مغناطيس" ليك؟
+إمتى آخر مرة حدّثت فيها نفسك إنك محظوظ/ة بيّا؟
+إمتى حسيت إنك أقرب حاجة ليا في حياتك؟
+إيه أكتر حاجة رومانسية عملتها وعجبتك جداً؟
+لو كتبنا رسالة لبعض ونفتحها بعد 5 سنين، هتكتب إيه؟
+إيه الحلم اللي بتخاف تقولهولحد غيري؟
+إزاي بتحب أتصرف معاك لما تكون زعلان/ة؟
+إيه أكتر حاجة بتخليك تحس بالأمان معايا؟
+لو الدنيا وقفت، إيه آخر حاجة هتقولها ليا؟
+إيه اللحظة اللي حسيت فيها إننا "فريق واحد" لا يهزم؟
+هل في مرة بكيت فيها بسببي (من الفرح أو الزعل)؟
+إيه أكتر تضحية عملتها عشان علاقتنا من غير ما تحسّسني؟
+إزاي عارف/ة إني بحبك غير بكلمة "بحبك"؟
+إيه الحاجة اللي بعملها وبتخليك تحس إنك محبوب/ة بجنون؟
+لو كان في حاجة عايز تقولها ليا ومش لاقي/ة الجرأة، إيه هي؟
+إيه أكتر حاجة بتخاف تخسرها في علاقتنا دي؟
+هل بتعتقد إن حبنا زاد مع الوقت ولا قلّ؟
+إيه الشيء اللي بتعمله معايا ومحدش غيرك يعرفه؟
+إمتى آخر مرة حسيت فيها إنك "محتاج/ة" ليا جداً؟
+إيه أكتر حاجة بتندم إنك ما عملتهاش معايا؟
+لو كان عندك قوة تمسح أي ذكرى حزينة من حياتنا، هتختار إيه؟
+إيه أكتر حاجة مجنونة ممكن نعملها معاً لو مفيش حد هيعرف؟
+لو عندنا ليلة كاملة في مكان مهجور، هتعمل إيه؟
+إيه السر اللي مخبيه عني من زمان وخايف/ة أعرفه؟
+لو هتقبّلني في مكان غريب ومفاجئ، هيبقى فين؟
+إيه أكتر حاجة بتغير في مزاجك لما نكون لوحدنا؟
+هل في مرة تخيلتني فيها في موقف خيالي مجنون؟
+إيه أكتر حاجة "شقية" عملتها في حياتك عموماً؟
+لو كان في كاميرا مخبية بتصورنا، إيه أكتر مشهد هيفضحنا؟
+إيه الحاجة اللي بتعملها وبتعرف إني هزعل منها بس بتعملها برضه؟
+لو كان لازم نبدل أدوارنا ليوم واحد، إيه أكتر حاجة هتعملها؟
+هل في مرة كذبت عليا كذبة بيضاء عشان تضحكني أو تفرحني؟
+إيه أكتر حاجة بتعملها وبتحس إنها "ممنوعة" بس بتحبها؟
+لو كان عندك تصريح بعمل أي حاجة لمدة 24 ساعة، هتعمل إيه معايا؟
+إيه أكتر حاجة بتعملها عشان تغيّرني؟
+هل في مرة حسيت إنك "بتتحكم" فيا من غير ما أحس؟
+إيه أكتر حاجة بتعملها وبتقول لنفسك "يا خبر، دي عملتها إزاي"؟
+لو كان لازم نهرب من البلد مع بعض دلوقتي، هتوديني فين؟
+إيه أكتر حاجة بتعملها عشان تلفت انتباهي لما أكون مشغول/ة؟
+هل في حاجة طلبتها مني ورفضتها ولسه زعلان/ة منها؟
+إيه أكتر حاجة مجنونة مستعد/ة تعملها عشان تثبت حبك؟
+إيه الحاجة اللي بتفكر فيها عني وأنا نايم/ة؟
+هل في موقف حسيت فيه إنك بتغير عليا بس ما قولتش؟
+إيه أكتر حاجة بتخاف منها في المستقبل بينا؟
+لو في حاجة عايز تغيرها فيا، هتبقى إيه؟ (بكل صراحة)
+هل في حلم معين بتكرر فيه شوفتي؟
+إيه الحاجة اللي بتعملها لوحدك وبتفتكرني فيها؟
+هل في مرة حسيت إنك بتكذب عليا عشان تحمي مشاعري؟
+إيه أكتر حاجة بتندم إنك ما قولتهاش ليا؟
+هل في شخص من ماضيك لسه بتفكر فيه أحياناً؟ (بصراحة تامة)
+إيه أكتر حاجة بتعجبك في شخصيتي وما توقعتهاش؟
+هل في مرة حسيت إنك "بتتصنع" معايا عشان تعجبني؟
+إيه الحاجة اللي بتخبيها عن أهلك أو أصحابك بسببي؟
+هل في مرة حسيت إن علاقتنا "مهددة" وحسيت بالخوف؟
+إيه أكتر حاجة بتعملها عشان تخفي ضعفك قدامي؟
+هل في سر من أسرار عائلتك ما قولتهوش ليا لسه؟
+إيه الحاجة اللي بتعملها وبتحس بالذنب بعدها؟
+هل في مرة حسيت إني "مش كفاية" بالنسبة لك؟
+إيه أكتر حاجة بتتمنى أعرفها عنك من غير ما أسأل؟
+هل في مرة حسيت إنك بتحبني أكتر مما أحبك؟
+إيه الحاجة اللي لو عرفتها عني، ممكن تغير نظرتك ليا تماماً؟
+إيه أول حاجة عايز تعملها لما نعيش معاً بشكل رسمي؟
+إزاي بتتخيل شكل يومنا العادي بعد 10 سنين؟
+إيه المكان اللي بتتمنى نسافر له لوحدنا وننعزل فيه؟
+لو رزقنا بطفل، إيه الصفة اللي تتمنى ياخدها مني؟
+إيه الحلم المشترك اللي عايزنا نحققه قبل ما نموت؟
+هل بتخاف من فكرة الالتزام الدائم، وليه؟
+إيه أكتر حاجة بتتمنى نطوّرها في علاقتنا مستقبلاً؟
+لو كان عندنا بيت، إيه الغرفة اللي هتكون "مملكتك" إنت بس؟
+إيه التقليد الجديد اللي تتمنى نبدأه من دلوقتي؟
+هل بتتخيلنا إحنا الاتنين كبار في السن وإحنا متمسكين ببعض؟
+إيه أكتر حاجة بتخاف إن الزمن يغيرها فينا؟
+لو كان في تحدي كبير في المستقبل، إزاي هتواجهه معايا؟
+إيه المهنة أو الحلم اللي تتمنى أدعمك فيه بغض النظر عن أي حاجة؟
+هل تفضل نعيش في مدينة صاخبة ولا هدوء الريف مع بعض؟
+إيه الحاجة اللي بتتمنى نعلّمها لأولادنا مستقبلاً؟
+لو كان لازم نضحي بحاجة من أحلامنا عشان التاني، هتضحي بإيه؟
+إيه أكتر حاجة بتتمنى نحتفل بيها كل سنة؟
+هل في خطة معينة لمستقبلنا ما عرفتهاش لسه؟
+إيه الشيء اللي تتمنى نشتريه معاً كأول اقتناء كبير؟
+لو كان المستقبل كتاب، إيه عنوان الفصل الجاي في حياتنا؟
+إيه أكتر موقف ضحكت فيه عليا بس من جواك؟
+هل في مرة لبست حاجة عشان تعجبني وندمت عليها فوراً؟
+إيه أكتر حاجة سخيفة عملتها عشان تلفت انتباهي؟
+لو شوفتني بعمل حاجة غريبة جداً لوحدي، هتقول إيه؟
+إيه أكتر حاجة بتعصّبك فيا بس بتسامحني فيها عشان بحبك؟
+هل في مرة نسيت فيها حاجة مهمة جداً بينا وحاولت تداريها؟
+إيه أكتر حاجة محرجة حصلتلك في وجود أهلي أو أصحابي؟
+هل في مرة قلت "بحبك" بالغلط أو في وقت غلط؟
+إيه أكتر حاجة عملتها وندمت عليها بعدها بـ 5 دقايق؟
+لو كان في فيلم كوميدي عن علاقتنا، مين الممثل اللي هيمثلك؟
+إيه أكتر حاجة سخيفة اتخانقنا عليها؟
+هل في مرة حاولت تطبخلي/تعمللي حاجة وطلعت كارثة؟
+إيه أكتر حاجة بتعملها وبتحس إنها "طفولية" بس بتعملها معايا؟
+هل في مرة ضحكت على نكتة سخيفة مني عشان متزعلش؟
+إيه أكتر حاجة محرجة شوفتها في هاتفي أو حساباتي؟
+هل في مرة فكرت إني "مجنون/ة" بس ما قولتش؟
+إيه أكتر حاجة عملتها عشان تغيّرني وفشلت؟
+هل في مرة حسيت إنك "بتتسلى" بيا في موقف معين؟
+إيه أكتر حاجة بتعملها وبتقول "أنا مش أنا"؟
+هل في مرة حسيت إن حبك ليا زاد فجأة؟ وليه؟
+إيه أكتر حاجة بتعملها عشان تفرحني من غير مناسبة؟
+لو كان في جائزة لأفضل شريك حياة، إيه السبب اللي هتاخد بيه الجائزة؟
+إيه الحاجة اللي بتعملها وبتحس إنها "رسالة حب" من غير كلام؟
+هل في مرة حسيت إنك "بتتعلم" مني حاجة غيرت فيك؟
+إيه أكتر حاجة بتقدرها فيا حتى لو أنا مش فاكرها؟
+لو كان لازم تكتب لي رسالة شكر، إيه أول حاجة هتشكرني عليها؟
+هل في مرة حسيت إنك "بتحميني" من حاجة ما عرفتهاش؟
+إيه أكتر حاجة بتعملها عشان تثبت إنك واثق في علاقتنا؟
+هل في مرة حسيت إن حبنا "بيكبر" يوم عن يوم؟
+إيه الحاجة اللي بتتمنى أقولها لك أكتر؟
+لو كان في حاجة عايز تسمعها مني كل يوم، هتكون إيه؟
+إيه أكتر حاجة بتعملها عشان تذكّرني بيك لما نكون بعيد؟
+هل في مرة حسيت إنك "بتستاهل" أكتر من كده وبسبب حبي سكّت؟
+إيه اللحظة اللي حسيت فيها إنك "فخور/ة" بيّا؟
+لو كان عندنا قوة خارقة، هتختار إيه عشان نستخدمها في علاقتنا؟
+إيه الفيلم أو المسلسل اللي بتتخيلنا أبطاله؟
+لو في جنية حققت لك أمنية واحدة فينا، هتطلب إيه؟
+إيه المغامرة اللي بتتمنى نعيشها معاً ولو مرة واحدة؟
+لو قدرنا نعيش في أي عصر، هتختار إيه عشان نعيش فيه معاً؟
+لو كان في عالم موازي، إيه شكل علاقتنا فيه؟
+إيه أكتر حاجة "خيالية" تتمنى أحققها لك؟
+لو كان عندنا جزيرة خاصة، إيه أول حاجة هنبنيها فيها؟
+هل في حلم غريب حلمته بيا وحسيت إنه رسالة؟
+لو كان في آلة زمن، هتوديني لمستقبلنا ولا ماضينا؟
+إيه أكتر حاجة بتتمنى نعملها لو كنا في فيلم رومانسي؟
+لو كان في كتاب عن قصة حبنا، إيه عنوانه؟
+هل في مكان خيالي (من أفلام أو كتب) تتمنى نروح له؟
+لو كان في حاجة مستحيلة ممكن تصير ممكنة، هتكون إيه؟
+إيه أكتر حاجة بتتمنى أعرفها عن "العالم الآخر" أو الغيب؟
+لو كان في حيوان أليف يرمز لعلاقتنا، هيكون إيه؟
+هل في أمنية طفولية تتمنى نحققها معاً دلوقتي؟
+لو كان في كوكب تاني ننتقل له، إيه أول حاجة هتعملها فيه معايا؟
+إيه أكتر حاجة "سحرية" تتمنى أشوفها فيك؟
+لو كان في حاجة واحدة ممنوعة في الدنيا، تتمنى نكسرها معاً؟
+لو خيروك: أعيش معاك في فقر لكن حب، أو غنى بدون حب؟
+لو خيروك: أعرف كل أسرارك، أو أنت تعرف كل أسراري؟
+لو خيروك: نقضي ليلة في فندق 5 نجوم، أو خيمة في الصحراء لوحدنا؟
+لو خيروك: أمسح ذكرى حلوة، أو أنسى ذكرى وحشة بينا؟
+لو خيروك: أغير شكلي، أو أغير شخصيتي؟
+لو خيروك: نعيش في الماضي مع بعض، أو المستقبل مع بعض؟
+لو خيروك: أكون صريح معاك 100% حتى لو وجعتك، أو أكذب كذبة بيضا دايماً؟
+لو خيروك: نفقد الذاكرة ونبدأ من الأول، أو نفضل زي ما إحنا؟
+لو خيروك: أعيش من غير ما أشوفك، أو أشوفك من غير ما أكلمك؟
+لو خيروك: أكون غيور عليك جداً، أو غير مبالٍ تماماً؟
+لو خيروك: نعيش في بلد غريبة لوحدنا، أو هنا مع كل الضغوط؟
+لو خيروك: أعرف موعد وفاتي، أو أعرف موعد زواجنا؟
+لو خيروك: أكون أذكى شخص في الدنيا، أو ألطف شخص في الدنيا؟
+لو خيروك: نعيش قصة حب قصيرة جداً لكن قوية، أو طويلة جداً لكن عادية؟
+لو خيروك: أسمع أفكارك، أو أنت تسمع أفكاري؟
+لو خيروك: أكون دايماً على حق، أو أكون دايماً سعيد معاك؟
+لو خيروك: نفقد كل فلوسنا، أو نفقد كل ذكرياتنا؟
+لو خيروك: أكون شجاع جداً، أو حنون جداً؟
+لو خيروك: نعيش في عالم خيالي، أو نغير العالم الحقيقي مع بعض؟
+لو خيروك: أكون آخر شخص في حياتك، أو أول شخص في حياتي؟`.split('\n').map(s=>s.trim()).filter(Boolean);
+
+/* ---------- styles ---------- */
+const st=document.createElement('style');
+st.textContent=`
+#rl{display:none;align-items:center;gap:8px}
+body.red #rl{display:flex}
+#rlb{flex:none;width:44px;height:44px;border-radius:14px;font-size:20px;background:linear-gradient(135deg,var(--ac),var(--ac2));border:0;color:#fff}
+#rlw{flex:1;min-width:0;min-height:48px;border-radius:14px;border:1px solid var(--bd);background:var(--bg2);display:flex;align-items:center;justify-content:center;padding:6px 12px;cursor:pointer;overflow:hidden;box-shadow:inset 0 0 14px color-mix(in srgb,var(--ac) 25%,transparent);transition:border-color .2s,box-shadow .3s}
+#rlt{width:100%;text-align:center;font-size:13px;font-weight:700;line-height:1.35;color:var(--tx)}
+#rlt .it{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;animation:rlin .12s ease-out}
+#rlt.fin .it{display:block;-webkit-line-clamp:unset;color:var(--ac);animation:rlfin .5s cubic-bezier(.2,1.4,.4,1)}
+#rlt.idle .it{color:var(--mu);font-weight:600}
+@keyframes rlin{from{opacity:0;transform:translateY(-14px)}}
+@keyframes rlfin{from{opacity:0;transform:scale(.8)}}
+@keyframes rlsp{to{transform:rotate(360deg)}}
+#rl.spin #rlw{border-color:var(--ac);box-shadow:0 0 18px var(--ac)}
+#rl.spin #rlb{animation:rlsp .5s linear infinite}
+`;
+document.head.appendChild(st);
+
+/* ---------- DOM (inside the chat header, visible only in the red room) ---------- */
+const bar=document.createElement('div');bar.id='rl';
+bar.innerHTML='<button class="ic" id="rlb" aria-label="roulette">🎲</button><div id="rlw"><div id="rlt" class="idle"></div></div>';
+document.getElementById('hd').appendChild(bar);
+const rlt=document.getElementById('rlt');
+const IDLE='🎲 اضغط عشان نلف السؤال';
+
+function show(txt,cls){rlt.className=cls||'';rlt.textContent='';const s=document.createElement('span');s.className='it';s.textContent=txt;rlt.appendChild(s)}
+function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function beep(i,n){try{if(typeof S!=='undefined'&&!S.sound)return;const c=ac();if(!c)return;tone(420+(i/n)*520,c.currentTime,.06,'triangle',.05)}catch(e){}}
+
+/* ---------- spin animation (same seed => identical on both phones) ---------- */
+let ref=null,rf=null,first=true,busy=false,lastId=0,timer=null;
+function animate(v){
+ busy=true;bar.classList.add('spin');
+ const r=rng(v.seed),n=Q.length,steps=26+(r()*8|0);let i=0;
+ const mine=v.by===S.uid;
+ const tick=()=>{
+  if(i>=steps){
+   show(Q[v.idx%n],'fin');bar.classList.remove('spin');busy=false;
+   try{vib([30,40,30]);sfx('conn')}catch(e){}
+   if(mine){try{push({type:'text',text:'🎲 '+Q[v.idx%n],noReply:true})}catch(e){}}
+   return}
+  show(Q[(r()*n|0)],'');beep(i,steps);
+  const d=60+Math.pow(i/steps,3)*430;i++;timer=setTimeout(tick,d)};
+ clearTimeout(timer);tick()}
+
+function attach(){
+ ref=roomRef.child('roulette');first=true;
+ ref.on('value',s=>{
+  const v=s.val(),f=first;first=false;
+  if(!v)return;
+  if(f){lastId=v.id;show(Q[v.idx%Q.length],'fin');return}
+  if(v.id===lastId)return;lastId=v.id;animate(v)})}
+function detach(){try{if(ref)ref.off()}catch(e){}ref=null;clearTimeout(timer);busy=false;bar.classList.remove('spin');lastId=0;show(IDLE,'idle')}
+
+function spin(){
+ if(busy||!ref)return;
+ try{ac()}catch(e){}
+ ref.set({id:Date.now(),seed:(Math.random()*4294967296)>>>0,idx:Math.random()*Q.length|0,by:S.uid,name:S.name}).catch(()=>{try{toast(t('conn'))}catch(e){}})}
+document.getElementById('rlb').onclick=spin;
+document.getElementById('rlw').onclick=spin;
+show(IDLE,'idle');
+
+/* watch room changes (enter / leave red room) */
+setInterval(()=>{
+ const on=!!(roomRef&&S.type==='red');
+ if(on&&roomRef!==rf){detach();rf=roomRef;attach()}
+ else if(!on&&rf){detach();rf=null}
+},500);
+})();
 </script>
 </body>
 </html>
