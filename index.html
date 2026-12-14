@@ -346,13 +346,13 @@ async function ensureDB(){if(db)return true;if(initDB())return true;
 initDB();
 
 const T={
-ar:{sv:'الغرف المحفوظة',rd:'حمراء',nd:'عادية',ch2:'إعدادات الغرفة',sub:'دردشة فورية وخاصة',nm:'الاسم الكامل (ثلاثي)',nmp:'اكتب اسمك الثلاثي',rm:'رقم الغرفة',rmp:'اكتب رقم الغرفة (6 على الأقل)',go:'متابعة',e3:'يرجى إدخال اسمك الثلاثي (3 كلمات على الأقل).',er:'أدخل رقم الغرفة.',ch:'اختر نوع الغرفة',nr:'الغرفة العادية',rr:'الغرفة الحمراء',cp:'عدد الأشخاص',cu:'مخصص',cup:'العدد الأقصى',rn:'الغرفة الحمراء لشخصين فقط',en:'دخول الغرفة',bk:'رجوع',lock:'الغرفة مقفلة / ممتلئة (2/2)',full:'الغرفة ممتلئة',on:'متصل',reply:'رد',edit:'تعديل الرسالة',del:'مسح من عند الجميع',edited:'معدّلة',mp2:'اكتب رسالة...',rpl:'الرد على',edi:'تعديل الرسالة',inc:'مكالمة واردة',vcl:'مكالمة صوتية',vdl:'مكالمة فيديو',calling:'جاري الاتصال...',cerr:'تعذر بدء المكالمة. تحقق من أذونات الميكروفون والكاميرا.',cdec:'تم رفض المكالمة',big:'الحجم كبير جدًا',nodb:'تعذر تحميل Firebase. تأكد من الإنترنت وافتح التطبيق من رابط https (مش من ملف على الجهاز).',rec:'جاري التسجيل',micerr:'الميكروفون غير متاح',dlb:'تحميل',loc:'اختر أغنية من جهازك (تشتغل عند الطرفين فورًا)',trk:'تغيير الموسيقى',conn:'تعذر الاتصال بالغرفة',room:'غرفة',typing:'يكتب الآن...',recing:'يسجل رسالة صوتية...',deleted:'مسح رسالة',lq:'هل تريد الخروج؟',yes:'نعم',no:'لا',today:'اليوم',yday:'أمس',
- e6:'رقم الغرفة لازم يكون 6 حروف أو أرقام على الأقل.',gone:'هذه الغرفة محذوفة ولا يمكن استخدام رقمها مرة أخرى.',wait:'في انتظار الموافقة',waitx:'تم إرسال طلب دخول لصاحب الغرفة. انتظر حتى يوافق.',cancel:'إلغاء',deny:'تم رفض طلبك لدخول الغرفة.',blk:'أنت محظور من هذه الغرفة.',rq:'يريد دخول الغرفة',acc:'قبول',rej:'رفض',dq:'حذف الغرفة نهائيًا من عند الجميع؟',dr:'حذف الغرفة نهائيًا',rdel:'تم حذف الغرفة',
- sure:'متأكد',dsq:'هل أنت متأكد من حذف الغرفة؟ لو أنت صاحبها هتتحذف نهائيًا من عند الجميع ولن يمكن استخدام رقمها مرة أخرى.',notown:'تم حذفها من قائمتك فقط (الحذف النهائي لصاحب الغرفة).',left:'المحاولات المتبقية:',blk3:'تم رفض طلبك 3 مرات وتم حظرك من هذه الغرفة.',
+ar:{sv:'الغرف المحفوظة',rd:'حمراء',nd:'عادية',ch2:'إعدادات الغرفة',sub:'دردشة فورية وخاصة',nm:'الاسم الكامل (ثلاثي)',nmp:'اكتب اسمك الثلاثي',rm:'رقم الغرفة',rmp:'اكتب ID الخاص بالغرفة (لا يقل عن 6 أرقام)',go:'متابعة',e3:'يرجى إدخال اسمك الثلاثي (3 كلمات على الأقل).',er:'أدخل رقم الغرفة.',ch:'اختر نوع الغرفة',nr:'الغرفة العادية',rr:'الغرفة الحمراء',cp:'عدد الأشخاص',cu:'مخصص',cup:'العدد الأقصى',rn:'الغرفة الحمراء لشخصين فقط',en:'دخول الغرفة',bk:'رجوع',lock:'الغرفة مقفلة / ممتلئة (2/2)',full:'الغرفة ممتلئة',on:'متصل',reply:'رد',edit:'تعديل الرسالة',del:'مسح من عند الجميع',edited:'معدّلة',mp2:'اكتب رسالة...',rpl:'الرد على',edi:'تعديل الرسالة',inc:'مكالمة واردة',vcl:'مكالمة صوتية',vdl:'مكالمة فيديو',calling:'جاري الاتصال...',cerr:'تعذر بدء المكالمة. تحقق من أذونات الميكروفون والكاميرا.',cdec:'تم رفض المكالمة',big:'حجم الملف كبير جدًا',nodb:'تعذر تحميل Firebase. تأكد من الإنترنت وافتح التطبيق من رابط https (وليس من ملف على الجهاز).',rec:'جاري التسجيل',micerr:'الميكروفون غير متاح',dlb:'تحميل',loc:'اختر أغنية من جهازك (تُشغَّل عند الطرفين فورًا)',trk:'تغيير الموسيقى',conn:'تعذر الاتصال بالغرفة',room:'غرفة',typing:'يكتب الآن...',recing:'يسجل رسالة صوتية...',deleted:'مسح رسالة',lq:'هل تريد الخروج؟',yes:'نعم',no:'لا',today:'اليوم',yday:'أمس',
+ e6:'يجب أن يتكون ID الغرفة من 6 أرقام على الأقل.',gone:'تم حذف هذه الغرفة.',wait:'في انتظار الموافقة',waitx:'تم إرسال طلب دخول لصاحب الغرفة. انتظر حتى يوافق.',cancel:'إلغاء',deny:'تم رفض طلبك لدخول الغرفة.',blk:'أنت محظور من هذه الغرفة.',rq:'يريد دخول الغرفة',acc:'قبول',rej:'رفض',dq:'حذف الغرفة نهائيًا من عند الجميع؟',dr:'حذف الغرفة نهائيًا',rdel:'تم حذف الغرفة',
+ sure:'نعم، أنا متأكد',dsq:'هل أنت متأكد من حذف الغرفة؟',notown:'تمت إزالتها من قائمتك فقط (الحذف النهائي لصاحب الغرفة فقط).',left:'المحاولات المتبقية:',blk3:'تم رفض طلبك 3 مرات وتم حظرك من هذه الغرفة.',
  intt:'تثبيت التطبيق',inx:'ثبّت التطبيق على شاشتك الرئيسية لفتحه بسرعة مثل أي تطبيق.',inxi:'لتثبيت التطبيق: اضغط زر المشاركة في المتصفح ثم اختر "إضافة إلى الشاشة الرئيسية".',inst:'تثبيت',later:'ليس الآن',ok:'حسنًا'},
-en:{sv:'Saved rooms',rd:'Red',nd:'Normal',ch2:'Room settings',sub:'Private, real-time chat',nm:'Full name (3 words)',nmp:'Enter your full name',rm:'Room ID',rmp:'Enter room ID (min 6)',go:'Continue',e3:'Please enter your full triple name (at least 3 words).',er:'Enter a room ID.',ch:'Choose room type',nr:'Normal Room',rr:'Red Room',cp:'Capacity',cu:'Custom',cup:'Max users',rn:'Red Room is strictly for 2 people',en:'Enter room',bk:'Back',lock:'Room is locked / Full (2/2)',full:'Room is full',on:'online',reply:'Reply',edit:'Edit message',del:'Delete for everyone',edited:'edited',mp2:'Type a message...',rpl:'Replying to',edi:'Editing message',inc:'Incoming call',vcl:'Voice call',vdl:'Video call',calling:'Calling...',cerr:'Couldn\'t start the call. Check mic and camera permissions.',cdec:'Call declined',big:'File is too large',nodb:'Could not load Firebase. Check your internet and open the app from an https link (not a local file).',rec:'Recording',micerr:'Microphone unavailable',dlb:'Download',loc:'Pick a song (plays for both instantly)',trk:'Change track',conn:'Could not connect to the room',room:'Room',typing:'is typing...',recing:'is recording a voice note...',deleted:'deleted a message',lq:'Do you want to log out?',yes:'Yes',no:'No',today:'Today',yday:'Yesterday',
- e6:'Room ID must be at least 6 characters.',gone:'This room was deleted and its ID can never be used again.',wait:'Waiting for approval',waitx:'A join request was sent to the room owner. Please wait for approval.',cancel:'Cancel',deny:'Your request to join was declined.',blk:'You are blocked from this room.',rq:'wants to join the room',acc:'Accept',rej:'Decline',dq:'Permanently delete the room for everyone?',dr:'Delete room permanently',rdel:'The room was deleted',
- sure:'I\'m sure',dsq:'Are you sure you want to delete this room? If you are its owner it will be permanently deleted for everyone and its ID can never be reused.',notown:'Removed from your list only (permanent deletion is for the room owner).',left:'Attempts left:',blk3:'Your request was declined 3 times. You are now blocked from this room.',
+en:{sv:'Saved rooms',rd:'Red',nd:'Normal',ch2:'Room settings',sub:'Private, real-time chat',nm:'Full name (3 words)',nmp:'Enter your full name',rm:'Room ID',rmp:'Enter the room ID (at least 6 digits)',go:'Continue',e3:'Please enter your full name (at least 3 words).',er:'Enter a room ID.',ch:'Choose room type',nr:'Normal Room',rr:'Red Room',cp:'Capacity',cu:'Custom',cup:'Max users',rn:'Red Room is strictly for 2 people',en:'Enter room',bk:'Back',lock:'Room is locked / full (2/2)',full:'Room is full',on:'online',reply:'Reply',edit:'Edit message',del:'Delete for everyone',edited:'edited',mp2:'Type a message...',rpl:'Replying to',edi:'Editing message',inc:'Incoming call',vcl:'Voice call',vdl:'Video call',calling:'Calling...',cerr:'Couldn\'t start the call. Check mic and camera permissions.',cdec:'Call declined',big:'File is too large',nodb:'Could not load Firebase. Check your internet and open the app from an https link (not a local file).',rec:'Recording',micerr:'Microphone unavailable',dlb:'Download',loc:'Pick a song (plays for both instantly)',trk:'Change track',conn:'Could not connect to the room',room:'Room',typing:'is typing...',recing:'is recording a voice note...',deleted:'deleted a message',lq:'Do you want to log out?',yes:'Yes',no:'No',today:'Today',yday:'Yesterday',
+ e6:'Room ID must be at least 6 characters.',gone:'This room was deleted.',wait:'Waiting for approval',waitx:'A join request was sent to the room owner. Please wait for approval.',cancel:'Cancel',deny:'Your request to join was declined.',blk:'You are blocked from this room.',rq:'wants to join the room',acc:'Accept',rej:'Decline',dq:'Permanently delete the room for everyone?',dr:'Delete room permanently',rdel:'The room was deleted',
+ sure:'I\'m sure',dsq:'Are you sure you want to delete this room?',notown:'Removed from your list only (permanent deletion is for the room owner).',left:'Attempts left:',blk3:'Your request was declined 3 times. You are now blocked from this room.',
  intt:'Install the app',inx:'Install the app on your home screen to open it quickly like any other app.',inxi:'To install: tap the Share button in your browser, then choose "Add to Home Screen".',inst:'Install',later:'Not now',ok:'OK'}};
 let L=store.get('fc_lang')||'ar';
 const t=k=>(T[L]&&T[L][k])||T.en[k]||k;
@@ -370,7 +370,7 @@ function applyLang(){
 }
 function setTheme(light){document.body.classList.toggle('light',light);store.set('fc_theme',light?'light':'dark');try{document.querySelector('meta[name=theme-color]').content=light?'#eef1f9':'#0e1322'}catch(e){}}
 document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{L=L==='ar'?'en':'ar';store.set('fc_lang',L);applyLang()});
-document.querySelectorAll('[data-theme]').forEach(b=>b.onclick=()=>setTheme(!document.body.classList.contains('light')));
+document.querySelectorAll('[data-theme]').forEach(b=>b.onclick=()=>{const l=!document.body.classList.contains('light');setTheme(l);if(inRed()){try{roomRef.child('theme').set({light:l,by:S.uid,ts:Date.now()})}catch(e){}}});
 setTheme(store.get('fc_theme')==='light');
 function show(id){document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id));if(id==='chat')setTimeout(scrollEnd,50)}
 function fit(){try{const h=(window.visualViewport&&visualViewport.height)||innerHeight;document.documentElement.style.setProperty('--h',h+'px');window.scrollTo(0,0);scrollEnd()}catch(e){}}
@@ -455,7 +455,7 @@ async function delSaved(room){
  if(!(await ensureDB())){toast(t('nodb'));return}
  try{
   const m=(await db.ref('rooms/'+room+'/meta').once('value')).val();
-  if(m&&ownerOf(m)===S.uid){await db.ref('deletedRooms/'+room).set(Date.now());await db.ref('rooms/'+room).remove();toast(t('rdel'))}
+  if(m&&ownerOf(m)===S.uid){await db.ref('rooms/'+room).remove();toast(t('rdel'))}
   else if(m)toast(t('notown'));
   removeSaved(room)
  }catch(e){console.warn(e);toast(t('conn'))}}
@@ -495,13 +495,13 @@ async function requestAccess(meta){
  const bl=await db.ref('rooms/'+S.room+'/blocked/'+S.uid).once('value');
  if(bl.exists()){$('e2').textContent=t('blk');toast(t('blk'));sfx('err');vib(120);return}
  if(Object.keys(al).length>=(meta.maxUsers||2)){$('e2').textContent=t('lock');toast(t('lock'));sfx('err');vib(120);return}
- const room=S.room,rq=db.ref('rooms/'+room+'/requests/'+S.uid),mem=db.ref('rooms/'+room+'/meta/allowedMembers/'+S.uid),dd=db.ref('deletedRooms/'+room);
+ const room=S.room,rq=db.ref('rooms/'+room+'/requests/'+S.uid),mem=db.ref('rooms/'+room+'/meta/allowedMembers/'+S.uid),dd=db.ref('rooms/'+room+'/meta');
  const stop=()=>{try{rq.off();mem.off();dd.off()}catch(e){}$('wt').classList.remove('on');W=null};
  W={stop,rq};
  $('wt').classList.add('on');
  try{rq.onDisconnect().remove();await rq.set({name:S.name,ts:Date.now()})}catch(e){stop();toast(t('conn'));return}
  rq.on('value',s=>{const v=s.val();if(v&&v.denied){stop();try{rq.remove()}catch(e){}const m=v.left===0?t('blk3'):(v.left>0?t('deny')+' '+t('left')+' '+v.left:t('deny'));$('e2').textContent=m;toast(m);sfx('err');vib(120)}});
- dd.on('value',s=>{if(s.exists()){stop();roomGone()}});
+ dd.on('value',s=>{if(!s.exists()){stop();roomGone()}});
  mem.on('value',async s=>{if(!s.exists())return;stop();try{rq.onDisconnect().cancel()}catch(e){}
   try{const m=(await db.ref('rooms/'+room+'/meta').once('value')).val();if(m)await proceed(m)}catch(e){toast(t('conn'))}})}
 $('wcx').onclick=()=>{const w=W;if(!w)return;w.stop();try{w.rq.onDisconnect().cancel();w.rq.remove()}catch(e){}};
@@ -510,8 +510,6 @@ $('en').onclick=async()=>{
  if(!(await ensureDB())){const m=t('nodb')+(dbErr?' ('+dbErr+')':'');$('e2').textContent=m;toast(m);sfx('err');return}
  const btn=$('en');btn.disabled=true;$('e2').textContent='';
  try{
-  const dl=await db.ref('deletedRooms/'+S.room).once('value');
-  if(dl.exists()){roomGone();btn.disabled=false;return}
   const ref=db.ref('rooms/'+S.room+'/meta');
   const want={type:S.type,maxUsers:S.type==='red'?2:S.max};
   const res=await ref.transaction(m=>{
@@ -557,7 +555,7 @@ function enterChat(){
  roomRef=db.ref('rooms/'+S.room);ready=false;$('rbd').textContent=t('room')+' '+S.room;show('chat');
  try{if('Notification' in window&&Notification.permission==='default')Notification.requestPermission()}catch(e){}
  try{
-  db.ref('deletedRooms/'+S.room).on('value',s=>{if(s.exists()){const r=S.room;toast(t('rdel'));removeSaved(r);logout()}});
+  roomRef.child('meta').on('value',s=>{if(!s.exists()){const r=S.room;toast(t('rdel'));removeSaved(r);logout()}});
   if(S.owner){roomRef.child('requests').on('value',s=>{const v=s.val()||{};const q=Object.keys(v).filter(k=>v[k]&&!v[k].denied).map(k=>({uid:k,name:v[k].name||''}));
    const nw=q.some(x=>!RQK[x.uid]);RQK={};q.forEach(x=>RQK[x.uid]=1);RQ=q;if(nw){sfx('join');vib([120,60,120])}showRq()})}
   const pr=roomRef.child('presence/'+S.uid);
@@ -580,7 +578,8 @@ function enterChat(){
      else{try{$('ra').muted=!v.on}catch(e){}}}
     else{fileStop();if(v.on&&!MU.on)musicStart();else if(!v.on&&MU.on)musicStop()}
     uiMusic()});
-   listenStream()}
+   listenStream();
+   roomRef.child('theme').on('value',s=>{const v=s.val();if(v&&typeof v.light==='boolean'&&v.light!==document.body.classList.contains('light'))setTheme(v.light)})}
   listenCalls();
  }catch(e){console.warn(e);toast(t('conn'))}
 }
@@ -594,7 +593,7 @@ function logout(){
  stopTyping();
  try{endCall(true)}catch(e){}
  try{if(roomRef&&MV&&MV.src==='file'&&MV.by===S.uid)roomRef.child('music').update({on:false,src:'gen',by:null});fileStop()}catch(e){}
- try{if(roomRef){roomRef.child('presence/'+S.uid).remove();['presence','typing','music','calls','mstream/offer','requests'].forEach(n=>roomRef.child(n).off());roomRef.child('calls/ice').off()}if(mrq)mrq.off();db.ref('.info/connected').off();if(S.room)db.ref('deletedRooms/'+S.room).off()}catch(e){}
+ try{if(roomRef){roomRef.child('presence/'+S.uid).remove();['presence','typing','music','calls','mstream/offer','requests','meta','theme'].forEach(n=>roomRef.child(n).off());roomRef.child('calls/ice').off()}if(mrq)mrq.off();db.ref('.info/connected').off()}catch(e){}
  mrq=null;roomRef=null;MV=null;MU.audio=null;MU.node=null;ready=false;online=0;PR={};S.room='';S.name='';S.owner=false;RQ=[];RQK={};
  $('rq').classList.remove('on');$('wt').classList.remove('on');$('lo').classList.remove('on');
  $('msgs').textContent='';LD='';for(const k in M2)delete M2[k];for(const k in P)delete P[k];for(const k in SEEN)delete SEEN[k];
@@ -604,7 +603,7 @@ function logout(){
 async function deleteRoom(){
  if(!S.owner||!S.room||!db)return;
  const r=S.room;
- try{await db.ref('deletedRooms/'+r).set(Date.now());await db.ref('rooms/'+r).remove()}catch(e){console.warn(e);toast(t('conn'))}}
+ try{await db.ref('rooms/'+r).remove()}catch(e){console.warn(e);toast(t('conn'))}}
 let lpT=0;const ttl=$('ttl');
 function openLo(){loMode='out';$('lqt').textContent=t('lq');$('ly').textContent=t('yes');$('ln').textContent=t('no');$('ld').style.display=S.owner?'':'none';$('lo').classList.add('on')}
 ttl.addEventListener('pointerdown',()=>{clearTimeout(lpT);lpT=setTimeout(()=>{lpT=0;vib(30);openLo()},700)});
