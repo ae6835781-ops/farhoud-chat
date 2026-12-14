@@ -402,7 +402,21 @@ function musicStop(){MU.on=false;clearInterval(MU.timer);try{if(MU.g){MU.g.gain.
 let MV=null,sp=null,rp=null,rlast=0;
 function uiMusic(){const on=MV?MV.on:MU.on;const p=$('mp');if(p)p.textContent=on?'⏸':'▶';const m=$('mt');if(m)m.textContent=(MV&&MV.src==='file')?'🎵':'🎼'+(MU.track+1)}
 const inRed=()=>S.type==='red'&&roomRef;
-const RTC={iceServers:[{urls:'stun:stun.l.google.com:19302'}]};
+
+/* ===== ICE servers: STUN + TURN (needed for calls between different networks) =====
+   Get free TURN credentials from https://www.metered.ca (or Cloudflare Calls TURN)
+   and replace every YOUR_... value below. */
+const RTC={
+ iceServers:[
+  {urls:'stun:stun.l.google.com:19302'},
+  {urls:'stun:stun.relay.metered.ca:80'},
+  {urls:'turn:YOUR_APP.relay.metered.ca:80',username:'YOUR_USERNAME',credential:'YOUR_CREDENTIAL'},
+  {urls:'turn:YOUR_APP.relay.metered.ca:80?transport=tcp',username:'YOUR_USERNAME',credential:'YOUR_CREDENTIAL'},
+  {urls:'turn:YOUR_APP.relay.metered.ca:443',username:'YOUR_USERNAME',credential:'YOUR_CREDENTIAL'},
+  {urls:'turns:YOUR_APP.relay.metered.ca:443?transport=tcp',username:'YOUR_USERNAME',credential:'YOUR_CREDENTIAL'}
+ ],
+ iceCandidatePoolSize:4
+};
 const gathered=pc=>new Promise(r=>{if(pc.iceGatheringState==='complete')return r();const f=()=>{if(pc.iceGatheringState==='complete'){pc.removeEventListener('icegatheringstatechange',f);r()}};pc.addEventListener('icegatheringstatechange',f);setTimeout(r,3500)});
 function fileLoad(f){try{if(MU.audio)MU.audio.pause()}catch(e){}shareStop(true);MU.node=null;MU.audio=new Audio(URL.createObjectURL(f));MU.audio.loop=true}
 async function filePlay(){ac();if(!MU.audio)return;try{await MU.audio.play()}catch(e){}if(!sp)shareStart()}
@@ -723,7 +737,8 @@ let dr=null;
   cs.x=Math.min(Math.max(4,dr.ox+dx),innerWidth-v.offsetWidth-4);cs.y=Math.min(Math.max(4,dr.oy+dy),innerHeight-v.offsetHeight-4);v.style.left=cs.x+'px';v.style.top=cs.y+'px'});
  v.addEventListener('pointerup',()=>{if(dr&&!dr.m&&v.classList.contains('pip')){cs.swap=!cs.swap;layout()}dr=null});
  v.addEventListener('pointercancel',()=>{dr=null})});
-function mkPC(){pc=new RTCPeerConnection({iceServers:[{urls:'stun:stun.l.google.com:19302'}]});pend=[];
+/* NOTE: mkPC no longer clears `pend`, so ICE candidates that arrive before the callee presses "accept" are kept */
+function mkPC(){pc=new RTCPeerConnection(RTC);
  pc.onicecandidate=e=>{if(e.candidate){try{cref().child('ice').push({from:S.uid,c:e.candidate.toJSON()})}catch(x){}}};
  pc.ontrack=e=>{try{$('rv').srcObject=e.streams[0]}catch(x){}};
  pc.onconnectionstatechange=()=>{if(pc&&(pc.connectionState==='failed'||pc.connectionState==='closed'))endCall(true)};
@@ -739,7 +754,7 @@ function setCallName(n){if(!n)return;$('cn').textContent=n;$('cav').textContent=
 function startTimer(){clearInterval(ctI);ctS=Date.now();ctI=setInterval(()=>{$('ct').textContent=fmt((Date.now()-ctS)/1000)},500)}
 async function startCall(video){
  if(!db||pc||!roomRef)return;
- try{lstream=await navigator.mediaDevices.getUserMedia({audio:true,video:!!video});mkPC();
+ try{lstream=await navigator.mediaDevices.getUserMedia({audio:true,video:!!video});pend=[];mkPC();
   const o=await pc.createOffer();await pc.setLocalDescription(o);
   await cref().set({callerId:S.uid,name:S.name,video:!!video,offer:{type:o.type,sdp:o.sdp},ts:Date.now()});
   showCall(video,otherName()||t(video?'vdl':'vcl'));rbStart();
@@ -760,7 +775,7 @@ $('ac').onclick=async()=>{const v=curCall;if(!v)return;ringStop();$('inc').class
   await pc.setRemoteDescription(v.offer);flushIce();const a=await pc.createAnswer();await pc.setLocalDescription(a);
   await cref().child('answer').set({type:a.type,sdp:a.sdp,name:S.name});showCall(v.video,v.name);sfx('conn');startTimer();
  }catch(e){console.warn(e);toast(t('cerr'));endCall(true)}};
-$('dc').onclick=()=>{ringStop();$('inc').classList.remove('on');try{cref().update({declined:true})}catch(e){}};
+$('dc').onclick=()=>{ringStop();$('inc').classList.remove('on');pend=[];try{cref().update({declined:true})}catch(e){}};
 function endCall(remote){
  const was=!!pc;ringStop();rbStop();clearInterval(ctI);S.pc=0;
  try{if(pc){pc.onconnectionstatechange=null;pc.close()}}catch(e){}pc=null;
